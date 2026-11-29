@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795796335;
-	b=ssQBdvYS6Qdl86y85KpAZdbZY6qQGuUrjunYXhVMrLAtUKM962jMeMSvRzXAn+8WaE7I
-	 o68XZrovIKpMU3tlRhR4Hj34SetDGcnO17fJ4Dc6e7729juzp+jhX85xupOLyfBuyTj9E
-	 URWoE74Riwl2PG6GoN6VnGIs4gy3Tap3oh+V8viDLyfFucR3KwcAWPLj65moRNAh9DyC6
-	 Rrl+/+jK3CKlZ3VF4T3bu3YWLw7bON/3HlQWRPpltTx+2vsoFwkzrAe2+VQl+p5rN2Fzu
-	 bcQqAYg9L28bXeP4M93waave9Yb46kVodL8Def+xlU9Ju4ao8JMsky+I5EsGQeaQxZQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795796335;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=WcqK/TokdPrpJ1SyssRoGlfCD57QN3XIIcFf/99tphc=;
-	b=FI3r9GJuO9yTNmEevxLqiSIYOLwkTp2A5bfJZiaUdtgEI77uPYA0CkMTLIjM1dpCK067
-	 TCcmcK7WJWccbqrMUcvXXiGPLNNlvoxLeIH/hRPa9xGPlMzJZ+Bm4Ga9XkSqzUm9LjGRf
-	 KK2YmISMkBVCAwGvfPPqFggA3mcy/5zFCtbVmd6ZGr5Ymw6r+GLgFN7fjyI+3TiADniCc
-	 /nWerHq61JDCQWachJF9atUJwEjrB9xzFM+GUnpUnw3vcTEU/9mldcXHoL4vjRksJxY0w
-	 GPrH4muBYv7xFxsN/mvpA/3p0ZaJETlpfxXB9fKLOFwKohVuk+3PgwVx4wVMDl5/vHA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zg4MqP4O;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795963802;
+	b=Ig32beVq4YC/fEJqirhTZ4pQV17XJu/1p90BlK671sfOMPWFHBxp9pgA0APlcUGOw7b3
+	 6UzuZbt3b+pREZPsD4Ra98t41v7IkJqdgSU5dvr3lkNCPrbnS46vLzUtAOV4LoQMkDt/i
+	 3jgPtQWwh+/xvrgzNtoSbwuklkJ+/KJZxV9HBP17EMn4Vdq0lgd8qMXz45RcMKJ/PjBRX
+	 Nn2+6T2xjBS2PymdHHqZJcaDy2txbnakVlK53KdmYxjkp2yZzXQ1x8GPmFxriT9w28fnJ
+	 pI+x50FUFAXI9ZlRES6jWyoJ/aRofYAnkCR0uRBNmZJ969ARgWVIvE+n8fRAPgZRCnA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795963802;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2kDFux3Xuk3dyJwm5cpxcRgnMfePWCKa7264GsnK2M0=;
+	b=oGANKJjhO0HE2aURSMFJZrHGbIfdMDXuWvpsfBMYMwsud60VILdtkiRENMva7niDL6DK
+	 T9cMF6RMdFF1kpmAc6jukEu/mXZG8vyTJan2ojPz4Rd+Ree/5F5DZRJ+yLAsmCMMsGKyj
+	 5MTb8ETkIDue3oCHfT5egNsvb14FrCHpNBtz/CKIgSZvTIEcAaAZkT53W6vxzaJ+T1dF/
+	 X1Eqe+gG5Zo3fsSrXfXYKCK8jJ4VN6p/eEcDyDHL3oeES+fXZHQhHOyYf4fGG0GFH39i+
+	 dEqBFD/sRMc8N4gfRuBIAqI2F9+Cd1z55D6Qgd30lpx0IIIY7xXoBKkzKABU3gML25Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sZJS2YnJ;
+	arc=none smtp.remote-ip=115.124.30.131
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF301606A323
-	for <ocfs2-devel@lists.linux.dev>; Fri, 27 Nov 2026 16:18:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF301606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E09C606A31C
+	for <ocfs2-devel@lists.linux.dev>; Sun, 29 Nov 2026 14:50:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E09C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zg4MqP4O
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c51d158acc6so185367566b.0
-        for <ocfs2-devel@lists.linux.dev>; Fri, 27 Nov 2026 08:18:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795796333; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ebhlF5yZzZhGBwPD58fLHm/t6lR/rxsWUyBrb+bl4moD4MZ4f8UcENfeHrmUH3mW1w
-         ouCret27e+OMEk5ylTLP1m8UhGzpSw2Fm03LRXhb1m4VuqdAZElpesTzEqPE95lxiCgJ
-         zx40wx7saq1OdMRaUDm2tma7SWm0eTw3LhWbwRwCi5hTRrRZNMkcy8H1PBs+nnz56ATz
-         pagiISaaDfuNpdjxyvfkOA57SZK8dJQoZnwn6/3oS95haQ5NfJI3XqEEkBw5ssxnpzq0
-         wglN4gflyhcljU+OD+A3K+ZNJHk96exMa09PCPjqjFWXjkgnfbZMXsEP1M/x+SBRz+Ij
-         bUlw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=WcqK/TokdPrpJ1SyssRoGlfCD57QN3XIIcFf/99tphc=;
-        fh=Ow7btAnf6jgiUAZmdI1thJg20h7H1V0gywXC0LmyBpE=;
-        b=D+egR7opsPp5vIg1NsOIpV6o3Pf76xIpzr9ETF+64ZOpRe9uYwCH3TnLVZ+vzHVmKo
-         AQY8qb6GE+H6efK4t5GqaO187xw05HnTw3CxLFPLTx6e9gnfJ5g6UTrvBlZsF54YxnTJ
-         mxuC837QeDXFLV3dfYkYIKibtsL3/zsw5AqOXLOAEp99eRx+9la93J2ii0YCN2VggZSe
-         q8ecgSHQ7PDy6E1OnnUHgzgSNaGJNcyXCn3NtnOB20jYmnnVQ0sqZONHOIchhpVgse88
-         8FGYfU7hkvQyT0/68zwpfi7gIT7ddi6Q9PJVNjDIUwmLCtk2kbVqVn5RnaNsyk+FoSlN
-         tTsw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795796333; x=1796401133; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WcqK/TokdPrpJ1SyssRoGlfCD57QN3XIIcFf/99tphc=;
-        b=zg4MqP4OEZg7DgljGqu6JeYUfr1Vy5+Pmz3PHBr3f2JX/9VAih7o4MZ8s5+CAPl21U
-         tqcBw9Q2PhUaqdVA3I5ecZpD+uf6XsynHKvGsJKqnYuGT2ndCpkOsB72/gktJAL7S/TO
-         aHvTDp6ogcWVu1G3FIYy2jYQwGtkbXCUxdMZ/LsRnZXql66jAeFxK/UVxBJyqmyvZbEg
-         IZI8b6wWNt02VT668dq+EwyheJXKDUJdjXOXtnObmqcBzxSv9VSjuiFAFSqD8a33RsO2
-         t33TPRM0WCFIfd4E76Dfgsxn5Yoa5/9MFykeYj6OdDH/nig/+s732uyxxaS+2C/O2+7h
-         sw2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795796333; x=1796401133;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WcqK/TokdPrpJ1SyssRoGlfCD57QN3XIIcFf/99tphc=;
-        b=edg3lk7e6lxH1UcU0AWjt+CpZ4N5LeCDTHvujVHdlAkU+43mm3Igm7yyN9Adj15M3X
-         Da21TZMNrOhqR5DuJnq88YcWp8tpx/3hDXYkZHNDdotzOtGEFSLwRw6U+PqSbn6ChscR
-         pe9URFNTicr6+i60/KaJJlMc1a+asP/zppZauDWAXvn9efH49JQ8PRc8ImbLRsXo0Ku4
-         D8VxZ4d5hzQGyl8BmOFS+k8EIIEXeYa0YQWmID8ri4t9K8RakD1njadvG6D8WzepPZcu
-         x8clSqm/4Xr18LZjcXz0mAFDb5aZn6ioKBApUWi9VmeYqCNSvkgseqQB+k9d9fcteun1
-         kLLg==
-X-Forwarded-Encrypted: i=1; AL+hErGa0Drc/PQd4kxvtZwwO1yqclXOODV9/MGbxfpvNsP+seCxDnPVuBx/KmhfdTuCEqXTuDqFetvT+kuj+Q==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/iwxzlkU5uWYSlxqqLfKzC/TLpinRYnf0t01HjFa3Oq+XSzl+0
-	J+zOJRrmxhIKRXanYaHp1gotxvC+BJ2D8JB2lt9SeqiN01tYJFyOrGQAADOimz3aRpwdeWnyhe8
-	BwIFFa+FJl8nNPRlrjvmorL+efQ0y+7U=
-X-Gm-Gg: AZFdTZdixRTTQTVq26To1Y8BC3Qh1KmscRWmHw70WF3oPLsxgaoWig13m75c83xwc5r
-	ljz5oTNfXdgOPmLZlH1mNmC8S1gHufGd2YpBRH8k4Fi73pmGoYenUD+pBS2tVqooiq51kwxxlMf
-	hXixWNe9kgOPdeWWLmpk1w596Wfyhh5PwrFGIF+Gyzm4JpwSZRjLf0On0d/wIK5Kv5S0dnvglki
-	pdu3vzgyZEKpx2nlrlLiZv8htQc30Uk5Y67xv+hKvHXx+Ut4kffVNr/Yxb/yLhFpPptsvHY6GaH
-	wB+e6ywKLceVNfYmlmSbTBynE5kAjwesZ69b5PMNbKeKKkB3V3a7cQcXaInWd7nwwetPG8YBjRy
-	KBkHJBm94WnGdUyrGz3Qm0+D3v9tCAMjZhmynafSpGhrSCiWyNuGKGUbpvorw23RY6Dn9Mg==
-X-Received: by 2002:a05:6402:e05:b0:6af:80c4:8981 with SMTP id
- 4fb4d7f45d1cf-6ba37e890fcmr19985269a12.26.1795796332918; Fri, 27 Nov 2026
- 08:18:52 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sZJS2YnJ
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1795963792; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=2kDFux3Xuk3dyJwm5cpxcRgnMfePWCKa7264GsnK2M0=;
+	b=sZJS2YnJi0VXgI52mvV3xpmNU4ANjjm90FRlSXqr2v1RKUaW1Cl/3J+A1CMtKTyDZQXY4zaj9wqbGWf+31mZH6igei0dICQMoVSxjoSDXEU43uhoIkGfvZLy9ZlwWh9LKiMn0JtgVMxH1HjTVa0Zs0b1iZ9Tfh7jYO+FsxlS/3c=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XFcurWL_1795963790;
+Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XFcurWL_1795963790 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sun, 29 Nov 2026 22:49:51 +0800
+Message-ID: <870043d1-3763-4c57-affb-d6f32cd3f7fc@linux.alibaba.com>
+Date: Sun, 29 Nov 2026 22:49:50 +0800
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -104,52 +53,178 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <DMZ4VQ7SZ07T.29WMPQ0BQZGSS@gmail.com> <20261119153222.65195-1-lauri.gates@gmail.com>
- <20261127-disput-nestbau-wahlparty-c189ad680243@brauner>
-In-Reply-To: <20261127-disput-nestbau-wahlparty-c189ad680243@brauner>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Fri, 27 Nov 2026 17:18:39 +0100
-X-Gm-Features: Aa3M54qCjcbbYjv0mzgNqjSQ7Sw_WVEr_GJN4PX5Bm9lrA0JqzVoRsl7zVlER60
-Message-ID: <CAOQ4uxhE38TnXseMOyWY1OvidBWew2hAYAV+rYeTPaqRYZb45g@mail.gmail.com>
-Subject: Re: Concurrent FIEMAP on reflinked files serialises on the AGF buffer lock
-To: Christian Brauner <brauner@kernel.org>
-Cc: Lauri Gates <lauri.gates@gmail.com>, koraynilay <koray.fra@gmail.com>, 
-	Dave Chinner <dgc@kernel.org>, Christoph Hellwig <hch@infradead.org>, linux-xfs@vger.kernel.org, 
-	Carlos Maiolino <cem@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, linux-api@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-btrfs@vger.kernel.org, 
-	ocfs2-devel@lists.linux.dev, linux-nfs@vger.kernel.org, 
-	linux-cifs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v12.1 0/3] migrate ocfs2 DIO from buffer_head to iomap
+To: Heming Zhao <heming.zhao@suse.com>
+Cc: mark@fasheh.com, jlbec@evilplan.org, hch@lst.de,
+ ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261127033313.9169-1-heming.zhao@suse.com>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <20261127033313.9169-1-heming.zhao@suse.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 27, 2026 at 1:44=E2=80=AFPM Christian Brauner <brauner@kernel.o=
-rg> wrote:
->
-> On Thu, Nov 19, 2026 at 05:32:22PM +0200, Lauri Gates wrote:
-> > One constraint for that case: the flag has to stay out of
-> > FS_XFLAGS_MASK. As I read your fileattr_to_file_attr(), every bit in
-> > FS_XFLAGS_MASK is reported as supported on every filesystem, so a
-> > plain flag there would read as "supported, not shared" on btrfs.
->
-> Right.
->
-> > Christian, with this mask on the way, would you take a plain flag
-> > (say FS_XFLAG_MAYSHARE, "may have extents shared with another file")
-> > that filesystems advertise through fsx_xflags_mask? If so, I'll build
-> > the RFC on top of koraynilay's series instead of using the inverted
-> > FS_XFLAG_NOSHARED.
->
-> Yes, a plain flag is fine. It's simply the stx_attributes_mask model.
-> Filesystems that have support raise the flag in the mask and everyone
-> else just doesn't. I see that Amir's busy discussing some details in v2
-> so maybe base the RFC on that series, I guess.
+Hi,
 
-FWIW, I think the v2 posted API is a solid candidate wrt the UAPI -
-The AT_FILEATTR_ opt-in and the struct extension leave very little
-open questions - the remaining discussion over v2 and obviously needed v3
-is around implementation and the fine details of the contract, but for a si=
-mple
-readonly flag like FS_XFLAG_MAYSHARE, it is very clear how it behaves.
+I have a new local version based on this series, which splits write
+conversion into several patches, as well as some more fixes.
+
+Will send out once the tests are done.
 
 Thanks,
-Amir.
+Joseph
+
+
+On 11/27/26 11:33 AM, Heming Zhao wrote:
+> This patch set migrates ocfs2 Direct I/O (DIO) from buffer_head mode
+> to iomap mode. It is based on commit aebb72744764 (v7.4-rc3), and
+> also incorporates Joseph's code and ideas.
+> 
+> v12.1 changelog:
+> patch 1/3: no change
+> 
+> patch 2/3:
+>  - patch [2/3]: add "Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>".
+>    Joseph already gave his reviewed-by on v10.
+> 
+> patch 3/3:
+> 
+> sashiko: [High] ocfs2: missing fsync tid and i_blocks update in ocfs2_dio_end_io_write()
+> fix: updating oi->i_sync_tid, oi->i_datasync_tid in ocfs2_write_end_nolock()
+>      and ocfs2_dio_end_io_write()
+> 
+> sashiko: [High] ocfs2: ocfs2_dio_cleanup_range() fails on zeroed folios past i_size
+> fix: rewrite the clean dirty pages api ocfs2_dio_cleanup_range(). Add a new
+>      function ocfs2_write_range_buffers() which directly syncs dirty buffer
+>      head. the previous code in v12 used filemap_write_and_wait_range() which
+>      only clears folio dirty flag but leaves BH_Dirty set on the buffer_heads.
+>  
+> sashiko: [High] ocfs2: missing IOMAP_F_DIRTY in ocfs2_iomap_begin() for
+>          uncommitted metadata
+> fix: set IOMAP_F_DIRTY when oi->i_datasync_tid changes in ocfs2_iomap_begin.
+>      without this change, the uncommitted metadata changes will be skipped 
+>      in the iomap path.
+> 
+> sashiko: [Medium] ocfs2: overestimated metadata reservation in 
+>         ocfs2_write_begin_nolock() for DIO
+> fix: refactory ocfs2_lock_allocators(), change parameter extents_to_split to
+>      max_recs_needed. this change fits for the new iomap direct write path
+> 
+> sashiko: [Medium] ocfs2: per-cluster multi-MB allocation thrashing on ENOSPC in
+>          ocfs2_dio_wr_map_blocks()
+> fix: remove retry logic in ocfs2_dio_wr_map_blocks() when ocfs2_write_begin_nolock()
+>      returns -ENOSPC. This retry logic is ineffective when the disk space is
+>      exhausted, as it only works if another process releases space while -ENOSPC
+>      occurs.
+> 
+> sashiko: [Medium] ocfs2: stale inode state after lock drop in ocfs2_dio_upgrade_rw_lock()
+> fix: remove ocfs2_dio_upgrade_rw_lock() and its calling logic. After this removal,
+>      the rw_lock behavior is the same as before this patch set.
+> 
+> 
+> 
+> --------------
+> # test report
+> 
+> This patch set has been tested on 7.4-rc3 kernel
+> 
+> ## ltp
+> 
+> runltp -f dio -d /mnt/ocfs2/
+> 
+> results: passed
+> 
+> 
+> ## xfstests
+> 
+> ./check -g quick -T -b -s ocfs2 -e generic/081 \
+> -e generic/266 -e generic/272 -e generic/281 \
+> -e generic/338 -e generic/347 -e generic/361 \
+> -e generic/628 -e generic/629 -e generic/648 -e generic/650 
+> 
+> OCFS2_MKFS_LOCAL_OPT="-b 2K -C 8K --fs-features=local --fs-feature-level=max-features"
+> Failures: generic/003 generic/056 generic/075 generic/091 generic/094
+> generic/112 generic/177 generic/211 generic/225 generic/263 generic/321
+> generic/322 generic/329 generic/331 generic/370 generic/376 generic/424
+> generic/448 generic/467 generic/477 generic/481 generic/498 generic/510
+> generic/512 generic/513 generic/534 generic/537 generic/552 generic/557
+> generic/563 generic/564 generic/578 generic/588 generic/607 generic/620
+> generic/630 generic/755 generic/759 generic/760 generic/771 generic/777
+> generic/779 generic/784 ocfs2/001
+> Failed 44 of 632 tests
+> 
+> ## fio
+> 
+> no test
+> 
+> -------------
+> patchset history
+> 
+> v1 patch set:
+> https://lore.kernel.org/ocfs2-devel/20260724052559.15409-1-heming.zhao@suse.com/
+> v2 patch set:
+> https://lore.kernel.org/ocfs2-devel/20260727061802.18485-1-heming.zhao@suse.com/
+> v3 patch set:
+> https://lore.kernel.org/ocfs2-devel/20261018143319.22329-1-heming.zhao@suse.com/
+> v3 sashiko review:
+> https://sashiko.dev/#/patchset/20261018143319.22329-1-heming.zhao%40suse.com
+> v4 patch set:
+> https://lore.kernel.org/ocfs2-devel/20261103135605.22943-1-heming.zhao@suse.com/
+> v4 sashiko review:
+> https://sashiko.dev/#/patchset/20261103135605.22943-1-heming.zhao%40suse.com
+> v5 patch set:
+> https://lore.kernel.org/ocfs2-devel/20261105071930.16399-1-heming.zhao@suse.com/
+> v5 sashiko review:
+> https://sashiko.dev/#/patchset/20261105071930.16399-1-heming.zhao%40suse.com
+> v6 patch set:
+> https://lore.kernel.org/ocfs2-devel/20261115154013.9379-1-heming.zhao@suse.com/
+> v6 sashiko review:
+> https://sashiko.dev/#/patchset/20261115154013.9379-1-heming.zhao%40suse.com
+> v7 patch set:
+> https://lore.kernel.org/ocfs2-devel/20261118002050.9019-1-heming.zhao@suse.com/
+> v7 sashiko review:
+> - https://sashiko.dev/#/patchset/20261117150053.18417-1-heming.zhao%40suse.com
+> - https://sashiko.dev/#/patchset/20261118002050.9019-1-heming.zhao%40suse.com
+> v8 patch set:
+> https://lore.kernel.org/ocfs2-devel/20261119064029.11910-1-heming.zhao@suse.com/
+> v8 sashiko review:
+> https://sashiko.dev/#/patchset/20261119064029.11910-1-heming.zhao%40suse.com
+> v9 patch set:
+> https://lore.kernel.org/ocfs2-devel/20261120060014.12087-1-heming.zhao@suse.com/
+> v9 sashiko review:
+> https://sashiko.dev/#/patchset/20261120060014.12087-1-heming.zhao%40suse.com
+> v10 patch set:
+> https://lore.kernel.org/ocfs2-devel/20261124045501.10281-1-heming.zhao@suse.com/
+> v10 sashiko review:
+> https://sashiko.dev/#/patchset/20261124045501.10281-1-heming.zhao%40suse.com
+> v11 patch set:
+> https://lore.kernel.org/ocfs2-devel/20261124152623.7838-1-heming.zhao@suse.com/
+> v11 sashiko review:
+> https://sashiko.dev/#/patchset/20261124152623.7838-1-heming.zhao%40suse.com
+> v12 patch set:
+> https://lore.kernel.org/ocfs2-devel/20261125154626.22335-1-heming.zhao@suse.com/
+> v12 sashiko review:
+> https://sashiko.dev/#/patchset/20261125154626.22335-1-heming.zhao%40suse.com 
+> 
+> -------------------
+> Heming Zhao (3):
+>   ocfs2: Add new ocfs2_map_blocks() to introduce iomap feature
+>   ocfs2: switch DIO read path from buffer_head to iomap
+>   ocfs2: switch dio write path from buffer_head to iomap
+> 
+>  fs/ocfs2/Kconfig        |    2 +-
+>  fs/ocfs2/aops.c         | 1950 +++++++++++++++++++++++++++++++--------
+>  fs/ocfs2/aops.h         |   43 +-
+>  fs/ocfs2/extent_map.c   |   34 +-
+>  fs/ocfs2/extent_map.h   |    3 +
+>  fs/ocfs2/file.c         |  294 +++++-
+>  fs/ocfs2/inode.h        |    9 +
+>  fs/ocfs2/mmap.c         |    2 +-
+>  fs/ocfs2/ocfs2.h        |   25 +-
+>  fs/ocfs2/refcounttree.c |    2 +
+>  fs/ocfs2/suballoc.c     |   50 +-
+>  fs/ocfs2/suballoc.h     |    5 +
+>  fs/ocfs2/super.c        |    3 +
+>  13 files changed, 1976 insertions(+), 446 deletions(-)
+> 
+
