@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032962;
-	b=NpQCBOxs6GgFMFqDmuVHgN2pgV/cDmMU7g3nRKoxakQVdnpGrxx+zCTro72PRVlRPc/E
-	 KphjVEyH8qhvehYfQCN0B4YGg7yqAo/C0KkON8BkS7zlzbhOusOU1H8Y9gDggtICUBywE
-	 LCfKVx9PM3tGmNKoM4vQaOVhAebkthdCsju2Ekato87uCOLe7qRDfwI5PvUccKHF3bzKg
-	 vDA2jw3xwfw7DIOMXcUoZkwBDG89DL0UpL3ehcVZdCuRHGQTnrE40DAVnII8BpynRMFTd
-	 +3j3cjE0RHDaXiJMwuaAjZI9bnZevAdbP3/B33IkeFObaaNnC56jV41/8XkoDTUwt0w==
+	t=1796032966;
+	b=JDU8EffMFM+KQ2k7BmakuFcR+UwwAdc7epowkEDLFqbdA/IcHIdAWgto/tpVnCvvsmlz
+	 PVsa+H8TyJSIAGR9Q1kn6OBFLmHNYm1xOSjXGf0edIF0R+FOAZbu2ohVeCGf5giMBZOPU
+	 Ume4oVuokDSQHsKxuZ4Am16IoXxwH21b1ynNfb8Qg8jfSojGJACykhr6DU15ez5CXTUmL
+	 qlDLVdljVpmR+ib/alkbzhU/3i7a1jhGrjYpC3BD9OD/knfALWkv/ADbYmsgWc+xW32Bg
+	 c2eL8IXN2Sb6bzhv+aSKxzQuUjUhU53jGABkAGHPoDIor08V7ulRkXd/1rb2XVrSh7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032962;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032966;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=owk7xjmW17VaMmcOmjiC0x4bXDWA0bWms9tTP/BMGYg=;
-	b=kNcmUdYSK2FqKId01Obt+7A2MijZ+od96cUDVgswyPaZRb8phuLZ0hjHj0RoNoYK5t30
-	 QD0Rk4H0y0n4BLixahtPCJHMPcckJIFJ1lyqUDy2uNpatWU4vBhgeglSwXhJqNxiIHo6X
-	 HwSPlW6P458Hsi47kUYwbXAiC5pAOfpivM8xZSp95zHLmussFaATBlp1JQqoyJ+jDkoQ7
-	 IKx4sCU7yVfh2pGKx/5fvOLj2gDfEo5p/Zvh5NxTv7h4nl+jNSIDXsPXyUaC9EQ93c/GZ
-	 YqclgNIo9vNfuNpAvJRMu03SbFPOblV9M4tz2W1aQECzJ8W+HiK1hEgHQXQcyqdXbKA==
+	bh=VZioQ5RJInbvsZWYJqPBZBUG/lt5FL3dsnOrhLy6O7U=;
+	b=fvzw/2a2AtdVCjFTYgxbG4Egflp8YFVpp7b09nZb1sbuvOeyEF3mscxO89Ca31Q2U4AC
+	 iT+X+iRQIVh6xXf//bmTgip8F6cRbB0ycf3b7DgfsbSSgR9gdYniYj1Tm8NY6w8934gkp
+	 f6Rp03tPMalXJsHoDHF9hVumOJLVQlI+2Z+Kl7Ir8pXMlJcDly891ihVe87Nxr+1EOAmx
+	 uDuissg2Rr2Ld1vhzqCAhx6CMV4NYHFw4INzUy0sNAYSS/sYopI4SkqomPLRy9Md7TX9L
+	 8UQ15aNSnV/qlT9M6F21kBSeGFW2Ut9khv6W7kAascMbyWH6fpD7ykDC38e2jSMPFuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=RJ2R0H7X;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="cxCr/s8h";
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79ECE606A325
-	for <ocfs2-devel@lists.linux.dev>; Mon, 30 Nov 2026 10:02:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79ECE606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4893606A325
+	for <ocfs2-devel@lists.linux.dev>; Mon, 30 Nov 2026 10:02:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4893606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=RJ2R0H7X
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cxCr/s8h
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796032953; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=owk7xjmW17VaMmcOmjiC0x4bXDWA0bWms9tTP/BMGYg=;
-	b=RJ2R0H7X1EzHUE0Jk/qzz81e86DF5kV1VTyqvaKTyxHJHSClyoPO1N5V+0AHJ8tH1JsJufKS5nEEuKPNHi4y/wwpLow/P2idP/BGF+Zsx/SC8rp9JCBkFNi53J9+eoYvhiQm7y7reAWMRq5+OesSEBVCSv7lPhVBSBMlVq7LQ0U=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045133197;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XFj7HjJ_1796032951;
-Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XFj7HjJ_1796032951 cluster:ay36)
+	t=1796032960; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=VZioQ5RJInbvsZWYJqPBZBUG/lt5FL3dsnOrhLy6O7U=;
+	b=cxCr/s8h7CHG5vw4knSloOSY1ZeNkeNdaSUqtuZZprEW6QnuL4PUbfwsLhbs247t+lqmD+t07M7mWDrbNJ16V5O7rmBpWdP5ERcyhPxHdbykWBeZgYnS9QjtmSAhcMOuGkrXOTYKowyIaBWdbmEVXtq/azOtWidFg0Ul8m/HCWQ=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R991e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XFj7HmB_1796032959;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XFj7HmB_1796032959 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 18:02:32 +0800
+          Mon, 30 Nov 2026 18:02:39 +0800
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
 To: Heming Zhao <heming.zhao@suse.com>,
 	hch@lst.de
@@ -51,9 +51,9 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	ocfs2-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: [RFC PATCH v13 02/10] ocfs2: switch DIO read path from buffer_head to iomap
-Date: Mon, 30 Nov 2026 18:01:55 +0800
-Message-Id: <20261130100203.383093-3-joseph.qi@linux.alibaba.com>
+Subject: [RFC PATCH v13 05/10] ocfs2: record the fsync transaction when CoW makes clusters writable
+Date: Mon, 30 Nov 2026 18:01:58 +0800
+Message-Id: <20261130100203.383093-6-joseph.qi@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3
 In-Reply-To: <20261130100203.383093-1-joseph.qi@linux.alibaba.com>
 References: <20261130100203.383093-1-joseph.qi@linux.alibaba.com>
@@ -70,325 +70,35 @@ Content-Transfer-Encoding: 8bit
 
 From: Heming Zhao <heming.zhao@suse.com>
 
-Migrates the DIO read path from the legacy buffer_head infrastructure
-to the modern and more efficient iomap framework.
+ocfs2_make_clusters_writable() changes the extent tree to break a
+refcount sharing, but it does not record the transaction in the inode's
+datasync tid.  A subsequent O_DSYNC or fsync that relies on
+i_datasync_tid can therefore consider the CoW already committed and skip
+waiting for it.
 
-Under the current code, ocfs2 holds a cluster lock during DIO via
-ocfs2_iocb_set_rw_locked(), and releases the cluster lock in
-ocfs2_dio_end_io() via ocfs2_iocb_clear_rw_locked(). The lock level is
-stashed in iocb->private.
+Record it on the success path, like the other extent tree changes do.
 
-However, iomap DIO owns that field (it stores a bio there for polled I/O
-and unconditionally clears it before calling ->end_io). Any side-channel
-state packed into iocb->private is corrupted, which trips the end_io
-lock-state check.
-
-Instead, encode the unlock level by passing distinct iomap_dio_ops methods
-e.g.: ocfs2_iomap_dio_ops_r_pr ocfs2_iomap_dio_ops_w_pr for PRMODE or
-ocfs2_iomap_dio_ops_w_ex for EXMODE. Also note that the ops_w_{pr|ex} are
-defined in the next patch.
-
-Additionally, the *_iter() functions use the split __iomap_dio_rw() +
-iomap_dio_complete() API so they can determine unambiguously, from the
-return value, whether the completion handler already dropped the lock
-(real I/O, sync or -EIOCBQUEUED) or whether the caller must drop it
-(no I/O issued, or buffered fallback).
-
-The new function ocfs2_iomap_begin() performs a similar role to
-ocfs2_get_block(). While ocfs2_get_block() retrieves only one block per
-call, ocfs2_iomap_begin() can handle multiple blocks at once.
-
+Fixes: 6f70fa519976 ("ocfs2: Add CoW support.")
 Co-developed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Heming Zhao <heming.zhao@suse.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 ---
- fs/ocfs2/Kconfig |   1 +
- fs/ocfs2/aops.c  | 107 +++++++++++++++++++++++++++++++++++++++++++++--
- fs/ocfs2/aops.h  |   5 +++
- fs/ocfs2/file.c  |  60 ++++++++++++++++++++++----
- 4 files changed, 161 insertions(+), 12 deletions(-)
+ fs/ocfs2/refcounttree.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/ocfs2/Kconfig b/fs/ocfs2/Kconfig
-index 2514d36cbe015..bf1678a5eb01e 100644
---- a/fs/ocfs2/Kconfig
-+++ b/fs/ocfs2/Kconfig
-@@ -7,6 +7,7 @@ config OCFS2_FS
- 	select CRC32
- 	select QUOTA
- 	select QUOTA_TREE
-+	select FS_IOMAP
- 	select FS_POSIX_ACL
- 	select LEGACY_DIRECT_IO
- 	help
-diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
-index 64fcf6eb3d89b..21cdc5c29331d 100644
---- a/fs/ocfs2/aops.c
-+++ b/fs/ocfs2/aops.c
-@@ -4,6 +4,7 @@
-  */
- 
- #include <linux/fs.h>
-+#include <linux/iomap.h>
- #include <linux/slab.h>
- #include <linux/highmem.h>
- #include <linux/pagemap.h>
-@@ -126,6 +127,19 @@ static int ocfs2_lock_get_block(struct inode *inode, sector_t iblock,
- 	return ret;
- }
- 
-+static int ocfs2_lock_map_blocks(struct inode *inode,
-+				 struct ocfs2_map_block *map, int flags)
-+{
-+	int ret = 0;
-+	struct ocfs2_inode_info *oi = OCFS2_I(inode);
-+
-+	down_read(&oi->ip_alloc_sem);
-+	ret = ocfs2_map_blocks(inode, map, flags);
-+	up_read(&oi->ip_alloc_sem);
-+
-+	return ret;
-+}
-+
- /* ocfs2 never allocates in this function */
- int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
- 		    int flags)
-@@ -171,8 +185,11 @@ int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
- 			map->flags |= OCFS2_MAP_MAPPED;
+diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+index 4f13b5a6faa7d..485104aab14e6 100644
+--- a/fs/ocfs2/refcounttree.c
++++ b/fs/ocfs2/refcounttree.c
+@@ -3360,6 +3360,8 @@ static int ocfs2_make_clusters_writable(struct super_block *sb,
  	}
  
-+	past_eof = ocfs2_blocks_for_bytes(inode->i_sb, i_size_read(inode));
-+
- 	if (!ocfs2_sparse_alloc(osb)) {
--		if (map->pblk == 0) {
-+		/* detected a hole (unallocated extent) in a file */
-+		if (map->pblk == 0 && map->lblk < past_eof) {
- 			err = -EIO;
- 			mlog(ML_ERROR,
- 			     "iblock = %llu p_blkno = %llu blkno=(%llu)\n",
-@@ -187,8 +204,6 @@ int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
- 		}
- 	}
+ out_commit:
++	if (!ret)
++		ocfs2_update_inode_fsync_trans(handle, context->inode, 1);
+ 	ocfs2_commit_trans(osb, handle);
  
--	past_eof = ocfs2_blocks_for_bytes(inode->i_sb, i_size_read(inode));
--
- 	if (create && (map->lblk >= past_eof))
- 		map->flags |= OCFS2_MAP_NEW;
- 
-@@ -2532,6 +2547,92 @@ static ssize_t ocfs2_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
- 				    ocfs2_dio_end_io, 0);
- }
- 
-+static int ocfs2_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
-+		unsigned int flags, struct iomap *iomap, struct iomap *srcmap)
-+{
-+	int ret;
-+	struct ocfs2_map_block map;
-+	u8 blkbits = inode->i_blkbits;
-+	u64 max_lblk = (inode->i_sb->s_maxbytes - 1) >> blkbits;
-+
-+	if ((offset >> blkbits) > max_lblk)
-+		return -EINVAL;
-+
-+	/*
-+	 * Calculate the first and last logical blocks respectively.
-+	 */
-+	map.lblk = offset >> blkbits;
-+	map.len = min_t(loff_t, (offset + length - 1) >> blkbits,
-+			max_lblk) - map.lblk + 1;
-+	map.flags = 0;
-+
-+	if (flags & IOMAP_WRITE) {
-+		return -EOPNOTSUPP;
-+	}
-+
-+	ret = ocfs2_lock_map_blocks(inode, &map, 0);
-+	if (ret < 0)
-+		return ret;
-+
-+	iomap->bdev = inode->i_sb->s_bdev;
-+	iomap->offset = (u64)map.lblk << blkbits;
-+	iomap->length = (u64)map.len << blkbits;
-+
-+	if (map.pblk == 0) {
-+		iomap->type = IOMAP_HOLE;
-+		iomap->addr = IOMAP_NULL_ADDR;
-+	} else {
-+		if (map.flags & OCFS2_MAP_UNWRITTEN) {
-+			iomap->type = IOMAP_UNWRITTEN;
-+		} else if (map.flags & OCFS2_MAP_MAPPED) {
-+			iomap->type = IOMAP_MAPPED;
-+		} else {
-+			WARN_ON_ONCE(1);
-+			return -EIO;
-+		}
-+		iomap->addr = (sector_t)map.pblk << blkbits;
-+	}
-+
-+	if (map.flags & OCFS2_MAP_NEW)
-+		iomap->flags |= IOMAP_F_NEW;
-+
-+	return 0;
-+}
-+
-+int ocfs2_iomap_next(const struct iomap_iter *iter, struct iomap *iomap,
-+			    struct iomap *srcmap)
-+{
-+	int ret;
-+
-+	if (iomap->length) {
-+		ret = iomap_iter_continue(iter, iomap, srcmap, 0);
-+		if (ret <= 0)
-+			return ret;
-+	}
-+
-+	ret = ocfs2_iomap_begin(iter->inode, iter->pos, iter->len, iter->flags,
-+				iomap, srcmap);
-+	return ret < 0 ? ret : 1;
-+}
-+
-+static int ocfs2_dio_end_io_r_pr(struct kiocb *iocb, ssize_t size,
-+				int error, unsigned int flags)
-+{
-+	struct inode *inode = file_inode(iocb->ki_filp);
-+
-+	if (error)
-+		mlog_ratelimited(ML_ERROR, "Direct IO failed, bytes = %lld errno:%d",
-+				 (long long)size, error);
-+
-+	ocfs2_rw_unlock(inode, 0);
-+
-+	return error;
-+}
-+
-+const struct iomap_dio_ops ocfs2_iomap_dio_ops_r_pr = {
-+	.end_io = ocfs2_dio_end_io_r_pr,
-+};
-+
- const struct address_space_operations ocfs2_aops = {
- 	.dirty_folio		= block_dirty_folio,
- 	.read_folio		= ocfs2_read_folio,
-diff --git a/fs/ocfs2/aops.h b/fs/ocfs2/aops.h
-index 8dd6edd7c1a13..72de1e764a578 100644
---- a/fs/ocfs2/aops.h
-+++ b/fs/ocfs2/aops.h
-@@ -7,6 +7,11 @@
- #define OCFS2_AOPS_H
- 
- #include <linux/fs.h>
-+#include <linux/iomap.h>
-+
-+extern const struct iomap_dio_ops ocfs2_iomap_dio_ops_r_pr;
-+int ocfs2_iomap_next(const struct iomap_iter *iter, struct iomap *iomap,
-+			    struct iomap *srcmap);
- 
- int ocfs2_map_folio_blocks(struct folio *folio, u64 *p_blkno,
- 			  struct inode *inode, unsigned int from,
-diff --git a/fs/ocfs2/file.c b/fs/ocfs2/file.c
-index 8307c4bdc1a9f..3d717200d53a4 100644
---- a/fs/ocfs2/file.c
-+++ b/fs/ocfs2/file.c
-@@ -9,6 +9,7 @@
- 
- #include <linux/capability.h>
- #include <linux/fs.h>
-+#include <linux/iomap.h>
- #include <linux/types.h>
- #include <linux/slab.h>
- #include <linux/highmem.h>
-@@ -2399,6 +2400,26 @@ static int ocfs2_prepare_inode_for_write(struct file *file,
- 	return ret;
- }
- 
-+static bool ocfs2_should_use_dio(struct kiocb *iocb, struct iov_iter *iter,
-+				struct inode *inode)
-+{
-+	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
-+
-+	/*
-+	 * Fallback to buffered I/O if we see an inode without
-+	 * extents.
-+	 */
-+	if (OCFS2_I(inode)->ip_dyn_features & OCFS2_INLINE_DATA_FL)
-+		return false;
-+
-+	/* Fallback to buffered I/O if we do not support append dio. */
-+	if (iocb->ki_pos + iter->count > i_size_read(inode) &&
-+	    !ocfs2_supports_append_dio(osb))
-+		return false;
-+
-+	return true;
-+}
-+
- static ssize_t ocfs2_file_write_iter(struct kiocb *iocb,
- 				    struct iov_iter *from)
- {
-@@ -2588,7 +2609,8 @@ static ssize_t ocfs2_file_read_iter(struct kiocb *iocb,
- 	if (!direct_io && nowait)
- 		return -EOPNOTSUPP;
- 
--	ocfs2_iocb_init_rw_locked(iocb);
-+	if (!iov_iter_count(to))
-+		return 0; /* skip atime */
- 
- 	/*
- 	 * buffered reads protect themselves in ->read_folio().  O_DIRECT reads
-@@ -2606,8 +2628,6 @@ static ssize_t ocfs2_file_read_iter(struct kiocb *iocb,
- 			goto bail;
- 		}
- 		rw_level = 0;
--		/* communicate with ocfs2_dio_end_io */
--		ocfs2_iocb_set_rw_locked(iocb, rw_level);
- 	}
- 
- 	/*
-@@ -2628,17 +2648,39 @@ static ssize_t ocfs2_file_read_iter(struct kiocb *iocb,
- 	}
- 	ocfs2_inode_unlock(inode, lock_level);
- 
--	ret = generic_file_read_iter(iocb, to);
-+	if (direct_io && ocfs2_should_use_dio(iocb, to, inode)) {
-+		/*
-+		 * Use the split iomap DIO API so we can tell who owns the
-+		 * rw_lock on return; reads always hold it at PR level, dropped
-+		 * by ocfs2_iomap_dio_ops_r_pr(). Call it directly rather than
-+		 * through generic_file_read_iter(): iomap advances iocb->ki_pos
-+		 * itself, so the generic helper would advance ki_pos twice.
-+		 */
-+		struct iomap_dio *dio;
-+
-+		dio = __iomap_dio_rw(iocb, to, ocfs2_iomap_next,
-+				&ocfs2_iomap_dio_ops_r_pr, 0, NULL, 0);
-+		if (dio == NULL) {
-+			/* No I/O issued; rw_lock still held. */
-+			ret = 0;
-+		} else if (IS_ERR(dio)) {
-+			ret = PTR_ERR(dio);
-+			if (ret == -EIOCBQUEUED)
-+				rw_level = -1;
-+		} else {
-+			ret = iomap_dio_complete(dio);
-+			rw_level = -1;
-+		}
-+		/* never fall back to buffered read */
-+	} else {
-+		iocb->ki_flags &= ~IOCB_DIRECT;
-+		ret = generic_file_read_iter(iocb, to);
-+	}
- 	trace_generic_file_read_iter_ret(ret);
- 
- 	/* buffered aio wouldn't have proper lock coverage today */
- 	BUG_ON(ret == -EIOCBQUEUED && !direct_io);
- 
--	/* see ocfs2_file_write_iter */
--	if (ret == -EIOCBQUEUED || !ocfs2_iocb_is_rw_locked(iocb)) {
--		rw_level = -1;
--	}
--
- bail:
- 	if (rw_level != -1)
- 		ocfs2_rw_unlock(inode, rw_level);
+ out:
 -- 
 2.39.3
 
