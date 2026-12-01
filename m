@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796082981;
-	b=WoJYbBmee8sextt7wrEkMkFpzyIDs5GXaKCirc5zJdVpCQuBfL4j8ODTKa7qupHnCawq
-	 fBHEg+MUIdqwDtXGofYGrR9ZSzXPaa02tTmhNu4p7pkkJvZWVF1zFs0bmNhmLiZfEqc8A
-	 HOcSNXC/7Q2xGl2pE32ucCF1iwQPGXClbd7ga8pytcSbdCdA6SlqnSnOv2+g+YPYwEDpi
-	 ux+r31yLL1UAvWfueVkoM9x064/Lte9YSP5nCK2koOvHbWM6WfNdzNDr0LAMRldp+wg0D
-	 FWp7i+tHPaDmHP+c1H0HogmVuQSDIQZiyIiAMg/+voGXnIYZwYsVOR13QBCFD0LrT5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796082981;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+JrIhXvbJAakW9y8qUnHGl1+YcU2RMdFNNzvpaDebTI=;
-	b=0YyGyjVfEA1eVD3xdDFP52pObUrr/1E1rMGF7zD+zv+JEQx1iv0YNd0osLhYMRIpy+4e
-	 de42GFlwvEwaidRBT+IBxDe+0fBkd5wMVhiyNOE78N/hsPz8x5mMgJFOWzvzdDByMbIK9
-	 Ynxzseho1vIgzQ+8Tj0MjD8a5N4XNEeeAa0X4c0Dr+5fhluLv+OVIjEKVkvOk++TSkRkR
-	 xDaUSt/CNMzJUAnLfzz28PCBZU0mrmf9HaIU78BdYE/FrLtXsBYTojK72ESlhQy6BVIEb
-	 FzQGXr8PIr0A/3IEchSN3hRlHAkmm94guwgCt4jil1os/CLFRAOwpaqSHr9Xri0nOFA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSRZ4kJi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 310E2606A31A;
-	Mon, 30 Nov 2026 23:56:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSRZ4kJi
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796082981;
-	b=GsEeBflar1xXY9NaJYTJxa4zeiXCyGp5EZXWgKlA27fWyVvnY6GTk2aPV9hSJ6Ho049/
-	 HgfHgMaYrNiBFWFlYO4x2ZT7rCzxfAjw9hN5vSKB6q4oV2r0ewMg3qlzt8jBmOvcrvaLQ
-	 z/FYo8wxTaeL1hj/8urC4jvVSziWGj2kPfHKHCP+udz3mjg06cFxpvhpZIKqjc9HpbBjW
-	 AJMU0GBQdPhjrShXfktCHVk7+UMqoBHnHMbAjgWEu8Bm9XfqgPcvILyNaKAEjbbtpZ5qq
-	 1/9i1jWRwdKyWTRqt7ifYlxBzZ1uUmwq8+pWB2tm9TGQC1MAG/Bw8EjKXemiPISg6Jw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796082981;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+JrIhXvbJAakW9y8qUnHGl1+YcU2RMdFNNzvpaDebTI=;
-	b=YfYDsPEMu68qnzB9d+9u+EB9JHN1zzsioNXyfO6MQyCyWD4d8iDhRGSLAv/RRWiPuLD9
-	 GrOPFjPqgHEpKns8kdRlbjNS7sXB60tfl4w1qriNUxwmBdXQf//P8L8QKj1Q4kUmTVVC3
-	 v94D1O7okLw7A9HWBBuyn4VXaY/NbEXwHI2ua056KZ5o402A4DX/TFlDAr/qru8caGXk2
-	 /wFf67TI9aFn3JGaTov2WIJAT0k0+F4WHUNrPJbawneWXVt4lUpH+YYk9eNNzmcFEhgl9
-	 1pWH46MxYCQUDiPATanXc/lZU2cUI0owEKNZ9hMAsznBqaxoJspt87CcriW6PNP7TFQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796119659;
+	b=JkwH4gBbWp6JV7mwxp6JaM1mGMiTgUPvaSyHBp1NRuE33pkBakWhQ+VBYTLFl9EQSM+f
+	 8TdldAg+A4ddsO2TpdSMyCN/kN7ZuBa6zlheZR5csecXuc5H8IJbFc0IlUTH3s0Z2YPHV
+	 eOF8mx90epGOnethS9O9rdrUZnIni9CW138rNtRBL2UYG0NEwtT+KAU9MWbJXZCz8v2Ey
+	 xJxlJDgcFCeL8hwTeGgUBTTuLZ59rhS9vtH13M5cXlEuepux0gzOYXMX3ObrjR4/JUaLj
+	 zzupw5zG30StfOnbLmd9gx5bHWLXs2wGKWmAcswZzoFz5SOcoOlo1YEEjFICCaGErng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119659;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=seCz8ZwJYsJC+2DIhImcs1HmJRl7+YxzE2UTKDlM8ss=;
+	b=Nd3AHXBtbj9Jv9R2DyHXrLhq7K6w2whCw8b16GpFJzfYR0xYJdf4SmkwFdD4rrKfhrpM
+	 mh8XY7Gq4RYkWuSjdVaMz4fERZfnt3Lb0o/4zEjr3kDXhgo24/hkUHXqg3Hjg55oXHvVT
+	 eyYsOIqZBAU2cbuCvm88KOqQIAXFTUD3lJwRlQVPTBFBMmpzAYkJuOMEwZtHeoap28JvT
+	 oZKhcDDE9blWxS3bc0nr+bEwVUFloNxZ5yBZsH/t+GoIm3YQUW9nm8l1afSsWoGhiuFgi
+	 T4Qi+eLXKkjWu3/jta58xWYA4Rfeyn+nlkMdbr6t57tnGGNynW+F/5OHl0dlaZd9cIg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=iRf+16kX;
+	arc=none smtp.remote-ip=115.124.30.131
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 555A71F00896;
-	Mon, 30 Nov 2026 23:56:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796082981;
-	bh=+JrIhXvbJAakW9y8qUnHGl1+YcU2RMdFNNzvpaDebTI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=YSRZ4kJiuB4iusIVm9Bsq+URMPgkymVOu4SJeMVufKjx8wLS6HL6YYqnoRE4DIMb3
-	 NzpLTVUdB9zAxWV/3zwpw/uQcdvLVccNmgdxpM3yq43SHdxmz+qGQob700oXPJufho
-	 6b1lXiHoecYB4Vujfw4AA8cs7Yv3uMJmZL8xQT4aDvlixPh4SZ8sADRUjIfQ9ZputB
-	 wv6eermMuqu838pdoUqLlz5M/cuUcqsdQsUMQVXBPuInhiiQl/V91x8cVzTr0AsT+6
-	 Gy54Y/hKdtY+Yz/hHj5M8+KD+ovqDxTnwcEAMR/5yeIXU7Exr6bQtC7DaQTKUkQPgX
-	 qLzugm5/tBWZw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AB8FB4EB17;
-	Mon, 30 Nov 2026 23:56:19 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Mon, 30 Nov 2026 17:56:19 -0600
-Subject: [PATCH] ocfs2: don't free a NULL chunk in
- ocfs2_local_quota_add_chunk()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5A02606A325
+	for <ocfs2-devel@lists.linux.dev>; Tue,  1 Dec 2026 10:07:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5A02606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=iRf+16kX
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796119653; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=seCz8ZwJYsJC+2DIhImcs1HmJRl7+YxzE2UTKDlM8ss=;
+	b=iRf+16kXm/2N7suTTbb4Tk6RwWkh/hkxzgW4BzZNEADi2PWbc3f2X1QCcPGn0bqA3R1Dknr78Cz/tPTA5j1EvAbJMeO9vRn4WkvsL3vhj0dJIpONqT7o7u89HkPgc/EfZn8QzDKwp1J8RW6QOCV27atScOGYKZSuG7pR7GL+Bek=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R341e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045133197;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XFycgXy_1796119652;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XFycgXy_1796119652 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 18:07:32 +0800
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+To: hch@lst.de,
+	Heming Zhao <heming.zhao@suse.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Joseph Qi <joseph.qi@linux.alibaba.com>
+Subject: [RFC PATCH v14 00/10] migrate ocfs2 DIO from buffer_head to iomap
+Date: Tue,  1 Dec 2026 18:07:14 +0800
+Message-Id: <20261201100724.2909559-1-joseph.qi@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.3
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -83,115 +64,233 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-kbug-l1059-ocfs2-quota-v1-1-ea88bd28639b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIACINDmsC/yXMwQ6CMAyA4VchPdukK0Kir2I8sFmgaJiuzJgQ3
- t0px+/w/yuYJBWDc7VCkreaxrnAHSoIYzcPgnorBiZunasJ7z4P+HDUnDCG3hhfOS4d+iNxaEU
- 8E0GJn0l6/fzHl+tuy36SsPxusG1fOOryIXoAAAA=
-X-Change-ID: 20261130-kbug-l1059-ocfs2-quota-b402c6eeb200
-To: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
- Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Heming Zhao <heming.zhao@suse.com>, Jan Kara <jack@suse.cz>, 
- ocfs2-devel@lists.linux.dev, stable@vger.kernel.org, 
- Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796082979; l=3251;
- i=zzjas98@gmail.com; s=20261126; h=from:subject:message-id;
- bh=hU7L1nno1ezhxTiJY0rqbyPrOi0DXh7w/cCBz0dL5eY=;
- b=3zZ504Tjx8I31dIsY3mA4ysjIC9ZmPdyhCiCgGelB2T/JVWJGqPc68ulToPGfNSkz9T2bQIxi
- au3w+MsKY8cDm/If1AbzWkElXVWNCagiz+MuCtapUiWXDaZ1Zifkh9o
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=JH1SXIjc6vLfCjl6NzH9q8FTNJnOj4FyHWYhz1uELOE=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261126 with
- auth_id=1645
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Zijie Zhao <zzjas98@gmail.com>
+This patch set migrates ocfs2 Direct I/O (DIO) from the legacy buffer_head
+path to iomap, so ocfs2 stops being a user of __blockdev_direct_IO() and
+LEGACY_DIRECT_IO can be dropped.
 
-ocfs2_local_quota_add_chunk() allocates the in-memory chunk only after
-the local quota file has been extended. If ocfs2_extend_no_holes() or
-ocfs2_simple_size_update() fails, for example with -ENOSPC on a full
-filesystem, or if kmem_cache_alloc() fails, the function jumps to the
-out label with chunk still NULL. The out label then calls
-kmem_cache_free(ocfs2_qf_chunk_cachep, NULL).
+Reads are served by ocfs2_iomap_begin() over ocfs2_map_blocks().  Writes
+get a mapping of as many clusters as one struct iomap can describe,
+allocate their whole contiguous range with a single ocfs2_add_inode_data()
+call, and convert the unwritten extents at completion.  The kiocb is the
+identity of the I/O across ->iomap_begin() and ->end_io(), so the unwritten
+records and the append-DIO orphan entry belong to a specific write instead
+of to a buffer_head.
 
-Unlike kfree(), kmem_cache_free() does not accept NULL. It calls
-virt_to_slab() on the pointer and reads the struct page derived from
-address 0. This can oops, or warn about freeing an object that is not
-from a slab page.
+It is based on commit e5aad2bdbbee (next-20261127).
 
-Allocate the chunk before the file is extended and return right away if
-the allocation fails. Every jump to the out label then has a valid
-chunk to free. A failed allocation also no longer leaves the local
-quota file grown by two unused blocks.
+v14 changelog:
 
-Found by a static analysis tool.
+Rebased onto next-20261127.  The rest are fixes from review of v13:
 
-The fix and this changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+patch 2/10: the DIO read path calls __iomap_dio_rw() directly and so
+bypassed generic_file_read_iter(), which updates atime for DIO.  Add
+file_accessed() so relatime's 24h rule and strictatime's per-read update
+are not lost, matching ext4 and xfs.
 
-Fixes: 9e33d69f553a ("ocfs2: Implementation of local and global quota file handling")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
----
-An alternative was to keep the allocation where it was and guard the free
-with "if (chunk)". Allocating first also stops a failed allocation from
-leaving the local quota file two blocks larger.
+patch 7/10: a write that errors no longer converts its unwritten extents.
+iomap keeps dio->size counting bios that failed at completion, and a short
+write can leave the cluster tail unzeroed, so converting exposed stale
+disk blocks and swallowed the error.  Leave the extents unwritten, drop
+the zeroed folios and return the error, as ext4 and xfs do.  The orphan
+pid is now a strict ownership token: every path that leaves the entry
+zeroes it, and ocfs2_dio_clear_orphan() only removes the entry once i_size
+covers the write or nothing is allocated beyond i_size, so a later write
+cannot strand a failed write's excess clusters.
 
-Two related issues on this error path predate the patch and are left out of
-it. If ocfs2_simple_size_update() or the chunk initialisation fails, the
-extended local quota file is not shrunk back. Also, ocfs2_acquire_dquot()
-does not undo the dq_use_count it has already committed when
-ocfs2_create_local_dquot() fails. Happy to send separate patches if wanted.
+patch 8/10: the sub-page probe only checks the ends that are not page
+aligned (a page-aligned end is fully covered) and skips the tail lookup
+when it shares the head's block.  The rw_lock upgrade re-runs
+ocfs2_prepare_inode_for_write() to refresh the inode and redo CoW across
+the lock drop.  A demoted IOCB_NOWAIT write returns -EAGAIN before
+kiocb_modified() dirties the inode.
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1): fs/ocfs2/quota_local.o;
-  no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- fs/ocfs2/quota_local.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+patch 9/10: clear the folio dirty bit once the zeroed buffers are written
+out, so a RWF_NOWAIT read does not see a clean folio as needing writeback.
+The failure path still refreshes i_blocks and records the fsync
+transaction.
 
-diff --git a/fs/ocfs2/quota_local.c b/fs/ocfs2/quota_local.c
-index 8be76fa784ac..5a241d465f46 100644
---- a/fs/ocfs2/quota_local.c
-+++ b/fs/ocfs2/quota_local.c
-@@ -1003,6 +1003,13 @@ static struct ocfs2_quota_chunk *ocfs2_local_quota_add_chunk(
- 	struct buffer_head *bh = NULL, *dbh = NULL;
- 	u64 p_blkno;
- 
-+	chunk = kmem_cache_alloc(ocfs2_qf_chunk_cachep, GFP_NOFS);
-+	if (!chunk) {
-+		status = -ENOMEM;
-+		mlog_errno(status);
-+		return ERR_PTR(status);
-+	}
-+
- 	/* We are protected by dqio_sem so no locking needed */
- 	status = ocfs2_extend_no_holes(lqinode, NULL,
- 				       i_size_read(lqinode) + 2 * sb->s_blocksize,
-@@ -1018,12 +1025,6 @@ static struct ocfs2_quota_chunk *ocfs2_local_quota_add_chunk(
- 		goto out;
- 	}
- 
--	chunk = kmem_cache_alloc(ocfs2_qf_chunk_cachep, GFP_NOFS);
--	if (!chunk) {
--		status = -ENOMEM;
--		mlog_errno(status);
--		goto out;
--	}
- 	/* Local quota info and two new blocks we initialize */
- 	handle = ocfs2_start_trans(OCFS2_SB(sb),
- 			OCFS2_LOCAL_QINFO_WRITE_CREDITS +
+patch 10/10: the buffered wait starts at min(pos, i_size), so an extending
+write also waits on the cluster containing i_size, which
+ocfs2_zero_extend() skips as unwritten while a dio is in flight.
 
----
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
-change-id: 20261130-kbug-l1059-ocfs2-quota-b402c6eeb200
+patch 1/10, 3/10, 4/10, 5/10, 6/10: no functional change.
 
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
+The overall design is as in v13:
 
+patch 6/10 reworks the write context, the folio preparation and the
+unwritten extent tracking for multi-cluster mappings.  Unwritten extents
+become a range with an owner instead of one entry per cluster carrying a
+physical address; the physical cluster is looked up at conversion time
+with ocfs2_get_clusters_uncached().  The buffer_head path is ported onto
+this and still maps one cluster per call, so behaviour is unchanged.
+
+patch 7/10 switches the write path to iomap.
+ocfs2_dio_wr_map_blocks() replaces ocfs2_dio_wr_get_block() and hands out
+a mapping of as many clusters as one struct iomap can describe, up to
+16MB, stopped at the first cluster of a different kind.  Completion
+converts the recorded ranges and updates i_size.  The orphan add and
+remove and the EOF gap zeroing move to ocfs2_file_write_iter(), where
+inode_lock() serializes the writers and IOMAP_DIO_FORCE_WAIT makes an
+extending write complete before the function returns.  The kiocb passed in
+iomap_iter.private is the identity of the I/O, so the unwritten records
+belong to a specific write.  ocfs2 no longer needs LEGACY_DIRECT_IO.
+
+The mapping waits for unwritten records belonging to another dio before it
+takes the re-write fast path, and the unwritten check distinguishes its own
+records from a foreign one.  Those two arrive together: a completion that
+fails part way has already converted clusters and dropped the locks but
+still owns the records and is about to write the zeroed head/tail buffers
+over them, so the fast path must not hand them out first.
+
+Every path that falls back to generic_perform_write() upgrades the rw lock
+to EX, including the -ENOTBLK / zero-length bounce inside the direct
+branch.  Under coherency=buffered a PR lock lets another node write the
+same range directly while this node does a read-modify-write in the page
+cache.  The upgrade releases PR and takes EX as two requests, because a
+single upgrade can deadlock in the cluster lock manager when two nodes
+upgrade at once; the inode is re-prepared after the drop.
+
+patch 8/10 keeps sub-page O_DIRECT overwrites of already-written blocks
+direct.  v12.1 demoted every non-page-aligned write when
+i_blocksize(inode) < PAGE_SIZE, which on 16K and 64K page kernels is every
+ocfs2 volume, so all sub-page overwrites took an exclusive rw lock and
+failed IOCB_NOWAIT.  Probe the partial blocks at the unaligned ends with a
+no-create lookup and demote only for a hole, an unwritten extent, or an
+extending write.  The probe runs after generic_write_checks() has resolved
+O_APPEND and clamped the length and ocfs2_prepare_inode_for_write() has
+refreshed the inode.
+
+patch 9/10 writes the zeroed head/tail buffers out at mapping time.  They
+can be wholly beyond i_size until completion, and
+__block_write_full_folio() clears their dirty bit without submitting them,
+so the zeroes never reach the disk and the converted cluster exposes stale
+blocks.  Submit every buffer first and wait in a second pass, so a cluster
+spanning many folios does not cost one round trip per folio.
+
+patch 10/10 makes buffered writes wait for in-flight direct writes before
+deferring zeroing and unwritten conversion to them.  A dio that fails or
+ends short leaves the cluster unwritten while the buffered data sits in a
+dirty folio, and it reads back as zeroes once that folio is evicted.
+
+Two windows are left open deliberately:
+
+ - ocfs2_page_mkwrite() still defers zeroing and unwritten conversion to an
+   in-flight dio without waiting for it.  It holds no i_rwsem, and it is
+   reachable through get_user_pages() from bio_iov_iter_get_pages() when
+   the dio source buffer is an mmap of the same file, so a plain wait there
+   would match the dio's own records and deadlock against itself.  Closing
+   it needs a way to exclude the current task's own in-flight dio first.
+ - a failed extending dio still leaves its orphan entry and the clusters it
+   allocated beyond i_size for recovery.  The in-memory marker is kept so
+   the next extending write recovers them, but an unlink before that still
+   strands the inode until an unclean recovery.
+
+--------------
+# test report
+
+Single node, o2cb cluster stack.
+
+## ocfs2 testsuite
+
+single_run-WIP.sh -d /dev/vdb (40G), mkfs -b 4k -C 16k -N 4
+--fs-features=usrquota,grpquota, on this revision (next-20261127).
+
+79 PASSED, 3 FAILED, total runtime 5963 seconds.  Two failures are
+buildkernel data=writeback and data=ordered, both failing in 0-1 seconds
+on a missing buildkernel log file, unrelated to the filesystem, as in the
+pre-series baseline.  The third, xattr_test, fails identically on the base
+next-20261127 kernel with this series removed (flistxattr ERANGE in the
+-b 512 -C 4096 case), so it is not introduced by this series.
+
+## xfstests
+
+./check -E ocfs2.exclude <90 generic DIO tests>
+mkfs -b 4k -C 16k -N 4 --fs-features=usrquota,grpquota
+
+52 pass, 10 fail, 28 not run.  Per-test verdicts identical to the
+pre-conversion baseline.  Failures: generic/091 generic/094 generic/219
+generic/263 generic/326 generic/328 generic/521 generic/587 generic/617
+generic/733 - all pre-existing.
+
+Also run on a 1M cluster volume, so clustersize > PAGE_SIZE and the
+head/tail folio paths actually execute: sub-cluster O_DIRECT zeroing reads
+back from disk correctly, and four concurrent O_DIRECT writers over a
+shared region complete without corruption.  A sub-page test on a 1K block
+volume confirms written-block sub-page O_DIRECT overwrites stay direct and
+a demoted IOCB_NOWAIT write returns -EAGAIN without touching mtime.
+
+No WARNING, BUG or hung task in any run.  One lockdep report is seen during
+generic/113, a mmap_lock -> ocfs2 inode cluster lock chain via
+ocfs2_mmap_prepare()/ocfs2_fiemap(); it does not fail the test and is in
+code this series does not change.
+
+The DIO xfstests, 1M cluster and sub-page runs were done on the revision
+carrying the write-path fixes, whose ocfs2 write code is identical to this
+version; the ocfs2 testsuite above was run on this exact revision.
+
+-------------
+patchset history
+
+v1 patch set:
+https://lore.kernel.org/ocfs2-devel/20260724052559.15409-1-heming.zhao@suse.com/
+v2 patch set:
+https://lore.kernel.org/ocfs2-devel/20260727061802.18485-1-heming.zhao@suse.com/
+v3 patch set:
+https://lore.kernel.org/ocfs2-devel/20261018143319.22329-1-heming.zhao@suse.com/
+v4 patch set:
+https://lore.kernel.org/ocfs2-devel/20261103135605.22943-1-heming.zhao@suse.com/
+v5 patch set:
+https://lore.kernel.org/ocfs2-devel/20261105071930.16399-1-heming.zhao@suse.com/
+v6 patch set:
+https://lore.kernel.org/ocfs2-devel/20261115154013.9379-1-heming.zhao@suse.com/
+v7 patch set:
+https://lore.kernel.org/ocfs2-devel/20261118002050.9019-1-heming.zhao@suse.com/
+v8 patch set:
+https://lore.kernel.org/ocfs2-devel/20261119064029.11910-1-heming.zhao@suse.com/
+v9 patch set:
+https://lore.kernel.org/ocfs2-devel/20261120060014.12087-1-heming.zhao@suse.com/
+v10 patch set:
+https://lore.kernel.org/ocfs2-devel/20261124045501.10281-1-heming.zhao@suse.com/
+v11 patch set:
+https://lore.kernel.org/ocfs2-devel/20261124152623.7838-1-heming.zhao@suse.com/
+v12 patch set:
+https://lore.kernel.org/ocfs2-devel/20261125154626.22335-1-heming.zhao@suse.com/
+v12.1 patch set:
+https://lore.kernel.org/ocfs2-devel/20261127033313.9169-1-heming.zhao@suse.com/
+v13 patch set:
+https://lore.kernel.org/ocfs2-devel/20261130100203.383093-1-joseph.qi@linux.alibaba.com/
+
+Heming Zhao (7):
+  ocfs2: Add new ocfs2_map_blocks() to introduce iomap feature
+  ocfs2: switch DIO read path from buffer_head to iomap
+  ocfs2: add ocfs2_get_clusters_uncached()
+  ocfs2: refactor ocfs2_lock_allocators() and add a dio variant
+  ocfs2: record the fsync transaction when CoW makes clusters writable
+  ocfs2: rework the direct write context for multi-cluster mappings
+  ocfs2: switch dio write path from buffer_head to iomap
+
+Joseph Qi (3):
+  ocfs2: keep sub-page overwrites of written blocks on direct I/O
+  ocfs2: write the dio zeroed head/tail buffers out before completion
+  ocfs2: make buffered writes wait for in-flight direct writes
+
+ fs/ocfs2/Kconfig        |    2 +-
+ fs/ocfs2/aops.c         | 2262 ++++++++++++++++++++++++++++++++-------
+ fs/ocfs2/aops.h         |   45 +-
+ fs/ocfs2/extent_map.c   |   34 +-
+ fs/ocfs2/extent_map.h   |    3 +
+ fs/ocfs2/file.c         |  381 ++++++-
+ fs/ocfs2/inode.h        |    8 +
+ fs/ocfs2/mmap.c         |    3 +-
+ fs/ocfs2/ocfs2.h        |   25 +-
+ fs/ocfs2/refcounttree.c |    2 +
+ fs/ocfs2/suballoc.c     |   50 +-
+ fs/ocfs2/suballoc.h     |    5 +
+ fs/ocfs2/super.c        |    3 +
+ 13 files changed, 2374 insertions(+), 449 deletions(-)
+
+-- 
+2.39.3
 
