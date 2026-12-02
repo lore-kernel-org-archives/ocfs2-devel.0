@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239615;
-	b=5ALEjtwEzfkoPkjCTCj9IoT4jnbmCbV5qjwGP4BUMxTtuwP0ZhXJFprnJTof8ripRLbq
-	 SXITh9cY2cEc631jnTnxw8y63bY/aatqbm/7YLfFzmBy2QCSZYr2IIQFbNRkASkCezuzB
-	 /MvKotO3lHGtf1f2zV6OoEG+YYd7nI3NkgBXkInd+LSs3luEg7BH4jsN37plDQ/4abR3c
-	 8JL+9zZLm5jWu8t1Ci+pryxsVFnd+9nqC6Iw434tgbr9GpvuIGdr3fJAGakTKssBmjmRA
-	 aANRhyxsr8L636jpe+UFrt1PRUB0rGIuN/HC/0HEohlP1uZZqkc/Si9OVuo68P06O7Q==
+	t=1796240261;
+	b=KkX/qFMFAR5rIkzEnzDbjaRpSTRHSL/TEo7z4UqC2uOvPBxqqAIY64pZikPg3iMB7Og3
+	 Ps/M6gYbHKotpnybo+bpImmbBTZ1uBjPKy0EMO2PWaiemSEP31ZSl8WzxKw7K1jY+yMWA
+	 oteHgaiVA7GbIxmyJcwK6a73iVatH83QdSosbMb/4i50JPJTDprT8y6IIxoQkagFcmEZ2
+	 5ObecXInZBrjisUnR6gITgXaxxy8OWOUn9/qe1kxIzmRJ2xBC49UFXpwoYMYi0iAO+kJO
+	 fzQS8cwDUAstwiVW6n8A5AAGx7rw+yAso0ALGTaC7oejEOBBi7DNSENCH9n1dxazjAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240261;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=4zZdHq1UT7CkUH1CDIQt9QZhZzmQO/ygjy3B4eGMHJw=;
-	b=tXAcR3FsIO+QcN9gG/Ag/uSMFkZoayQ/bZC93rz6KePQalQKen9M3Khsc3IqkNywimSP
-	 FlaiIUysXhpmYXn9zQwXzLu1/5XKe9IZy8EXPEOyCnJsHsVZrv9ANjFHa4xsRtvXoelkK
-	 sxUcZl7qFB74jY1IWsxhRLM0YxGOjdW/mV40BhRDrkTqHNyauyqfaY3pQHK0yqmzxXubQ
-	 r1piwN2nuKTV+WT7Oy5hJHDoJTa8Kn8Ld4+o1/M3cIDL2K1ZxlLw1MxGuJMu281X8/u64
-	 GGMa818JDZamOnYq+8T+/x4GOhoG32ju6n2CEubIK+xl7Rt3jpqsdDjJ3fKqkIRTMLg==
+	bh=TNWJkqbMWzBnk/OODCbrk/72frTUH/9RDAZ+nQXJTS8=;
+	b=CqWMZK8iqPwmAICJyuZB5PSqq19hJaQXxt+o10OBDQejRUUIZDsdNo2WAUsurmpC5LHR
+	 DDkuOitLk+UibuskmquNU89FmS8d7APPUkrOveko7oGC3qnasSaEi+qKYiWAM8XHnzvm7
+	 gyBv7Il8vJojXkgFGCDUOPAu8jUm45683/6E6Qj/CHnOY0n87gKPdU6rMC1e88r3Nu0Sd
+	 x1KJMOIlU5WJTnHYq/gy/vHEwv4r2RrGOc68/SpzPCmY/wAEDsYBwsT/1iFDyGaIEVHp7
+	 8/QchMeUQ6RrwmOXTQpHtsKKRNq/XrqE4hcL9+DGXnnp5MEfj5MOXzqIpWIfDugvGPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pegaprox.com;
 	spf=pass smtp.mailfrom=pegaprox.com;
-	dkim=pass header.d=pegaprox.com header.i=@pegaprox.com header.a=rsa-sha256 header.s=protonmail header.b=ME+XSvEu;
-	arc=none smtp.remote-ip=109.224.244.21
-Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
+	dkim=pass header.d=pegaprox.com header.i=@pegaprox.com header.a=rsa-sha256 header.s=protonmail header.b=Fb+451Ou;
+	arc=none smtp.remote-ip=79.135.106.24
+Received: from mail-10624.protonmail.ch (mail-10624.protonmail.ch [79.135.106.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2ACA606A322
-	for <ocfs2-devel@lists.linux.dev>; Wed,  2 Dec 2026 19:26:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2ACA606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D56606A32C
+	for <ocfs2-devel@lists.linux.dev>; Wed,  2 Dec 2026 19:37:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31D56606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pegaprox.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pegaprox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pegaprox.com header.i=@pegaprox.com header.a=rsa-sha256 header.s=protonmail header.b=ME+XSvEu
+	dkim=pass (2048-bit key, unprotected) header.d=pegaprox.com header.i=@pegaprox.com header.a=rsa-sha256 header.s=protonmail header.b=Fb+451Ou
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pegaprox.com;
-	s=protonmail; t=1796239609; x=1796498809;
-	bh=4zZdHq1UT7CkUH1CDIQt9QZhZzmQO/ygjy3B4eGMHJw=;
+	s=protonmail; t=1796240256; x=1796499456;
+	bh=TNWJkqbMWzBnk/OODCbrk/72frTUH/9RDAZ+nQXJTS8=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=ME+XSvEukvXa74BGmA02nJrq7jgJ0fUwZcb3N6w3x0+ov6dA2IL7hcFmhSw7a62bk
-	 9lqrrqEmDhVlKhUh4XumBO7wFhxnZpngqaN4QNrhokCJRwmHW9XMAYyP+pK8FKZvia
-	 jgW1i4zLQtNLKqZKQa7CB/SCV1dAQ4FQ/RktrlUVszuSy+p0CzF4hTWwf5amIIu6W1
-	 GZq0dW3bLkujBugXFM12rKupvNQtQrs4nQfrcZ9P8QCKpf8Wk305q1ZroDYX2vue3K
-	 S4oMJcciYvVjP0pODnDNgEIE8HtVfMO6rLfv8A5/Acv8+d+JA9Kf0ifHVgRev7GXg4
-	 4gst7q6Y83Z1Q==
-Date: Wed, 02 Dec 2026 19:26:39 +0000
-To: "joseph.qi@linux.alibaba.com" <joseph.qi@linux.alibaba.com>
+	b=Fb+451Oud8BWpRLp+rvtcYQrdwHqcTz3cnWyNFEa8anJgsJxDzilBsfcAVOU5R0Um
+	 BZwycXeL5LY8g80GZOf8VWXogSlThj4zWuvauDe62rBdlgaEi+kd4rHQC1ialgIj5o
+	 56w1rd4UyFL5GVVFYjYcQOe7X+RPx0AkOd63ye89SmYNvhh5pP8JlUK86nngsMo8QU
+	 4e4avjagv54e2c39ggvbMrjy6csxyzWmsSd5oBCs/BhiDe6ASeWVMLw7zUoFiVTZp+
+	 fvifICT4dUEQvh0u7ttBhxiN9gCIR6bMDtv9QJmA6QkQm3yB+PwOi80S34sYQj77Lo
+	 Mfb29aC7O3XUA==
+Date: Wed, 02 Dec 2026 19:37:32 +0000
+To: "stable@vger.kernel.org" <stable@vger.kernel.org>
 From: Nico Schmidt <nico.schmidt@pegaprox.com>
-Cc: "akpm@linux-foundation.org" <akpm@linux-foundation.org>, "hch@lst.de" <hch@lst.de>, "heming.zhao@suse.com" <heming.zhao@suse.com>, "jlbec@evilplan.org" <jlbec@evilplan.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "mark@fasheh.com" <mark@fasheh.com>, "ocfs2-devel@lists.linux.dev" <ocfs2-devel@lists.linux.dev>
-Subject: Re: [RFC PATCH v14 00/10] migrate ocfs2 DIO from buffer_head to iomap
-Message-ID: <XvWUYQJNxCY7Tr8fJbQxT7oIAti_xMh1UlG85gH5_Yt9z70Lu21lVvsFdYSlQRgseote3jTXPnFgxH_m-9IC7Q-uznbqUjd570dn5FGdOR8=@pegaprox.com>
+Cc: "hch@lst.de" <hch@lst.de>, "axboe@kernel.dk" <axboe@kernel.dk>, "joseph.qi@linux.alibaba.com" <joseph.qi@linux.alibaba.com>, "heming.zhao@suse.com" <heming.zhao@suse.com>, "ocfs2-devel@lists.linux.dev" <ocfs2-devel@lists.linux.dev>
+Subject: Request: 38273e7b153d ("direct-io: remove IOCB_NOWAIT support") for 6.1, 6.6, 6.12 and 6.18
+Message-ID: <a6_KAB8dr0nt5Rr12p7PC4oQGAoMGRbPSMJtzv8LX1g0lNo9wUL4uPv_6TIcs6K3-Rwu494KFDwYk9kSlrd0eNrSmnrfr83BPAsX4hUBoww=@pegaprox.com>
 Feedback-ID: 208290179:user:proton
-X-Pm-Message-ID: 14ad8f2917ecbbe3c45e7497b39603552d2a6a14
+X-Pm-Message-ID: c2ab6fdc979ca4bd60335193dc7db1d25c703e29
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -64,69 +64,58 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi Joseph,
+Hi,
 
-thanks for the quick answer. As offered, I ran v14 on our multipath SAN
-lab. In short: no data errors, the two-node and crash runs passed, and
-one small issue with error logging on misaligned reads (below).
+please consider 38273e7b153d ("direct-io: remove IOCB_NOWAIT support")
+for the 6.1, 6.6, 6.12 and 6.18 trees. It went into 7.1 as a dead code
+removal, but it also fixes a real bug: O_DIRECT writes through io_uring
+fail with EIO on ocfs2 when the device is dm-multipath.
 
-Setup:
-- next-20261127, with and without v14, x86_64, Debian 13 userspace,
-  the nodes are KVM guests
-- one TrueNAS iSCSI LUN (100 GiB, 512 byte logical blocks) over two
-  paths, dm-multipath with two path groups
-- mkfs.ocfs2 -b 4K -C 1M -T vmstore -N 4, o2cb, local heartbeat
-- the second node ran a 7.0 distribution kernel (Proxmox 7.0.6), so the
-  domain had the old and the new DIO path side by side
+How it happens on the trees above:
+- ocfs2_file_open() sets FMODE_NOWAIT, so io_uring first issues each
+  write with IOCB_NOWAIT.
+- ocfs2 uses the legacy fs/direct-io.c, which sets REQ_NOWAIT on write
+  bios when IOCB_NOWAIT is set.
+- dm-multipath does not support REQ_NOWAIT, so submit_bio_noacct() ends
+  the bio with BLK_STS_NOTSUPP.
+- dio_bio_complete() maps every status except BLK_STS_AGAIN to -EIO, so
+  the write fails with EIO ("ocfs2_dio_end_io ... Direct IO failed,
+  bytes =3D -5") instead of returning -EAGAIN for io_uring to retry.
 
-Results:
-1. One node, base and v14: qemu-io growing a qcow2 with aio=3Dio_uring,
-   native and threads; fio O_DIRECT extending writes with io_uring at
-   iodepth 1 and 16, libaio and pvsync2; RWF_NOWAIT; local mode; ext4
-   on the same map as a control. No errors on either kernel.
-2. Two nodes writing at the same time (v14 with io_uring, 7.0 with
-   libaio): per node a 1 GiB extending sequential file and 512 MiB of
-   random writes into its own half of one shared sparse file, 64k
-   blocks, crc32c verify. Then each node verified the data of the
-   other with the page cache dropped. No errors.
-3. Crash: SysRq-b on the v14 node while both were writing. The other
-   node evicted it after the idle timeout, became recovery master and
-   replayed slot 0. Its verified writer saw no error; the longest
-   single write took 12.5 s.
+Writes that need new clusters return -EAGAIN earlier in ocfs2 and are
+fine; writes into already allocated space fail. In practice this hits
+QEMU guests whose qcow2 images sit on ocfs2 over multipath with
+aio=3Dio_uring, which Proxmox VE uses by default for directory storages.
+The guest sees write errors and remounts read-only. A plain SCSI path
+supports REQ_NOWAIT and is not affected.
 
-The issue: ocfs2_dio_end_io_r_pr() logs every error it gets, and with
-iomap an O_DIRECT read into a misaligned user buffer, which correctly
-fails with EINVAL, now reaches it:
+The commit message says that no filesystem using the legacy direct I/O
+code sets FMODE_NOWAIT; ocfs2 does (since 4.17), which is how the
+removal fixed this.
 
-  (qemu-io,6254,1):ocfs2_dio_end_io_r_pr:3980 ERROR: Direct IO failed, byte=
-s =3D 0 errno:-22
+Reproducer, any ocfs2 volume (cluster or local mode) on a dm-multipath
+map:
 
-Reproducer: preadv() of 4096 bytes at offset 0 on an O_DIRECT fd, into
-a buffer at a page address + 1. A misaligned length (1 byte) does not
-log, an aligned read does not log. QEMU probes the buffer alignment
-exactly like this when it opens an image with cache.direct=3Don
-(raw_probe_alignment() in block/file-posix.c), so with v14 every VM
-start on OCFS2 logs this line. The buffer_head path returned the EINVAL
-without logging. Maybe leave -EINVAL out there, or do not log on the
-read side at all, as ext4 and xfs do. I did not test the same on the
-write side.
+  fio --name=3Dt --filename=3D/mnt/ocfs2/f --ioengine=3Dio_uring --direct=
+=3D1 \
+      --rw=3Dwrite --bs=3D64k --size=3D64m --iodepth=3D1 --fallocate=3Dnone
 
-Tested-by: Nico Schmidt <nico.schmidt@pegaprox.com>
+fails with EIO at offset 65536. With --force_async=3D1, or with libaio
+or pvsync2, it passes.
 
-About the io_uring EIO from my first mail: it is not in the DIO code
-this series replaces, and it is fixed in mainline since 7.1. Up to 7.0,
-fs/direct-io.c set REQ_NOWAIT on write bios for IOCB_NOWAIT. ocfs2 sets
-FMODE_NOWAIT, so io_uring tries each write nonblocking first, and
-dm-multipath does not support REQ_NOWAIT: submit_bio_noacct() ends the
-bio with BLK_STS_NOTSUPP, dio_bio_complete() turns that into -EIO, and
-io_uring gets no -EAGAIN to retry with. Christoph's 38273e7b153d
-("direct-io: remove IOCB_NOWAIT support") removed that code, with the
-note that no filesystem on the legacy path sets FMODE_NOWAIT; ocfs2
-does. The commit has no stable tag, so 6.1 to 6.18 still fail. I will
-ask stable for it in a separate mail, with you on Cc.
+Tested on a two-path iSCSI LUN with dm-multipath:
+- Proxmox VE kernel 7.0.14 (7.0 based): fails
+- next-20261127 (contains the commit): passes
+- 6.18.66: fails (qemu-io growing a qcow2 with aio=3Dio_uring, cluster
+  and local mode, and the fio run above)
+- 6.18.66 + 38273e7b153d: passes, same runs; libaio, pvsync2 and
+  RWF_NOWAIT behave as before (RWF_NOWAIT still gets EAGAIN)
+
+The commit applies cleanly to 6.1.y, 6.6.y, 6.12.y and 6.18.y.
 
 The testing and the analysis were done with the help of an AI coding
-assistant (Claude); I went through the results.
+assistant (Claude); I reviewed the analysis and checked the results
+myself.
 
-Best regards,
-Nico
+Regards,
+Nico Schmidt
