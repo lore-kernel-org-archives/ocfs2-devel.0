@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301647;
-	b=PVHPARLcKSS3THYmhP6u4bhiHiCZOiLs1ibYkGMZNC5mPvadgFsZ7sF+TzLWfz2AZmIT
-	 6bwjUyMAgV/LOetiDkTLme3qQ9tdNGR1hWc9uUyTj0NSHfpWzEYP/nbNFgIc9JD3oR1E4
-	 pWuNR9Rb5QUmCPneV9LFXgObmf6uLuDb8RLv4mnYqERYQe/bonlL9D5dVWufK8QKIIAj8
-	 2I8LqLg5BwA+hg0gBZo21OpHGdlynVd+lDTqOh1XSf605nHIPsfYRBbFY533TUlQhqluH
-	 ISrBbE01Jp5u6oCcBBTrYDtR7e2RlQSfjNTcXiepuJFlEAcjBEGWTy8OA1DDuMpYQoA==
+	t=1796301649;
+	b=wcNYhZOuvPBUE0v+XFIuKh1DtGVBHjzPAZgX/iKho2B48L5E9A+zg703hPmvgHHn+QS1
+	 vgCAj751Hcm06FikFd0jhuLTuZch+avYz9VnY4txZghpmWK3NQTJIWnp3lqxle3FU9zMA
+	 t9KBhCVma52WOFkcEjKS9VvmsXyR8jadXTYi8H7yiFRUQMnP/6DtQQr9gpJgJoAMsje0A
+	 KGDI4yHoASStmiU1BXYLECtB2FTfpYrSwScfFOm7g/nHQLagaCod8Au1vso9zUdn2NlWH
+	 RlZdqhE3iTbUmozLKVm1TVmD/3asiHcvTqjG6a7VfXVwGFOWeney7Peipm38mOQgs9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301649;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aXE5vkjw1/qWBjmAQOrkLhpolDg5kQktY5qo3qyhqkc=;
-	b=P/LTQq9uGUs+EReCu/aL4GuGW8fzgHKRk/PxA9b0MKy7t+s0u8aRC7OKV711tAPWxBYj
-	 m2hBKCTCaFU5FvJSi+4pMGpnsUTFJ3/JHv7voQK4hX+IvXdHyIWM7EWumGdhAf7lq6KUa
-	 4LnMwW60m3yr34Fo4BGji8dL43jpR1qwMw1UdfC2FfJca/WzoeXGFmzjzfdIKLxbGQEJD
-	 d1DTFR5CbaIS7oWLikqup8fryaMCmubNBgLH6jJ3LwTAK5xf/Ud4a9SG6hUM34kkcQzT+
-	 jlXF7Yxy/n0Nsw7MmBJdb6oLoij/vwnJhwXE+u7FbUv+SxeGd1IbuicC6xuTCshOPjg==
+	bh=phjPvTXVSb/l7ClZgXgh7XtD01bffbAhZ9O2GghLXmM=;
+	b=GGPbH07d0Tu4RxIj5RrM/zA1hXzSYEqFuldwgtUTGzsTajLLc6NsjtO6vm3XWpv7wdye
+	 /MZyNtcnGiZP+4OepdnrVukYCQnqYHfKrxOYMGD76XfcevzBaqF5OriLKIzpDJv7pHkMr
+	 dtsYiKwkZPxJrUygVjqR4Uj1mUBiB7JCwbECEtPXUxjNLQznLzbtZQqVVmaXBYVw+2B/q
+	 i0XuWvHCLpBG5ZEesBl36r6gTyfeCQ2EqQG/JEND58Nz/WTKKIMRfzX8xscD9GNKRYUUZ
+	 r2tdhRnWqsSRTWIsz92Mv954xseSaX27etRCt+oojYA+HEAHauGsnAr5O8kMbXKoAtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HrKYesk2;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rUCxiW6z;
 	arc=none smtp.remote-ip=115.124.30.113
 Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAE0606A32F
-	for <ocfs2-devel@lists.linux.dev>; Thu,  3 Dec 2026 12:40:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAAE0606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9487606A336
+	for <ocfs2-devel@lists.linux.dev>; Thu,  3 Dec 2026 12:40:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9487606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HrKYesk2
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rUCxiW6z
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796301643; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=aXE5vkjw1/qWBjmAQOrkLhpolDg5kQktY5qo3qyhqkc=;
-	b=HrKYesk2lZ+SakHcPdDYLPrf5T17RhsfodrNvWI4VX1lnmeIM8JkqPdgBzxKxCwLebvJarhVzqAXyiYMbdsE98VRla3SWaGRGcVu2u9t3hhTyH0BFjAl1+vxyvEYhK/z53q6dZw74rT9QeyJU96hZQIh7ic9t/VCjl2WfC+4bFQ=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGEIJK5_1796301642;
-Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGEIJK5_1796301642 cluster:ay36)
+	t=1796301645; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=phjPvTXVSb/l7ClZgXgh7XtD01bffbAhZ9O2GghLXmM=;
+	b=rUCxiW6zObwwMVcQywsiCR/3/QLXQWsoDzs4aKvsVEMOB6FGR/4CmyxcoeJwkywNmZLhUOaEssn0e2+/0uVCeYxRtvH/eJXsud6Q+dFVQ83LWu/vJvh3751Arx4pTARy91G4yVW5UdbFGzhStFKM4LbNy6+qgIY2ool/FfeWokA=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGEFrDc_1796301643;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGEFrDc_1796301643 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 03 Dec 2026 20:40:42 +0800
+          Thu, 03 Dec 2026 20:40:44 +0800
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Heming Zhao <heming.zhao@suse.com>,
@@ -51,9 +51,9 @@ Cc: Mark Fasheh <mark@fasheh.com>,
 	ocfs2-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: [PATCH v16 03/10] ocfs2: add ocfs2_get_clusters_uncached()
-Date: Thu,  3 Dec 2026 20:40:30 +0800
-Message-Id: <20261203124037.4112319-4-joseph.qi@linux.alibaba.com>
+Subject: [PATCH v16 05/10] ocfs2: record the fsync transaction when CoW makes clusters writable
+Date: Thu,  3 Dec 2026 20:40:32 +0800
+Message-Id: <20261203124037.4112319-6-joseph.qi@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3
 In-Reply-To: <20261203124037.4112319-1-joseph.qi@linux.alibaba.com>
 References: <20261203124037.4112319-1-joseph.qi@linux.alibaba.com>
@@ -70,107 +70,34 @@ Content-Transfer-Encoding: 8bit
 
 From: Heming Zhao <heming.zhao@suse.com>
 
-ocfs2_get_clusters() consults the extent map cache, which merges adjacent
-on-disk records into one.  A caller that needs to operate on one on-disk
-record at a time cannot use it: the returned range may span several
-records, and inserting the lookup result back into the cache is not
-wanted either.
+ocfs2_make_clusters_writable() changes the extent tree to break a
+refcount sharing, but it does not record the transaction in the inode's
+datasync tid.  A subsequent O_DSYNC or fsync that relies on
+i_datasync_tid can therefore consider the CoW already committed and skip
+waiting for it.
 
-Factor the lookup into __ocfs2_get_clusters() with a cache flag and add
-ocfs2_get_clusters_uncached(), which reads the extent tree directly and
-leaves the cache alone.  ocfs2_get_clusters() keeps its current behaviour.
+Record it on the success path, like the other extent tree changes do.
 
-No functional change.
-
+Fixes: 6f70fa519976 ("ocfs2: Add CoW support.")
 Co-developed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Heming Zhao <heming.zhao@suse.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/ocfs2/extent_map.c | 34 ++++++++++++++++++++++++++--------
- fs/ocfs2/extent_map.h |  3 +++
- 2 files changed, 29 insertions(+), 8 deletions(-)
+ fs/ocfs2/refcounttree.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/ocfs2/extent_map.c b/fs/ocfs2/extent_map.c
-index eb5dcd17d4375..2510e68fbde85 100644
---- a/fs/ocfs2/extent_map.c
-+++ b/fs/ocfs2/extent_map.c
-@@ -602,9 +602,9 @@ int ocfs2_xattr_get_clusters(struct inode *inode, u32 v_cluster,
- 	return ret;
- }
- 
--int ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
--		       u32 *p_cluster, u32 *num_clusters,
--		       unsigned int *extent_flags)
-+static int __ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
-+				u32 *p_cluster, u32 *num_clusters,
-+				unsigned int *extent_flags, bool cache)
- {
- 	int ret;
- 	unsigned int hole_len, flags = 0;
-@@ -617,10 +617,12 @@ int ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
- 		goto out;
+diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+index 4f13b5a6faa7d..2e2f3becb8da9 100644
+--- a/fs/ocfs2/refcounttree.c
++++ b/fs/ocfs2/refcounttree.c
+@@ -3360,6 +3360,7 @@ static int ocfs2_make_clusters_writable(struct super_block *sb,
  	}
  
--	ret = ocfs2_extent_map_lookup(inode, v_cluster, p_cluster,
--				      num_clusters, extent_flags);
--	if (ret == 0)
--		goto out;
-+	if (cache) {
-+		ret = ocfs2_extent_map_lookup(inode, v_cluster, p_cluster,
-+					      num_clusters, extent_flags);
-+		if (ret == 0)
-+			goto out;
-+	}
+ out_commit:
++	ocfs2_update_inode_fsync_trans(handle, context->inode, 1);
+ 	ocfs2_commit_trans(osb, handle);
  
- 	ret = ocfs2_read_inode_block(inode, &di_bh);
- 	if (ret) {
-@@ -650,7 +652,8 @@ int ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
- 					      p_cluster, num_clusters);
- 		flags = rec.e_flags;
- 
--		ocfs2_extent_map_insert_rec(inode, &rec);
-+		if (cache)
-+			ocfs2_extent_map_insert_rec(inode, &rec);
- 	}
- 
- 	if (extent_flags)
-@@ -661,6 +664,21 @@ int ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
- 	return ret;
- }
- 
-+int ocfs2_get_clusters(struct inode *inode, u32 v_cluster, u32 *p_cluster,
-+		       u32 *num_clusters, unsigned int *extent_flags)
-+{
-+	return __ocfs2_get_clusters(inode, v_cluster, p_cluster, num_clusters,
-+				    extent_flags, true);
-+}
-+
-+int ocfs2_get_clusters_uncached(struct inode *inode, u32 v_cluster,
-+				u32 *p_cluster, u32 *num_clusters,
-+				unsigned int *extent_flags)
-+{
-+	return __ocfs2_get_clusters(inode, v_cluster, p_cluster, num_clusters,
-+				    extent_flags, false);
-+}
-+
- /*
-  * This expects alloc_sem to be held. The allocation cannot change at
-  * all while the map is in the process of being updated.
-diff --git a/fs/ocfs2/extent_map.h b/fs/ocfs2/extent_map.h
-index bc4ed59fb9257..b5b2d511ef9d5 100644
---- a/fs/ocfs2/extent_map.h
-+++ b/fs/ocfs2/extent_map.h
-@@ -32,6 +32,9 @@ void ocfs2_extent_map_insert_rec(struct inode *inode,
- 
- int ocfs2_get_clusters(struct inode *inode, u32 v_cluster, u32 *p_cluster,
- 		       u32 *num_clusters, unsigned int *extent_flags);
-+int ocfs2_get_clusters_uncached(struct inode *inode, u32 v_cluster,
-+				u32 *p_cluster, u32 *num_clusters,
-+				unsigned int *extent_flags);
- int ocfs2_extent_map_get_blocks(struct inode *inode, u64 v_blkno, u64 *p_blkno,
- 				u64 *ret_count, unsigned int *extent_flags);
- 
+ out:
 -- 
 2.39.3
 
