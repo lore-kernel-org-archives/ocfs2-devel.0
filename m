@@ -1,86 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392442;
-	b=MmoNwrz3nAGgEVMQ6PEKwqx5khGhLCzojLbeaUPqEvDvfuMqYoxKFn3xK1GY2irlTHwy
-	 tExJ0XARRDz+rfPED8T3reALqL++Xs3oePlAN8R0bpkae1OMdNTcwDcYhRfJNTD/5Rmpm
-	 ygD9T8Kkblc56DojoAHRMDGeUUicIVh01d+hYZaydDLKDKq62m1jeGtn59K84toBYFuGE
-	 J/JP3jQSrDeQXEUkh647dP/IO10zFmgj//+O3cyvgf1i647RfCKZlEHZysxPQN3U8djL9
-	 39+CM+YntP2rQ79XduHLyPWPPpgMM++BYXjetiIyagh892iAd82KUqeBPzdZDWzV4wA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392442;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=BghEw3BxIva7NcQxDSY7a81tCgFL20buPVS02AseiBo=;
-	b=jsebA/Og4uL6mW83Ia8A1ilZDXoUkZLF2+1br/jf4LW8hDQRfrDtzcSeIFBl6YCqaaCO
-	 O6giAwLVmp+TpblNQrBKEY7MG36yrT+wSi9Jvra/TxuWQOhyzAwbJnLfV+q3H/ZTsvCwy
-	 Blid0XDQUJ3MuDMmMTc6hGUVV0EZL63jKCOi5GYuGXVEVpnY6ju2cNAFcNoLVdTygHGLB
-	 ioaHnJXnVfo1wHU2zf457ckk1nHmnJYVa4Zjb0ryZErKelAVrapYUqN8hx98xpVmWtJ0z
-	 oGrXSDJSP2nTXewNJ6YQONZ0eti1L29U7dAtRVYuBOXEhaQYy8/g47KDfmifTqDJ6Gg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=PbjhPrUE;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796398036;
+	b=0Nl3+ffqQ+QT/YPiaa0nosKwwlcRMDGKXgBpmjYq8MflLe5OIRGyWniwsGC2TY9fSmYK
+	 VVCn3VKaMJAY+lQNVThhaHJQlSOsV4DqTatzpfadWY2ifuKzKmzQj2+F/Ft9y35ibDNp0
+	 +xpTOxwmskh9lLg+mGpq/mZgntwUV2JH+L27TIe3mKn1Y+Hxk3ahYNhbWZM6V9k7YlKiB
+	 je97YumwNyev25/tC08Qngv3at2YPmnHlUWLKKEwqP4pVLPdEtW98Ro0F/cqofkICtyuI
+	 zV3OSa1WdVg3ZgXgjdtBwAGDRv2Tl9FAFoEuPX0D8T90owKcz2hPGfZ4jclIMBI71og==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398036;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis;
+	bh=TwEqf63pTpPXqQm+rrn0k6tFLsrttJPzPYB3ADdLGJA=;
+	b=2vzOElBKdhTgHpi2qA6+EIr3MoaynzsIGi6YVq/MPDrf9RzDevT1JnXmzMyoogXyjKe4
+	 RNN/mQces1bYLfJsWIecbweXMIAMovOxOKvEJmQiabG/xPfXN6ODQGjaafdtAYiyFVcdc
+	 4DjR076HQ7PnZL9svmVlz6gFwTsOSl+uvQKMSgTQU4NTFr0LBxV8q7C/WfjU/ot3R03TG
+	 i7aTtp/sp/tZFCGY1i9wUUbyG6YcSXtH4/tYzf4JW4cxqhiBvy0r7Wqo5ac3XUcxDnzfY
+	 RVZ+/8NnHMNfKcxOvU3plxpMgz0hAkLptr0BtUzh2dWxIYrwTHsD0BIvxDckDl+OCMg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oracle.com;
+	spf=pass smtp.mailfrom=oracle.com;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=5BKfRuSP;
+	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=ZxehGWmj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
+Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0BE0606A336
-	for <ocfs2-devel@lists.linux.dev>; Fri,  4 Dec 2026 13:54:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0BE0606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B9FD606A335;
+	Fri,  4 Dec 2026 15:27:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B9FD606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=PbjhPrUE
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb995ade6cso532525e9.2
-        for <ocfs2-devel@lists.linux.dev>; Fri, 04 Dec 2026 05:54:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=5BKfRuSP;
+	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=ZxehGWmj
+Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BxSTK3829674;
+	Fri, 4 Dec 2026 15:27:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	corp-2026-11-19; bh=TwEqf63pTpPXqQm+rrn0k6tFLsrttJPzPYB3ADdLGJA=; b=
+	5BKfRuSP9IpImjw9BMTU0d7eUgqu0xQ0wWmbDOCsngflsxQ+W7C55vsVSdXoIrIo
+	xEPxeF+lymvk4gdyPDXxxbprxKYYgf2uEZcWlDKBSjDlF4nH4p7Qi7NOapVW1CM2
+	HGchyvqQPNbxLMRPwS8UP+7lIjHasEeMP+1DTColT/VAgOHuK3fTaneSw+neiwZ5
+	rZ4aRFzSRwNiahPNJcln/t0T4hlXhuTlbE91WHCP0HSj+z+k/AoWseXWQGGh2S4s
+	1+BfCvPvoI8kxchuAZ5Rm6tLJh5ZOT7SNSKt4kbViIQR0GrK25eFWibB4TAFLJbn
+	oB1JSQ3UuHCoiEULbuWKoQ==
+Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jbq7q0mr5-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
+	Fri, 04 Dec 2026 15:27:03 +0000 (GMT)
+Received: from pps.filterd (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4FHXcw899854;
+	Fri, 4 Dec 2026 15:27:02 GMT
+Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11010056.outbound.protection.outlook.com [52.101.56.56])
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4jbw66x8s9-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
+	Fri, 04 Dec 2026 15:27:02 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Bg/uMNH4rLymqpSwQpHRhsYHj5xZnAPDapFxAucjYauTT+OJz7XHPVhBS5ohJn9whFot2W8dY/jtB5Y4RdFZnPXd3KQGTgpusr621ejz9KOvwYhtIKEr4FmTTINmpyeBThAITJPSBotbwYVkqQ+miAXcsrkDp4RjxSmq7yzLrTtEuELzZQYQraVFTJM7koAjri2Ua/HiH7ckkqZ8ZD2cNNBTiiz7gMydX7x2ExbwEUJvwgywgQXpWRq85gIg9iFxxyUx2RDw5GKFO/dOa+b2OP6i16WnV3DMQn4UekANK2af8CaNx0YfMchmPBhjwq2kHyfbG4Kg7DJFPw4hZCrPTw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TwEqf63pTpPXqQm+rrn0k6tFLsrttJPzPYB3ADdLGJA=;
+ b=rNaae0AUKs1C+zoZQMmC6GCVXyddoIdjEYcGR90hfTRqsWiM4FyZ4jrpzWSGDhBmVnRc7pFBQl4uOKd+c9imR2VEOFkmMmQVFehNFG47v3adEhCdbnt9v/OfWVW5ne3w0bDyW9VrwMJ1A62ffr8yxUri+Ow+BWccvgm52hq+1FI/76UJIl0TQYSgWoaW4si/cPdEj/IxyS9BEorF+5STNEgil+9Gk6HiAbP3f9V+KKcl6ANfXjnWyVZTUHQhxWkE8Fm8AFmbM++8iwjsdW+/+oMs2/T75ASUHES4y0cAaqL5I1pxr7b4t0i6mVUNlJuS9wiGpErccVGUiZMNMfJr0g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796392440; x=1796997240; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BghEw3BxIva7NcQxDSY7a81tCgFL20buPVS02AseiBo=;
-        b=PbjhPrUEu1A1PTIDP3bxes5lC2k3PpV4JBqf7Rq9LWzgft4uM249DgkaWJDLA0ah18
-         r3vt9oiJR8SDFb03n2ukI1w70sgMdwJ5ozpSN9UzvEnbZQnaf3tkXHNlb2JcOW010/J5
-         YQdSgaPlXKG/aPQfxex1NRkdcus1okY5kWvIrEoGIfQBxcYdZCYaZNNWg7kGdhj1E04A
-         pmhDAkS8pqz87SMPdNVGNT+iJjMLq1pWYqib2fJpeYaU2/5dhcqpdBuG6OVK3l5667L3
-         XVTYew+Udt1shNH/tccza82pSCq8uuJmYNmRV2GoQ+B/N+JlWe6+9gosrfbY8w5VnL6R
-         5KcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796392440; x=1796997240;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BghEw3BxIva7NcQxDSY7a81tCgFL20buPVS02AseiBo=;
-        b=EjzphUxu7jKaquiZeUGOZf0AJUELTTGUNG+nNIBUR0ygRU2GI7vpX234I02AqyH/Mr
-         URHcJpSYYfRzPZhhI8dJzaFxNUwy+mfOYjLvd8hwyxKsRqSEAjAowJFHFW98RXH0sBOR
-         PL02pvDIZ7HIjZUpNqajn6tUTMLvQER4PNSzBd7sN+t0asEcVBWqVSCIP/5EQhpmc+mX
-         ZE5oV1vx0QghfvvLaFgsB4zIG6w1ijUr7AsaCdmgxKOBV8YNvCRqBiuytyI7VA/SLJEL
-         6ycZSIPuLB4S0OW//eDTyBZVHb1QAQ6FlAD2s3OiWk/GqAqyh1tw7ocaEjCOJD4tLQYx
-         3+vA==
-X-Forwarded-Encrypted: i=1; AL+hErFlZMfZrA/D2+0Kp1UIL05VT/sC7HBcpOhfJUHmFOHGneb+wHWHRs8rFn6YJp6RSNcAjKWdMZcdweXwhQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/9DfASMapES/ttSYNu8oWY4gs0p58sxCRK5ksa+suILbiCm/hl
-	1lg1eBiRRLDaFkZdhsbp4SrE40UXCAum/+Jvojw3h3QdGfUUhI8HZjMcqYO4ApF3NZc=
-X-Gm-Gg: AZFdTZfPzuCHvdsvfZB2Zx3ZdAm4GtQ2YipZoikLPV4rfNlGyOG+/lHfVPgPeB1AmPA
-	+lrDev9fTKp0noebKKoWG2nvdGtKNIeaLE2w1KFEMyN6olK8oE+JyMOEYWeQtpVOxkh2eHmiEap
-	cK0YNbP9frhISW1c8Sp+Aa5Cy7X4LpeDc7vP2d1wRzXUN+zUlpYFs8G2/VblGglFvx9gSFj9LYg
-	tx0NCDu/PbtzE4DSCP1YTGRRMFFr6LgC3T+mnme1kU/9pQXytmOhHoRB3UUwoP26gEABsQZtv7i
-	YAS5DItKlGJ+KSoy42rFMvuT7HqjEuQuvFN+RBx5CrmPbp9abeNLDB2sMrcE7Qmd87FePXsKeqG
-	vY6iBmhw4ByrzxHHUTzSw6JZlYrd5Syw2/18bJE+uyp9Fic0rQViLiuLJA8TxB6DKJAGpXQAlOF
-	ZPth84Q+FwP0EhhSrH/kn00Of1agF845pEScV8kMszgDbZLyWDMGNc/GpLMZOkZBITb+NRwR8CZ
-	QBxDBmUTjL0hSepHVZ88nrON5uARr/0JUEvO9skcbvNkXlXyFUfZiPxyZrvb2ckk+ET4EGC+Y+p
-	5G2z72dZPH9lBmgvWjP0MFo813Fc2FUPmQ==
-X-Received: by 2002:a05:600c:621b:b0:4bb:b631:92e3 with SMTP id 5b1f17b1804b1-4bbeb850ed3mr38718965e9.2.1796392440151;
-        Fri, 04 Dec 2026 05:54:00 -0800 (PST)
-Received: from [10.202.112.30] ([202.127.77.110])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7941c5dsm12392785ad.54.2026.12.04.05.53.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 05:53:59 -0800 (PST)
-Message-ID: <f1c990be-4a77-48d7-bb21-f21c1d708f4c@suse.com>
-Date: Fri, 4 Dec 2026 21:53:54 +0800
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=TwEqf63pTpPXqQm+rrn0k6tFLsrttJPzPYB3ADdLGJA=;
+ b=ZxehGWmjzJOaRP2qk0L70FxLsr0qU9kO54dSwQW+H/okAChoVi7NV9Dhz8vdEkJtOKuUV/i8+iVH4Q24Lb7JN7zZNFSNW2wLZEN/j6GN1UpCkSuQm9p3c+N0sf30257MzFJupFWw17MVXYIeUqxUColXBd6jRKgpnBVBo1HNuvw=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oracle.com;
+Received: from DM4PR10MB7505.namprd10.prod.outlook.com (2603:10b6:8:18a::7) by
+ PH0PR10MB4631.namprd10.prod.outlook.com (2603:10b6:510:41::10) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.13; Fri, 4 Dec 2026 15:26:59 +0000
+Received: from DM4PR10MB7505.namprd10.prod.outlook.com
+ ([fe80::f14:5389:d117:967c]) by DM4PR10MB7505.namprd10.prod.outlook.com
+ ([fe80::f14:5389:d117:967c%6]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
+ 15:26:58 +0000
+From: Siddh Raman Pant <siddh.raman.pant@oracle.com>
+To: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+        Joseph Qi <joseph.qi@linux.alibaba.com>,
+        Heming Zhao <heming.zhao@suse.com>
+Cc: ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+        sashiko-reviews@lists.linux.dev
+Subject: [PATCH v2 1/2] ocfs2: use the bucket accessor when restoring xattr search
+Date: Fri,  4 Dec 2026 20:56:48 +0530
+Message-ID: <20261204152650.349289-1-siddh.raman.pant@oracle.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-249784@kernel.org>
+References: <sashiko-outbox-249784@kernel.org>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2PR06CA0002.apcprd06.prod.outlook.com
+ (2603:1096:4:186::10) To DM4PR10MB7505.namprd10.prod.outlook.com
+ (2603:10b6:8:18a::7)
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -90,199 +130,165 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v16 01/10] ocfs2: Add new ocfs2_map_blocks() to introduce
- iomap feature
-To: Joseph Qi <joseph.qi@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, hch@lst.de
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261203124037.4112319-1-joseph.qi@linux.alibaba.com>
- <20261203124037.4112319-2-joseph.qi@linux.alibaba.com>
-From: Heming Zhao <heming.zhao@suse.com>
-Content-Language: en-US
-In-Reply-To: <20261203124037.4112319-2-joseph.qi@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR10MB7505:EE_|PH0PR10MB4631:EE_
+X-MS-Office365-Filtering-Correlation-Id: 284a3c9f-4da4-4167-47e2-08df521b0954
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|10070799003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|261021121427099003|261021123027099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	axZpD5E74t1IdiY7psOVkM0USu4gY3+qffbH5jCzQkrhRN4N0ctUldp4pTD5rkSfX3PXggzjfDSrCweu8VoqwsIa1n5Cm7pg4duLn7Cxvk4hsHoDzg8f3TrLQky3tgDY1wSz0Y9YgY3wflSzoxp291ZS+JFKz32+fPfSvphucXJsYMstB5NmUogVEhu/9OFEiqJ0FfuBVKPBJN1XbEZ8g4wrUO04wb4scHEytgECa3G6TTvzQK/1iT8EOhNp8kZnwf1OwuqxUdgt58bmv8Qr+VebPj4fw+Dna1Torpp8wIrTfeFLvCi3p/F04W8XIT1JUzDFQ7wd7MyNu3/DESKXgBajoJc23RCHc5KAC1t1bQihihNlh9WgG9QCcOVg81Y/i9s8+Q1f6e8yuijYIW+//lbZd6G7pOFf3c2DLg4HGHG/BkOQAUaMsiOgmpCbwlp+O1NlmIDJMH+tF8bLJzlTzS7OJunFNUIGIY1ixoCxtwZcufqTaIG7IQVivqfbjTOTli5Kx9AmvryKzlkpPpBCIneL32JmheXNPaHwDCa/DGS+GucdMFkjNyoJCxE889CjSTG/DgDf/uUyKAEr4K4s8rj0VqlG+aoBkuS8sVCgDOPCPpTcm4VqZiMjMboOW024OljMaWiCT2j+hoHSY1h6LNr9NiK80v7d7/Ou8xOBDBM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR10MB7505.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(10070799003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?fCRIRYi0eLWKy4ABx3rjp69iOI00pF4D/UIjFMLgKNLRpS8Fh687Kkcgz8DY?=
+ =?us-ascii?Q?9QULY+0SHfQVi44bBLHxAEIzV4xGywEhF2B25Obbn16nOLYdW0rXbOLMwKwZ?=
+ =?us-ascii?Q?0EFiBWyQmhUSCjFh6XSSE1cEqYRDGZAKFbehLH9xrx58dgB2HA/UYs8eDwXg?=
+ =?us-ascii?Q?VhqeKFE+JR4hN+LJ9wh5z63wpwCZaJGClVBEy3S2qKWXjPKZ25e7RmPqBwSK?=
+ =?us-ascii?Q?L4g01WuprCQ+letVsVPYBVcFs1qtH9HkYHRJO38zAGRmq0k4epGmcMBs1QHl?=
+ =?us-ascii?Q?EkrQlScc0TBJ2BQsiUR/pq9TLRS3B6P7V6hP1n86YpLyYjl76dkEuz3GG/pV?=
+ =?us-ascii?Q?3hCSUzdrQ5jTFDmrcjIR4bQfdgDh2dfLzp9XUrs9ebEvuc2H17W7+06jFqX2?=
+ =?us-ascii?Q?PMDeckp6ZP+Fhhx0+5pmPrxZPKtw/cHcS0wmNa8YSVjEg3FZ0HRkFH6Oud/1?=
+ =?us-ascii?Q?uKgBotDwN819Lah1DRQsC8QI07PvQZ9+Grc3JL24soBk10V2AkYdTA1EQqs5?=
+ =?us-ascii?Q?Ha7K0Ad3s0EHPcfndCeSed+Zv+ty3U1qdHuRbbLUr2IrpTRQ+njqhT8QIUvF?=
+ =?us-ascii?Q?NnSIgsB+RdniD1+j/EXtbs/XDXgix+p0BIYPrTR2cRgdJ0JlnHyA9giYCppn?=
+ =?us-ascii?Q?yYPmqVu4TZOAi4rvjwZYBoi973/H4T0c7KvSwECtdKNqexGBoMoYvTVD1ATM?=
+ =?us-ascii?Q?i7TahRllpoVew3VfdZyUZj54wi8tXBIPoI279F0f+QwEiOb4/VkQ09fmNBza?=
+ =?us-ascii?Q?/uR6S5SR/sl3R3I0aClzufwVtqKdLlyWoTkDphFEHdBxCZ/5E3aKMBWp0BSQ?=
+ =?us-ascii?Q?4JRh+YEnDYj2tlL7U3hNvcgqW4xiVcWuOvUKRkKG3Zw1QsMxaXdqh8CZM83L?=
+ =?us-ascii?Q?wY+jGzHqAVZxkDniGwKl79SSYQqMCWeqODQjPckHAzeBiWo/35x9IZUmhV+N?=
+ =?us-ascii?Q?ikBk6qUdCr3KYpvyu2lJ39yTNNJpgW+ezfgNlIQ+9+MzZbrE9Yd+XySIndc1?=
+ =?us-ascii?Q?AFN7aZtJQ1D0u+O6eCfsgFhtPifU4N5imHIHGLUGITSgogm22GqdR6dTZRRS?=
+ =?us-ascii?Q?5e42qRnQmHdPdkDcrpQMVqqFEnhAsIDvQ81QlIyiRuuHIO5McLAZg/2VvsrC?=
+ =?us-ascii?Q?A9xHJJ9JSSZfgKs6wvIzjG+wgnjMJlnysshLAhwBinB/oPBtVvHq8gRI8fiZ?=
+ =?us-ascii?Q?SSDejSCylnwnf1y+aAVAUPbNddOLUE5jtqiXnnjtxVFUQxm6LH55KtlMxont?=
+ =?us-ascii?Q?fzREE0hgv6rfWVHN7CEW32DXE8moa2gW1ZuyDSyI92BKrbRFOT83JRQ4slBM?=
+ =?us-ascii?Q?Nbxz/tkCcpulbmKwrNVJYltUFYGzY1Lxq/M3sSpXQSUUPJ5djiWkFcpYP6FZ?=
+ =?us-ascii?Q?E8zJY76T0owqzhr8Qds0MUgxAGkFozBI/IGX9NzqtaEtpWV12H6k885hsr9h?=
+ =?us-ascii?Q?Lf8yo/r/aMwXqrMMXnt3M3MnEOMGLrLirXr345jKsoqMio/yvyUG+qIe3/g8?=
+ =?us-ascii?Q?W/QGbtnEfvR8WxN3DuiVRtCEehvLsgsDrvzXxn9HSzDQgl+HhS5cRsC7+rrD?=
+ =?us-ascii?Q?eDRuHPau0CZ/JuSvaqI0Kpd8ahqSrxrEr1LTS8DOUqS7UUw8J3PfzEjP7ZOG?=
+ =?us-ascii?Q?Z5vOgiKQ9fh8dIw4I0UdIc2940y4VDDoweHy1NrKPg5JgltJnNlrtpHcM+mr?=
+ =?us-ascii?Q?LpB31nDDuhgzKK5ZwNhHYnHNfWyIm3dmnJFYOJFjLQzyeNg0y2C/8VDG2ZDg?=
+ =?us-ascii?Q?KDP4nmmk3qiMCair10UslLoLwQWhp/9tfA04QpTo+c/lTvzdQSG1CCfmIeGY?=
+X-MS-Exchange-AntiSpam-MessageData-1: aTDD9hzjabLQ5gMTggO/yd+7Nis6aa3ma+A=
+X-Exchange-RoutingPolicyChecked:
+	pEGAMmWduR5AA7WGps/aWCzlOX2FJfHL3qWChDa3DmcjkDZmSJQ6yngdpugWshDk8WMHDLBIcDvg/Umymq85DavQ4AC+ziJoPPEdIY0XiZu0dmmXJVVXOdkqwdjLtKtx+baHO0ezPW40MFSNBojApKhu7PfI+O1aWNgFX7en3Xk0UEXFFmIIMyRbhtkNCpYyyDEvdStvmiNU/IgukIAaBYYzpMLAjTi1TsLylGGIS3TJFA7tNmIWw98EWuDS+rZGLWz5ztYERNJypZxjVYrnavGe7BNjZHOo9oJaUGtReLPcHj33d1APyXjt+BpXfNHs6zzbE50YAUlcWLnXqeqVDw==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	mENTcHtnrlViWtD6aFdKRwGVzJzTU08rvpEfOVyqaApBgCseEP+4bvnQwIx1XQEVrGRwN9ra4n436HkHqT4Q0HyPMdkJEDWYwPfWRjkQ2GBUtHd15i63XIkgoCVnVmpVqEEL4CTXtkv2Y3K+HPYuEm3FpFDmXg3AnP9qqMIiz9B/ULalkuhSP8QdNlcK1mCj3TUPi5mq4eVwjBpd2eWbZSunQZv4rthSKA6ioL8mLcrerZeMwOgznfBZbmgPEIIF3wh2P7PHnjQ63TfKkO0vLJFX6/Oz/nNHfO/M5WVdGUZwP7Z+JNnHvg2qZ5CYOjLi4AfRgSndopNrJQQv2jz+FEk+jZ24ItqJa7wMBYw+xx1LaYqzOOU2wjPyvIYS2sqqPTuDWrzer/E16jrOq1vFaaV2c2WJ3Dqvp1T7U+TPavEroGLm+uxLBXHfdIXpVuCFuP5LmgZCe6AWBwTMFwL2jA7WZcWR7LZLP1Vna3m0tbuohTFSxb+xYnh6BdRzgToQ8ioOaq+86mR16t+bqA7tge6zc1QgwFN3ywCwaj0kZZbGZhey3z1EoMiYSIAmXnbwcPc5nJo7eUjGDCycv/+euTI8hNFpGJ/ZcaGWSZlXTbg=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 284a3c9f-4da4-4167-47e2-08df521b0954
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR10MB7505.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 15:26:58.6729
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 6Q4/SSPejTMkruYAWolJJBEYZdX1x/Ny25vKE5h0MUsLw3zCGxTjTJWL91veFkaDOiwqOdzIcIhQOcpQoepmcDE07/k64HrE36q8blndFX0=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR10MB4631
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
+ malwarescore=0 mlxscore=0 mlxlogscore=999 phishscore=0 adultscore=0
+ suspectscore=0 spamscore=0 lowpriorityscore=0 classifier=spam adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040061
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2MSBTYWx0ZWRfX5qYkiMluMghl
+ flGqzSlKgaa9XgXftG5LS0268F6cLpk3jdj9kLRrb61H71a939dhAxo4G8o4wkTAjov+35x/SAk
+ r9yj1a4Fm/dOTKpMvM0UC8eGAetOSx8dVP57GH7DU0F5re4QlsJG
+X-Proofpoint-GUID: IDX_1oy8f_51iH3gdvAVQda5JH3o0223
+X-Proofpoint-ORIG-GUID: IDX_1oy8f_51iH3gdvAVQda5JH3o0223
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2MSBTYWx0ZWRfX/KN5wKiIXodM
+ lQsDOnPaaX/yLsGAMs0KqfSq3++rvi87F4IdkWa2rgRBA8q8SQTq2YzUT+zecpuZ78B0Ug74rMQ
+ lKd8rBhfPMbW7UpRI08243mpJsCssgsqa5OZMfbANZUTFdu94XcuPeE+bDlm9nk1vr2VE7BOfFS
+ lbJccm3zLq00vazUBg7PZHimEp+ijzmYx+spu7mX3yq/2dhYecpI/Wp2HdujlaZkx7luFeVD1p+
+ BPmqE0tc5IG26nlcqweC+dGO3Zeo9XSAAmUAjK8uW62AjW9msekOCCYkrFXgm9ZwGFMRMYekYR5
+ xCQY+9AcTp/ukW+1SKtGsv/jPAvGO5bu4d/crjA37wfgsSOxwom4wW1Ifv+HPaArQKqILs/vZWP
+ Q4C91g95Rp7sarAbBabxZ+I9MNW4xlhL8JcVBrChoAFRQYHiJcyUk7g57uZXwKrz3XzrZ1oD1Xu
+ ydtQPTItkqbXj2Alg8A==
+X-Authority-Analysis: v=2.4 cv=Gf6CDgXL c=1 sm=1 tr=0 ts=6b12dbc7 cx=c_pps
+ a=XiAAW1AwiKB2Y8Wsi+sD2Q==:117 a=XiAAW1AwiKB2Y8Wsi+sD2Q==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
+ a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
+ a=3I1J8UUJPc9JN9BFgKH3:22 a=yPCof4ZbAAAA:8 a=fdC3WN4PrY33QuDp7MoA:9
 
-On 12/3/26 20:40, Joseph Qi wrote:
-> From: Heming Zhao <heming.zhao@suse.com>
-> 
-> As part of migrating OCFS2 DIO read/write code paths towards the modern
-> and performant iomap framework, here introduces ocfs2_map_blocks() to
-> replace the legacy, high-overhead buffer_head based block mapping
-> routines.
-> 
-> In addition, OCFS2_MAP_* flags are defined to bridge OCFS2 internal block
-> mapping flags with the iomap API requirements.
-> 
-> Subsequent iomap integration patches will build on this core block mapping
-> routine. The implementation draws inspiration from ext4_map_blocks().
-> 
-> Signed-off-by: Heming Zhao <heming.zhao@suse.com>
-> Reviewed-by: Christoph Hellwig <hch@lst.de>
-> Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-> ---
->   fs/ocfs2/aops.c  | 70 ++++++++++++++++++++++++++++++++++++++++++++++++
->   fs/ocfs2/aops.h  |  2 ++
->   fs/ocfs2/ocfs2.h | 25 ++++++++++++++++-
->   3 files changed, 96 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
-> index 4acdbb70882cd..64fcf6eb3d89b 100644
-> --- a/fs/ocfs2/aops.c
-> +++ b/fs/ocfs2/aops.c
-> @@ -126,6 +126,76 @@ static int ocfs2_lock_get_block(struct inode *inode, sector_t iblock,
->   	return ret;
->   }
->   
-> +/* ocfs2 never allocates in this function */
-> +int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
-> +		    int flags)
-> +{
-> +	int err = 0;
-> +	unsigned int ext_flags;
-> +	u64 max_blocks = map->len;
-> +	u64 p_blkno, count, past_eof;
-> +	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
-> +	int create = flags & OCFS2_GET_BLOCKS_CREATE;
-> +
-> +	if (OCFS2_I(inode)->ip_flags & OCFS2_INODE_SYSTEM_FILE)
-> +		mlog(ML_NOTICE, "map_block on system inode 0x%p (%llu)\n",
-> +		     inode, inode->i_ino);
-> +
-> +	err = ocfs2_extent_map_get_blocks(inode, map->lblk, &p_blkno, &count,
-> +					  &ext_flags);
-> +	if (err) {
-> +		mlog(ML_ERROR, "get_blocks() failed, inode: 0x%p, "
-> +		     "block: %llu\n", inode, map->lblk);
-> +		goto bail;
-> +	}
-> +
-> +	if (max_blocks < count)
-> +		count = max_blocks;
-> +
-> +	map->pblk = p_blkno;
-> +	map->len = count;
-> +
-> +	/*
-> +	 * If we see this on a sparse file system, then a truncate has
-> +	 * raced us and removed the cluster. We treat this as a hole
-> +	 * and skip setting the iomap flags. The caller will set
-> +	 * iomap->type to IOMAP_HOLE.
-> +	 */
-> +	if (create && map->pblk == 0 && ocfs2_sparse_alloc(osb))
-> +		goto bail;
-> +
-> +	if (p_blkno) {
-> +		if (ext_flags & OCFS2_EXT_UNWRITTEN)
-> +			map->flags |= OCFS2_MAP_UNWRITTEN;
-> +		else
-> +			map->flags |= OCFS2_MAP_MAPPED;
-> +	}
-> +
-> +	if (!ocfs2_sparse_alloc(osb)) {
-> +		if (map->pblk == 0) {
-> +			err = -EIO;
-> +			mlog(ML_ERROR,
-> +			     "iblock = %llu p_blkno = %llu blkno=(%llu)\n",
-> +			     (unsigned long long)map->lblk,
-> +			     (unsigned long long)map->pblk,
-> +			     (unsigned long long)OCFS2_I(inode)->ip_blkno);
-> +			mlog(ML_ERROR, "Size %llu, clusters %u\n",
-> +			     (unsigned long long)i_size_read(inode),
-> +			     OCFS2_I(inode)->ip_clusters);
-> +			dump_stack();
-> +			goto bail;
-> +		}
-> +	}
-> +
-> +	past_eof = ocfs2_blocks_for_bytes(inode->i_sb, i_size_read(inode));
-> +
-> +	if (create && (map->lblk >= past_eof))
-> +		map->flags |= OCFS2_MAP_NEW;
-> +
-> +bail:
-> +	return err;
-> +}
-> +
->   int ocfs2_get_block(struct inode *inode, sector_t iblock,
->   		    struct buffer_head *bh_result, int create)
->   {
-> diff --git a/fs/ocfs2/aops.h b/fs/ocfs2/aops.h
-> index 114efc9111e43..8dd6edd7c1a13 100644
-> --- a/fs/ocfs2/aops.h
-> +++ b/fs/ocfs2/aops.h
-> @@ -42,6 +42,8 @@ int ocfs2_size_fits_inline_data(struct buffer_head *di_bh, u64 new_size);
->   
->   int ocfs2_get_block(struct inode *inode, sector_t iblock,
->   		    struct buffer_head *bh_result, int create);
-> +int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
-> +		    int flags);
->   /* all ocfs2_dio_end_io()'s fault */
->   #define ocfs2_iocb_is_rw_locked(iocb) \
->   	test_bit(0, (unsigned long *)&iocb->private)
-> diff --git a/fs/ocfs2/ocfs2.h b/fs/ocfs2/ocfs2.h
-> index 8bee145e48887..0c2674615c3d6 100644
-> --- a/fs/ocfs2/ocfs2.h
-> +++ b/fs/ocfs2/ocfs2.h
-> @@ -515,7 +515,30 @@ struct ocfs2_super
->   	struct ocfs2_filecheck_sysfs_entry osb_fc_ent;
->   };
->   
-> -#define OCFS2_SB(sb)	    ((struct ocfs2_super *)(sb)->s_fs_info)
-> +/*
-> + * Logical to physical block mapping, used by ocfs2_map_blocks()
-> + *
-> + * This structure is used to pass requests into ocfs2_map_blocks()
-> + * as well as to store the information returned by ocfs2_map_blocks().
-> + * It takes less room on the stack than a struct buffer_head.
-> + */
-> +#define OCFS2_MAP_NEW			BIT(BH_New)
-> +#define OCFS2_MAP_MAPPED		BIT(BH_Mapped)
-> +#define OCFS2_MAP_UNWRITTEN		BIT(BH_Unwritten)
-> +#define OCFS2_MAP_FLAGS		(OCFS2_MAP_NEW | OCFS2_MAP_MAPPED |\
-> +				 OCFS2_MAP_UNWRITTEN)
-> +
+ocfs2_xattr_update_xattr_search() compares candidate names using a
+bucket-relative offset from the first buffer. Cluster alignment keeps
+the whole bucket in one page, so valid names are already reached
+correctly.
 
-sashiko didn't send review result to list/me, so I past them here:
-```
-Do OCFS2_MAP_NEW, OCFS2_MAP_MAPPED, and OCFS2_MAP_UNWRITTEN need to be
-tied to BH_* bit positions?
-In ext4, EXT4_MAP_* mirrors BH_* because ext4_update_bh_state() copies
-map.m_flags directly into bh->b_state using EXT4_MAP_FLAGS.  Here,
-map->flags is never copied to or from bh->b_state, and OCFS2_MAP_FLAGS
-has no users anywhere in the series.
-Similarly, ocfs2_map_blocks() duplicates the bulk of ocfs2_get_block()
-right above it without refactoring ocfs2_get_block() to share the common
-mapping logic.
-Either share the mapping core between ocfs2_get_block() and
-ocfs2_map_blocks(), or define OCFS2_MAP_* with standalone bit positions
-and drop OCFS2_MAP_FLAGS.
-```
+ocfs2_validate_xattr_bucket() already documents that the entry array
+is contiguous across the bucket's buffer heads and that cluster
+alignment keeps the whole bucket in one page. It rejects an unaligned
+bucket block number before accessing the entry array. The conversion
+adjusts each xe_name_offset to be relative to the whole bucket.
 
-I suggest keeping the current define style. Migrating direct IO to iomap
-is the first step, and we should plan to migrate buffered IO later. These
-BH_* defines may be useful at that time. If all the IO paths have been
-switched to iomap and the BH_* are no longer used, it won't be late to
-remove them.
+But less powerful AI models can trip on this code and complain about
+an OOB access because the context around the call path was missed.
 
-Thanks,
-Heming
+So let's resolve the offset with ocfs2_xattr_bucket_get_name_value()
+and select the corresponding buffer, matching the other bucket lookup
+paths which also operate under the same guarantee.
 
+Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
+---
+ fs/ocfs2/xattr.c | 32 ++++++++++++++++++++++++++++----
+ 1 file changed, 28 insertions(+), 4 deletions(-)
 
-> +struct ocfs2_map_block {
-> +	u64 pblk; /* physical block# */
-> +	u64 lblk; /* logical block# */
-> +	u64 len;  /* number of block */
-> +	unsigned int flags;
-> +};
-> +
-> +/* Flags used by ocfs2_map_blocks() */
-> +#define OCFS2_GET_BLOCKS_CREATE	(0x0001)
-> +
-> +#define OCFS2_SB(sb)	((struct ocfs2_super *)(sb)->s_fs_info)
->   
->   /* Useful typedef for passing around journal access functions */
->   typedef int (*ocfs2_journal_access_func)(handle_t *handle,
+diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
+index 71e5986bafaa..1b013ca43efb 100644
+--- a/fs/ocfs2/xattr.c
++++ b/fs/ocfs2/xattr.c
+@@ -4794,16 +4794,40 @@ static void ocfs2_xattr_update_xattr_search(struct inode *inode,
+ 	count = le16_to_cpu(xs->header->xh_count);
+ 	for (i = 0; i < count; i++) {
+ 		struct ocfs2_xattr_entry *xe = &xs->header->xh_entries[i];
++		int block_off, name_off;
+ 
+ 		if (ocfs2_xattr_get_type(xe) != xi->xi_name_index)
+ 			continue;
++
+ 		if (xe->xe_name_len != xi->xi_name_len)
+ 			continue;
+-		if (!memcmp(xs->base + le16_to_cpu(xe->xe_name_offset),
+-			    xi->xi_name, xi->xi_name_len)) {
+-			xs->here = xe;
+-			return;
++
++		/**
++		 * An empty local name/value pair takes no space, so
++		 * ocfs2_validate_xattr_entries_flat() allows offsets
++		 * just past the old storage. ocfs2_cp_xattr_block_to_bucket()
++		 * moves the data to the end of the bucket and adjusts each
++		 * offset. The empty pair then points just past the bucket.
++		 * Its name already matches, so don't look up a nonexistent
++		 * buffer.
++		 */
++		if (xi->xi_name_len) {
++			const char *name;
++
++			if (ocfs2_xattr_bucket_get_name_value(inode->i_sb,
++							      xs->header, i,
++							      &block_off,
++							      &name_off))
++				continue;
++
++			name = bucket_block(xs->bucket, block_off) + name_off;
++
++			if (memcmp(name, xi->xi_name, xi->xi_name_len))
++				continue;
+ 		}
++
++		xs->here = xe;
++		return;
+ 	}
+ 
+ 	/*
+-- 
+2.53.0
 
