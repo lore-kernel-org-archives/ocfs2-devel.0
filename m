@@ -1,49 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379028;
-	b=hr+LSlV2H3ByDMOM6w8Bp47e8VzwOkCg5o5nOISFf/Er43BKRJHhzetOBXjRutq1pBys
-	 RyBY54me8YI8b62pPFExIRxvjuejT9m+zvCc3PvKe+HeL/2jBMnCo+NbNOx8Jt+VTAQn6
-	 /Vy0Lrru8+M59Z/i43oyHpnJN+3o71FXQv7dBzapKx8p+aGs7b1mAX3DVxWizS+e1sh6s
-	 bgj1mbfkbOaXSdsvDmeMBJML0WCXhwnd7cq/fQU7vtWtrUSXlxrfw2lhF8zTYEqdt4Ktx
-	 ZSlR7s0crAk7XOeTiHjoLBJZQ63K4ehfVUE6cU7GfF47B3km3za5PZIZkuowWYCwsrQ==
+	t=1796384144;
+	b=IyECgIWh+rTf4cy7yfJrZFMDwDi2W123YTzsVeTyNGuVrumdbrpHuj3Qy91R5d5lMw0Y
+	 AB/9+wq5SlaVSURzyMZB34231e/nZnyIE442WNZM7SmZKShOJqQKpNFH/OiMvmmu/Qujo
+	 G2Re/STQgsgy4s9Z6cAKxmYa5eSZD1YzP85wRCGbvECHhsPHdyzM94DzF3w1wHRcDVUoN
+	 d4xJh9QQoiNY1FKEA4nYi92DWp1kc5YF8GdJRasmcxR0iMobwk1VKQk/JNJRAfxThqhmk
+	 +CbUnr5QaLctziywb8zj3kxLOtvm3z7t2SylniWLYS+hmz/1VTv0MrNqUX2dmXHt1fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379028;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vRXRZjxRpGKBS6cYiPQjCYejRTGwbgl/GlznjYrkO+w=;
-	b=mKq5JIyYA8VmVEF5f5YMe0D8Jx90hjF4B5NAXw7Py0CGN44H4OaG7vIgqyF00W/em+dF
-	 4B+CyRHlZDuGPM9meJS9OTYaOJU+aokWLta5iVdCW9+kFLIzt1qhObKc/C8xYRCIPUMCo
-	 8OjPb/Nky1xPqMtgNTYPvrPplLOHQW/pZ8/pbzNtUx3U8X+J+3PhZaqB8LM7gHOgdXMcy
-	 zOwVISTytyAP/u96R7W3PoaccoSQMQzIwq7cSYhlAJuA3xkamFS7Jw4gLQkYc1lAx//9D
-	 jTNzQFS6Vd20u3JGRZLX0Vgu+VY4qCINIkeDUiKJ/ZXWGeK9GHXpeXk1PZq1gbXrC8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384144;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YitumaXUGMyzmDydBmVBx3K0qHE//oCWxVRX0cLKbuI=;
+	b=efrG2S2FDJV2YHbryTcs1o+++UV4IAV8KWwziFsWLx+1oqW0LOHFCgHP8HeCKucMYbbU
+	 KV0QEKGNdA6p+m9r63WBKOatPRwR5neI/bLFsu1XPtkTWic5LP1GIj7/iapTsemSSyO7B
+	 c0QCgOR3domfXfgRKj4GDD+qmN/RKdz84UXJPaDIDggpMk6TPq3y95Fr/F5jiPBmqxgU2
+	 kk897ilR588be/2cjOcFHzVxR13WxmBUY2agBIk2/fc0xCmyjV4O/ANzjbTNpNc5iuYtz
+	 MGpI7tMnBZZ8VviX20NxlgHRaYF9kBsh5gWtXHA9Ep8XRY26eeXVvskmrmNgS07UfLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=XcHaKM7f;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p0n8gECp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC46606A322
-	for <ocfs2-devel@lists.linux.dev>; Fri,  4 Dec 2026 10:10:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FC46606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB95D606A322;
+	Fri,  4 Dec 2026 11:35:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=XcHaKM7f
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796379024; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=vRXRZjxRpGKBS6cYiPQjCYejRTGwbgl/GlznjYrkO+w=;
-	b=XcHaKM7fEGQ2ob6PUEOupnLzYO5+Nv+OJ6C9vNKwrwOl50n4C0tZ+U1D2jEpZYd5NYSLnbweqARKRj2+k4R63lYHQquVV9k09tFPyhLeSOZuw73GIplrxeAFI6w1f3CATRXavLo3o3A9Gsp6Kc3ujfiDOcvJ0QMNx7cYJQ1CRa4=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGH-20E_1796379023;
-Received: from 30.221.145.247(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGH-20E_1796379023 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 04 Dec 2026 18:10:23 +0800
-Message-ID: <415631f6-e3d0-4ed2-baa5-5a6a96781157@linux.alibaba.com>
-Date: Fri, 4 Dec 2026 18:10:22 +0800
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p0n8gECp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 272C21F00897;
+	Fri,  4 Dec 2026 11:35:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796384144;
+	bh=YitumaXUGMyzmDydBmVBx3K0qHE//oCWxVRX0cLKbuI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=p0n8gECpKHd0t2hJy9ZvQItFiFT34kfqwZQ1+MNDMHl3VmoCsTFQk3Ji5J7ey7nIw
+	 SXqZMfestZZVv5h/YREJwm6r0K2HTVhePselR3P360uR9F3iLmLgft55be3VfOm1qC
+	 1M3M42yUmZlWAxuAh3sta9PcpH/Xni4ZI4+l/1EI=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	ocfs2-devel@lists.linux.dev,
+	Christian Brauner <brauner@kernel.org>,
+	Pedro Falcato <pfalcato@suse.de>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 516/555] filemap: Add folio_next_pos()
+Date: Fri,  4 Dec 2026 19:09:19 +0900
+Message-ID: <20261204100628.464547439@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
+References: <20261204100603.988357525@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -53,124 +68,75 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ocfs2: destroy the jbd2 journal outside
- journal_shutdown_sem
-To: Franklin-Qi <yusq77@gmail.com>, ocfs2-devel@lists.linux.dev
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Heming Zhao <heming.zhao@suse.com>, linux-mm@kvack.org,
- syzbot+00969d07ff718daa64c0@syzkaller.appspotmail.com
-References: <20261204045133.110057-1-yusq77@gmail.com>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261204045133.110057-1-yusq77@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi,
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-It has been fixed in thread:
-https://lore.kernel.org/ocfs2-devel/920f7558ba0e4458b74cfb107e9dd77f.1@linux-foundation.org/
+------------------
 
-Thanks,
-Joseph
+From: Matthew Wilcox (Oracle) <willy@infradead.org>
 
-On 12/4/26 12:51 PM, Franklin-Qi wrote:
-> ocfs2_journal_shutdown() holds journal_shutdown_sem for write across
-> jbd2_journal_destroy(). Destroying the journal frees its shrinker and
-> takes shrinker_mutex. That mutex is also held around GFP_KERNEL
-> allocations, so it ranks above fs_reclaim. ocfs2_evict_inode() takes
-> the same rwsem for read from reclaim, and lockdep reports:
-> 
->   journal_shutdown_sem -> shrinker_mutex -> fs_reclaim
->     -> journal_shutdown_sem
-> 
-> The journal has already been flushed. Detach j_journal while holding
-> the rwsem so ocfs2_clear_inode() skips jbd2_journal_release_jbd_inode(),
-> then destroy the journal after dropping the lock.
-> 
-> Reproduced with the syzbot C reproducer in QEMU (PREEMPT_DYNAMIC, KASAN,
-> PROVE_LOCKING, 4 GiB). On 007722b8211f, lockdep reports the cycle. With
-> this patch, the same reproducer completes both unmounts and does not
-> report it.
-> 
-> Fixes: f277230d002d ("ocfs2: serialize inode journal access with shutdown")
-> Reported-by: syzbot+00969d07ff718daa64c0@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=00969d07ff718daa64c0
-> Signed-off-by: Franklin-Qi <yusq77@gmail.com>
-> ---
->  fs/ocfs2/inode.c   | 10 +++++-----
->  fs/ocfs2/journal.c | 17 +++++++++++++----
->  2 files changed, 18 insertions(+), 9 deletions(-)
-> 
-> diff --git a/fs/ocfs2/inode.c b/fs/ocfs2/inode.c
-> index e225a96d3753..8f8db3528414 100644
-> --- a/fs/ocfs2/inode.c
-> +++ b/fs/ocfs2/inode.c
-> @@ -1318,13 +1318,13 @@ static void ocfs2_clear_inode(struct inode *inode)
->  	oi->ip_blkno = 0ULL;
->  
->  	/*
-> -	 * ip_jinode is used to track txns against this inode. The journal is
-> -	 * flushed before it is shut down, so an inode cleaned up after that
-> -	 * has nothing left to release. Hold the shutdown lock so a journal
-> -	 * found here stays allocated until the release has finished.
-> +	 * ip_jinode tracks transactions against this inode. The journal is
-> +	 * flushed before shutdown and j_journal is cleared under this rwsem
-> +	 * before jbd2_journal_destroy(), so an inode cleaned up after that
-> +	 * has nothing left to release.
->  	 */
->  	down_read(&osb->journal_shutdown_sem);
-> -	if (osb->journal)
-> +	if (osb->journal && osb->journal->j_journal)
->  		jbd2_journal_release_jbd_inode(osb->journal->j_journal,
->  					       &oi->ip_jinode);
->  	up_read(&osb->journal_shutdown_sem);
-> diff --git a/fs/ocfs2/journal.c b/fs/ocfs2/journal.c
-> index 9c4a48887c9a..f11bc8967a6a 100644
-> --- a/fs/ocfs2/journal.c
-> +++ b/fs/ocfs2/journal.c
-> @@ -1067,6 +1067,7 @@ void ocfs2_journal_shutdown(struct ocfs2_super *osb)
->  	int status = 0;
->  	struct inode *inode = NULL;
->  	int num_running_trans = 0;
-> +	journal_t *jbd2_journal;
->  
->  	BUG_ON(!osb);
->  
-> @@ -1116,13 +1117,20 @@ void ocfs2_journal_shutdown(struct ocfs2_super *osb)
->  	}
->  
->  	/*
-> -	 * Exclude the final JBD2 inode cleanup in ocfs2_clear_inode() while
-> -	 * the journal is destroyed and freed.
-> +	 * ocfs2_clear_inode() takes this rwsem from reclaim and releases
-> +	 * ip_jinode only while j_journal is still set. The journal has
-> +	 * already been flushed, so an inode evicted from here on has
-> +	 * nothing to release. Clear the pointer before destroying the
-> +	 * journal: jbd2_journal_destroy() frees its shrinker under
-> +	 * shrinker_mutex, which is ordered above fs_reclaim.
->  	 */
->  	down_write(&osb->journal_shutdown_sem);
-> +	jbd2_journal = journal->j_journal;
-> +	journal->j_journal = NULL;
-> +	up_write(&osb->journal_shutdown_sem);
->  
->  	/* Shutdown the kernel journal system */
-> -	if (!jbd2_journal_destroy(journal->j_journal) && !status) {
-> +	if (!jbd2_journal_destroy(jbd2_journal) && !status) {
->  		/*
->  		 * Do not toggle if flush was unsuccessful otherwise
->  		 * will leave dirty metadata in a "clean" journal
-> @@ -1131,7 +1139,8 @@ void ocfs2_journal_shutdown(struct ocfs2_super *osb)
->  		if (status < 0)
->  			mlog_errno(status);
->  	}
-> -	journal->j_journal = NULL;
-> +
-> +	down_write(&osb->journal_shutdown_sem);
->  
->  	OCFS2_I(inode)->ip_open_count--;
->  
-> 
-> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+commit 4511fd86db6f8f94f8aff01044f5c69aa38f81f4 upstream.
+
+Replace the open-coded implementation in ocfs2 (which loses the top
+32 bits on 32-bit architectures) with a helper in pagemap.h.
+
+Fixes: 35edec1d52c0 (ocfs2: update truncate handling of partial clusters)
+Signed-off-by: Matthew Wilcox (Oracle) <willy@infradead.org>
+Link: https://patch.msgid.link/20251024170822.1427218-2-willy@infradead.org
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: ocfs2-devel@lists.linux.dev
+Signed-off-by: Christian Brauner <brauner@kernel.org>
+[pfalcato: ocfs2 is page-based in 6.12, use page_offset() there]
+Stable-dep-of: c6c9a4c1c9a1 ("mm: limit pagecache folio refcount when splicing into pipes")
+Signed-off-by: Pedro Falcato <pfalcato@suse.de>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/ocfs2/alloc.c        |  2 +-
+ include/linux/pagemap.h | 11 +++++++++++
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ocfs2/alloc.c b/fs/ocfs2/alloc.c
+index f33aa48a3bc57..cb86ba1ecc804 100644
+--- a/fs/ocfs2/alloc.c
++++ b/fs/ocfs2/alloc.c
+@@ -6885,7 +6885,7 @@ static void ocfs2_zero_cluster_pages(struct inode *inode, loff_t start,
+ 		ocfs2_map_and_dirty_page(inode, handle, from, to, page, 1,
+ 					 &phys);
+ 
+-		start = (page->index + 1) << PAGE_SHIFT;
++		start = page_offset(page) + PAGE_SIZE;
+ 	}
+ out:
+ 	if (pages)
+diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
+index 97e9690394dbb..aabf0de227290 100644
+--- a/include/linux/pagemap.h
++++ b/include/linux/pagemap.h
+@@ -938,6 +938,17 @@ static inline pgoff_t folio_next_index(const struct folio *folio)
+ 	return folio->index + folio_nr_pages(folio);
+ }
+ 
++/**
++ * folio_next_pos - Get the file position of the next folio.
++ * @folio: The current folio.
++ *
++ * Return: The position of the folio which follows this folio in the file.
++ */
++static inline loff_t folio_next_pos(const struct folio *folio)
++{
++	return (loff_t)folio_next_index(folio) << PAGE_SHIFT;
++}
++
+ /**
+  * folio_file_page - The page for a particular index.
+  * @folio: The folio which contains this index.
+-- 
+2.53.0
+
+
 
