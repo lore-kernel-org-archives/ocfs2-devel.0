@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796479077;
-	b=VFERflYCNFgUBFD2YVXCpk2hYuBwelX91r3RDLX495uvB9lVs0C4L76AuudQcAxXjRSV
-	 KghGFRqnnGxKphQLs5qxWZyefJbzIBqyl1T0e0jbRO2aCW9ZzAmSqMPSJQaUW3yPLAl21
-	 S68HAhLmC8eziOHCxyPeHwNAADXQNbDpgtAim/uNdPHzMX7zTDJ0lL5SxFAiTTbO3vwVI
-	 RGEdeOC0+8fdpTYHc6lgY8VL2c98XG9FsqDeag3FBdy7ix+i/NZRELnScetJVLOGvs1zV
-	 SabQ02h/4jBwXKSnTc5hn/IV8sB4pgzFtnRmNneA8K9xj5eZxUWT5aobe8Y1T1XSkBg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796479077;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796480640;
+	b=gK2cRD3GssX13LPRCx/j+NwQ/uLX8YtN7UCKtbEW72NnKuPPzZRIDQIeY8hgn7sq9FDG
+	 jNXnGuxNZI7KC2eCOl4yZ29+BPpCDBsxxmtCLHVWatoKgwnOS5st2E3sMyw2WjW3ANK14
+	 ySK2sYY7w16FvcQdEqB/ts9nLXrS+ohixZCNDomLXYqjLDS3N1kdsaTJ9C/rjslN0IgnT
+	 1x2uECLuIjKlsT5V2T1+4bUVrjglvb5TD2IDP2DBOtT0OW9K054LEEL3Vmf9GwRndoRZ2
+	 BFKRBU2zx+Ul3rOWeO5g67OtIksAqtFiJOMQdirkpHOc9qz31DfBcwfejnIDfnRDKvg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796480640;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=IYEmDFBnRgppFBZETYalY0S5C16pEnGQ7UkARdaa2So=;
-	b=DYst1v5eVsm51iRHv0ZIK4ZdRri8CCr+W/W4FMpWLcdTCbxZCf+2To83Q/7l4PI9sgaJ
-	 4nJjqNI1orvpfeUzLgcALg7aD62bgB/gHE5wg70tRg5oKPDQSrYtSnPL/3e4bUTq/W0PM
-	 yqx5+WmNvwrFuADj2ocByOO2Nav26HIUpxMZLEa0Wjt3qymbJpOM73GIK2CqXvjV6eWl3
-	 8h66PP/OvWPx+ouCqO9/eFI/gcpHhOpki6SSMkuPk4UH6FGK88mfL39NU3qSgWVvLtPfw
-	 UNYNAsh0HJf8stCB1GJSU9FVNXnvAc3mbBSHWIePJwBc7lf/2rGG5ngrQxqZN9oU0sw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=k0x0S5kkKH1nEKqm/IGhS5vU/qSHz9EIKjh2J89Rnas=;
+	b=chRaI9UYLegRIjbGfHlCQPwBWTcAxKiDq4UOj/Bi05D2lg+cc/GKo/CuumSgujY/WLYF
+	 PHlfktPVuwX8LZgL7nE49FG+Ju05qfTwIbUHvQ7wOtqymVvc0Ox0OTlNS4QnvRlAowlIR
+	 sZ9cu73XQDIEJzTTm5p/JNtdqXa6xzV2Izfkn+XBAxI1wflMDZaTKoMtruHuiBPdUpkNZ
+	 EvQc/CNfqv5Adp9eP/nF4+9iaEtqy+K/RxaImeVFKWpRLVpYFucblUiKGKszXmVzyAz+e
+	 CQPrtidRxYF+6wruLa645j8ZhqyCuRur0Tiflq2hFscwANYSuuQagRRxUfo7b+BH4aA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wQ0TVpch;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VltH6rKy;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D59606A32F
-	for <ocfs2-devel@lists.linux.dev>; Sat,  5 Dec 2026 13:57:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48D59606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2375606A32F
+	for <ocfs2-devel@lists.linux.dev>; Sat,  5 Dec 2026 14:23:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2375606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wQ0TVpch
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c553fbacdfbso22780366b.3
-        for <ocfs2-devel@lists.linux.dev>; Sat, 05 Dec 2026 05:57:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796479076; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jq/aHDbKKdMKorxE109vvX0f5zrOUVBVlB3sQ1kUCc6B3R4kxEr8kSeOtyt7uUXMf8
-         ECQOSpc0NhF+WqNSpNpMcOev9dY23Q5a8Sv3OdF4GR6wK2WLFXrrI7+KwLieXhGT4Z9S
-         KlHhwYetrgBoc87ZviXc3bW2ddw8+E//uioyougrl7h5nlUOeURfg8wix4B0B+E3x9R4
-         Akq9L00rTtL4/ikP2U5R6VtGI77aUcMhD6dBAU0x0EauRzdkzaws9k34O89ny0dVyiY+
-         VTt23nwjVWm4cQa5whKdLXyNn2yAiLcW2BvNXLHBaGZnDounidCghwcM8FQJZp+3Gt2e
-         V4aQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=IYEmDFBnRgppFBZETYalY0S5C16pEnGQ7UkARdaa2So=;
-        fh=wDcL9WJ/4E50pebUzZ37UjD4aFHldSRgQt53+yOjNy0=;
-        b=EES51VUkkEJ1TOEst/peuaG3pFq4ltAcOyH84j8VxNLAmJolR4DWUimM8VsZBswCmt
-         RAx6WtpN49qgZ7NKEyeNMIXJHgjHRpGoHzhOMUUBImu1hkESOUQnsGumUwNxpAba6K6d
-         sZ/5sxCHeCIGjLrG3VnRl0PiU0Jl/XHaQ4rm/8o/H9mu7xuit6mTcGEZRLCGKmpJQViT
-         0StwxJNbjyLip6E8+xgarfs0shZLIGP5MduRH5WCW4OD8RmdEWN01lHFW7JM0tHlfAH1
-         WqiA3Bx0EDNJaNgZ7nkuHHR74/egNd1Yc3aDPGlAq7lFEmfYtx/e98lv+Jo/YGVplJ2L
-         JQbw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VltH6rKy
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8c6c06b3321so1211986b3a.3
+        for <ocfs2-devel@lists.linux.dev>; Sat, 05 Dec 2026 06:23:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796479076; x=1797083876; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IYEmDFBnRgppFBZETYalY0S5C16pEnGQ7UkARdaa2So=;
-        b=wQ0TVpch9P30o3xb3zsRbg9X8IfO6/VSRJnUZUVSYZYIiO1LwoOxBAeaT0IthBrWGD
-         iYQa0tWlOP+TvsNma4KOAsuX7bIw39gpERM8ISVwrv2M0iOHNEokkQ9wq0xaVktVTarM
-         yELS3D0HB6/2xSC6zeLdpJ7y65rUPGZ/Q0oRWCxuKGAFf3MLZQBnoq7WrRVxZngBhR8t
-         78AXDMIwB9zmvzQcnDeKj7/dSMDcRW6wAwxL4jliZbk8R4YVWtGOPy9bSUGBu/lfRvnn
-         6X6X6+3nDzaM/am2o6DEhBLTzFT/+mMbGsWy7FOf0xyrwI4U6ATdRsf+kPDZkpKGvP0d
-         JlHg==
+        d=gmail.com; s=20260707; t=1796480638; x=1797085438; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=k0x0S5kkKH1nEKqm/IGhS5vU/qSHz9EIKjh2J89Rnas=;
+        b=VltH6rKy7os+NOTCoeIrAhdFLvOg/miodRkkm4WwxYzaMCCOOZgM91z4Xdy+9PVxuk
+         AQBdKciW/0sLqtEwvFId7EGXVSwc7DvA/P1U2YLNoHM/Fc0/ggb+WOT10cBT1Bjj/q6y
+         r7RiyUf6fgf4qB4I98/SkioEHxyIMo87PG5vbMKCwg7HpiJGZHILlRH74STNicTJMV31
+         zjs5ju5Jgzy8njdbC9NmQJaAABJxKok8hSZ+6sW+gP/Am9EchZ2cJP8S2X+zJCaEfAsz
+         igsPL90/DhkFHbVQKT3oe3TUoxbx1e+csW7bOK/ex1OPQuRqF9BCgjoZlFUOKl1tuhjg
+         PkTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796479076; x=1797083876;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=IYEmDFBnRgppFBZETYalY0S5C16pEnGQ7UkARdaa2So=;
-        b=c4QnrxA8MwFxC+cY2acKoVLAgqhbuGQEErKqlB8wIoFS4DWqKazW0TVp3OZx2BVxif
-         EXwCWnq1HYRb/8p9+PdJtplG66GKlIZioWBaZJXQsQ9M9IxrwZN9qQMcwlSX5lyu1FQB
-         4hb2i2lDsk6qKGnZ+wKiPnZ2TtCAxDdHdbOYMH3bDKYDMKQv/jfZ8INK+N6yEMRsCBib
-         hrMsQz6uztB0I78jqPD6g8H7wW0MShL5sYbewVPSoEkFczHXyu8m5t4oL/t6tZOArT5p
-         vtQFWSKm7ZvZ7lT0F52XBCuejYt9BMii4JjfBeAp0cD9ymxQnj0k5cULjQhfoCmNcn1o
-         Rv3Q==
-X-Forwarded-Encrypted: i=1; AL+hErGEDO3kVqkmKZgWs35ejgPP7yI2K5VUlaKEo6QhsjnViyqTFmRMl+0djzATxKduA4C9K2LoQ9y0j4l8Tg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+UnEM3m2mWzmERXKpMnATHSi5SKwgjYRziW4X5sYGWow25oqNr
-	DimphD2Hhq3Ta3FxN2Zxp8nI9PuIN+aK8d83E0An0faCx6gyBdGwBQSf8WI0iU2x/AA1Th9AkJA
-	tZ3b3Co1cPKBzGHQHcr6X7tRR3pdt3W8=
-X-Gm-Gg: AZFdTZdaIqkIOVaN4cmyU9L90GVVKS52oRPZqDx2B58qpD+5KxQ3BVyZOPQg/3u6Ykh
-	xAIvps6iC/eDsL/5Qb6xvUTQEN4N6lMb9rFWBKVQxABUfd0lOkHdG5hcKf3cXpvBao+wYYAj4s2
-	imqm//6aIysSto2wl7Y1bmfffweWIzQe6SMZWr77viwAtNqe3u8CHp5lTUKNZmQpaVV6gZ2SAwr
-	jL1z4Iyvv8IONFWipNjLHS2bALdD70IjrN6lwvdUh/UsS2D3P9EcN6Wgx19ns9ImEF6ykqpbc9V
-	MW4Gh+PYpkO1VO9534OS6R40rIxmFTYUkyU/g6L370k4ILa99DEpe87jEgLIAZXubXxyyezftag
-	GfwnGl1HYueysWC4x5/8GUsG7thgq4UIju1Hf/fg=
-X-Received: by 2002:a17:907:3ea1:b0:c52:3373:80bb with SMTP id
- a640c23a62f3a-c5261a3b450mr344549366b.6.1796479075281; Sat, 05 Dec 2026
- 05:57:55 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796480638; x=1797085438;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=k0x0S5kkKH1nEKqm/IGhS5vU/qSHz9EIKjh2J89Rnas=;
+        b=tvwqiTshkhX0mepzw8QQp/t8vwP1Vh3VZYuuu+eGfB1aqPIGbNFYSL8qlRhJCwet8A
+         2EByGUXv5lJfQSXLW/KH8jzyaAM++xBZqT9hvPcUtfdXqKsOU4JBZ6OjMD4UxMMv85Um
+         gC4Ily0oig1/edHSQ+lT9fnViB3yC7+orWFTFKIaCjiA8s5Icfr7+id2VS19VwNGojLb
+         48hh7/I9k6d3UaUY4Nq36RfeL1rZHfSZNfRwWWC8gDIoxpdjyLxOWv6Ajez+aHYLbP59
+         r0ArZs10P91RxVlnvM4FobiTB599VWnUc8r94sx6WaElro1xhG79b/Hyw7Ce0ytsIrQR
+         SzCQ==
+X-Forwarded-Encrypted: i=1; AL+hErEetPUshbEifFs3rP/KeqNdV6cT7b/URpA+tCC1TfaEjtcsNfGAEmRsXsdKuWJqjxRxY+ARkJKPLUmcBQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFGDFsjD4aaniBqtF5HnTGX8TWvVjqfnuKltWtzS49ierIBFGmR
+	JcCQF/weVzeI5MiVb7eltFbjc9T3reC0rVeEh2c8VfhKXmlPMPseCafi
+X-Gm-Gg: AZFdTZeNxlc8jrDL7NOSGCY2VC/OoFFh8WhEitW7ovKvwieB4hAVZuBdYdF/ZDlA4Zl
+	xbTxvvkRxheJ/ebgRL1Wpv7A3rcTkr9L36R9gEhHZsOsTOxK04q/bG3uMRqUPgELpfXkUmzjHbb
+	mIeWHOKyGrDYpKbOK7ZbLvET0V4/fY1si8HTySf9LLZGRpPc9Zo9GY00ma40kQj0OHGhHINZdoo
+	4JjwqeICCqUKYgEMW4Sm2kMBgYMNCGvP8sCPWE5YkdYJHZBVep433hXQp+GOb8ZSglD7pFCpMNX
+	2nc3f3IdM94ghSyV1qnBF41bzR8gxK/ANkDwzJOwotVFpDJx1buSv9eNT6RWJ1BdT2vQuP48hYz
+	Jb00BeBYCaGxQGjnH+vDYxoallTsylt+KcID7AP0lumZgL4WTq1XnXUmWp8vC2UlQWMOg5/wV9/
+	0LvFgBUcs3OBEIl5siFtdUeA7IXiH9H281jL3IeamCvgHPCqommo3AbhPKZOWmi1lJc4hqQ+d56
+	GcCBsUVsnNKSuFQCgjPDQQ+tpAKESUum8DviOCvY/iUbWXPLJSWZPn2PrDpDDU1iT0iBc3MIkMY
+	qbxzGIde5YW8SoBpYbBViKvjL7N+W94+W2hrusCOjcM=
+X-Received: by 2002:a17:90b:4c88:b0:3a6:e901:e79b with SMTP id 98e67ed59e1d1-3b5e0649952mr4943076a91.15.1796480638283;
+        Sat, 05 Dec 2026 06:23:58 -0800 (PST)
+Received: from ustb520lab-MS-7E07.. ([123.124.147.27])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6166ab02esm2069600a91.2.2026.12.05.06.23.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 06:23:57 -0800 (PST)
+From: Jiaming Zhang <r772577952@gmail.com>
+To: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	ocfs2-devel@lists.linux.dev
+Cc: Heming Zhao <heming.zhao@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-kernel@vger.kernel.org,
+	Jiaming Zhang <r772577952@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ocfs2: release system inodes when loading system_dir fails
+Date: Sat,  5 Dec 2026 22:23:47 +0800
+Message-ID: <20261205142347.3563105-1-r772577952@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -101,119 +100,65 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: Jiaming Zhang <r772577952@gmail.com>
-Date: Sat, 5 Dec 2026 21:57:18 +0800
-X-Gm-Features: Aa3M54oKOe3OOa9lTWdzO9Dd6eXJY85ZwcyCdU0w2RZ895FqhCOFJs9OazL-MeM
-Message-ID: <CANypQFYAkHt6ARjeVAEb7pBeAroaHhqVm_1BL6gqQdKV4rAv1Q@mail.gmail.com>
-Subject: [Linux Kernel Bug] BUG: spinlock bad magic in ocfs2_permission
-To: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
-	Joseph Qi <joseph.qi@linux.alibaba.com>, ocfs2-devel@lists.linux.dev
-Cc: Heming Zhao <heming.zhao@suse.com>, linux-kernel@vger.kernel.org, 
-	Jiaming Zhang <r772577952@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Linux kernel developers and maintainers,
+During mount, ocfs2_initialize_super() loads the root directory, system
+directory, and global system inodes via ocfs2_init_global_system_inodes().
+Since commit a8a986db6493 ("ocfs2: ocfs2_initialize_super does cleanup job
+before return error"), it assumes none stay loaded if that helper fails,
+jumping to out_dlm_out past ocfs2_release_system_inodes():
 
-We are writing to report a spinlock bad magic crash (due to a leaked
-inode on failed mount) in the OCFS2 subsystem, reproducible on the
-latest version of Linux (v7.4-rc5, commit fe6ff8d5d675).
+	status = ocfs2_init_global_system_inodes(osb);
+	if (status < 0) {
+		mlog_errno(status);
+		goto out_dlm_out;
+	}
 
-It is triggered by mounting a crafted OCFS2 image that fails during
-system inode setup, mounting another filesystem (such as HFS+) that
-reuses the freed superblock address (requiring CAP_SYS_ADMIN to mount),
-and calling openat() on a file with the matching inode number.  Below
-is the kernel report:
+In ocfs2_init_global_system_inodes(), ocfs2_iget() first loads the root
+inode at s_root_blkno, hashes it in the VFS inode cache under (sb, i_ino),
+and saves it in osb->root_inode.  If ocfs2_iget() then fails on a corrupt
+or unreadable s_system_dir_blkno block, the function jumps to bail without
+calling ocfs2_release_system_inodes(), never passing root_inode to iput().
 
-BUG: spinlock bad magic on CPU#1, repro.out/9443
-Oops: general protection fault, probably for non-canonical address
-0xdffffc0000000148: 0000 [#1] SMP KASAN NOPTI
-KASAN: null-ptr-deref in range [0x0000000000000a40-0x0000000000000a47]
-CPU: 1 UID: 0 PID: 9443 Comm: repro.out Not tainted 7.4.0-rc5 #62 PREEMPT(full)
-Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix,
-1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-RIP: 0010:task_pid_nr include/linux/pid.h:298 [inline]
-RIP: 0010:spin_dump kernel/locking/spinlock_debug.c:64 [inline]
-RIP: 0010:spin_bug+0xda/0x1c0 kernel/locking/spinlock_debug.c:78
-Call Trace:
- <TASK>
- debug_spin_lock_before kernel/locking/spinlock_debug.c:86 [inline]
- do_raw_spin_lock+0x1bd/0x260 kernel/locking/spinlock_debug.c:115
- spin_lock include/linux/spinlock.h:347 [inline]
- ocfs2_is_hard_readonly fs/ocfs2/ocfs2.h:681 [inline]
- ocfs2_inode_lock_full_nested+0x120/0x1b40 fs/ocfs2/dlmglue.c:2440
- ocfs2_inode_lock_tracker+0x1be/0x660 fs/ocfs2/dlmglue.c:2685
- ocfs2_permission+0xb7/0x1b0 fs/ocfs2/file.c:1386
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x44e/0x5d0 fs/namei.c:653
- may_open+0x325/0x4c0 fs/namei.c:4275
- do_open fs/namei.c:4849 [inline]
- path_openat+0x14c4/0x1f80 fs/namei.c:5016
- do_file_open+0x203/0x440 fs/namei.c:5045
- do_sys_openat2+0x107/0x1e0 fs/open.c:1443
- do_sys_open fs/open.c:1449 [inline]
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __x64_sys_openat+0x138/0x170 fs/open.c:1460
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x17b/0x560 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
- </TASK>
-
-Following is the root cause analysis for this issue.  Note that the
-analysis was performed with the assistance of an LLM, and we have tried
-our best to ensure its accuracy.
-
-The crash triggers because openat() on a mounted HFS+ filesystem looks
-up a path and receives a stale OCFS2 inode left in the global VFS inode
-cache from an earlier failed OCFS2 mount.  Entering ocfs2_permission()
-then reads the HFS+ superblock's s_fs_info as a struct ocfs2_super and
-calls spin_lock(&osb->osb_lock) on non-spinlock memory.
-
-That stale inode is leaked during OCFS2 mount in
-ocfs2_init_global_system_inodes().  It first loads and hashes the root
-directory inode (osb->root_inode) via ocfs2_iget(), and then loads the
-system directory inode.  If loading the system directory inode fails,
-it jumps to bail without calling ocfs2_release_system_inodes().
-
-Its caller ocfs2_initialize_super() also bypasses
-ocfs2_release_system_inodes(), so osb->root_inode is never released with
-iput().  Because the mount fails before sb->s_root is set,
-generic_shutdown_super() skips busy-inode poisoning, and VFS frees sb
-while osb->root_inode remains hashed under (sb, i_ino).
-
-When a subsequent mount (such as HFS+) allocates its struct super_block
-at the same slab address and looks up a file with the same inode number
-via iget_locked(), VFS matches (sb, i_ino) and returns the leaked OCFS2
+Because the mount fails before sb->s_root is set, generic_shutdown_super()
+skips its sb->s_root teardown and busy-inode poisoning, freeing sb while
+osb->root_inode stays hashed.  When a later mount reuses that super_block
+address, iget_locked() on the same inode number returns the stale OCFS2
 inode attached to the new filesystem's superblock.
 
-Subsequent VFS operations on that file invoke OCFS2 inode callbacks
-against the new filesystem's s_fs_info structure, causing superblock
-type confusion.  In ocfs2_permission(), locking osb->osb_lock hits
-invalid spinlock metadata, triggering a spinlock bad magic report and a
-kernel oops in spin_bug() when dumping the bogus lock owner pointer.
+VFS operations on that file then run OCFS2 callbacks against the new
+filesystem's s_fs_info, corrupting foreign superblock memory or crashing
+the kernel (for example, openat() hits spinlock bad magic and an oops in
+ocfs2_permission() when locking osb->osb_lock).  Triggering this requires
+CAP_SYS_ADMIN to mount a corrupted OCFS2 volume and a second filesystem.
 
-To fix this issue, we can call ocfs2_release_system_inodes(osb) when
-loading the system directory inode fails in
-ocfs2_init_global_system_inodes(), matching the error cleanup in the
-global system inode loop right below it:
+Call ocfs2_release_system_inodes() when loading s_system_dir_blkno fails
+in ocfs2_init_global_system_inodes(), matching the cleanup in the global
+system inode loop below so failed calls leave no system inodes behind.
+
+Fixes: a8a986db6493 ("ocfs2: ocfs2_initialize_super does cleanup job before return error")
+Closes: https://lore.kernel.org/lkml/CANypQFYAkHt6ARjeVAEb7pBeAroaHhqVm_1BL6gqQdKV4rAv1Q@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Assisted-by: Antigravity:Gemini
+Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
+---
+ fs/ocfs2/super.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/fs/ocfs2/super.c b/fs/ocfs2/super.c
 index d2021405d408..1a8ff5d0f560 100644
 --- a/fs/ocfs2/super.c
 +++ b/fs/ocfs2/super.c
-@@ -449,6 +449,7 @@ static int ocfs2_init_global_system_inodes(struct
-ocfs2_super *osb)
+@@ -449,6 +449,7 @@ static int ocfs2_init_global_system_inodes(struct ocfs2_super *osb)
+ 
+ 	new = ocfs2_iget(osb, osb->system_dir_blkno, OCFS2_FI_FLAG_SYSFILE, 0);
+ 	if (IS_ERR(new)) {
++		ocfs2_release_system_inodes(osb);
+ 		status = PTR_ERR(new);
+ 		mlog_errno(status);
+ 		goto bail;
 
-  new = ocfs2_iget(osb, osb->system_dir_blkno, OCFS2_FI_FLAG_SYSFILE, 0);
-  if (IS_ERR(new)) {
-+ ocfs2_release_system_inodes(osb);
-  status = PTR_ERR(new);
-  mlog_errno(status);
-  goto bail;
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.43.0
 
-The kernel console output, kernel config, and C reproducer are available
-on Google Drive:
-https://drive.google.com/drive/folders/15818V1oiyzLPQp7svkt5_GMJ1y7FO6bU?usp=sharing
-
-Best regards,
-Jiaming Zhang
