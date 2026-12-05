@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458771;
-	b=KfM9ZLIa7PID6VuVMm5ITkC2wOMt1uerCd64vIt+4yODRByw3YVQTUmeKjN/0SfbkLlo
-	 PgiuSWcVeKg3j8D/05NEz5Kk5ZPAyb4wLUMWWbJ0H2MLAi9bg/3Ya4+Irlsp5K8ms45+T
-	 WZK1FiW+I4DXfga8DtvHtw5TK4o8zfQZPeeFlJUe4QDEJfc+YXmEJH8J0IAkegH7nHkIr
-	 jDxCyliS9s4rnp12wrrgZwt52twg9y4SqfyQSg9FG8zii6Rk5bNGoEG9hyzULm8P5/kv2
-	 KjRpdSMrkFhlew6o5NkPYGnpuCvFCdt36tjXIM4+k5wLY+AwO1v3W5IL3Ow2WbqqINw==
+	t=1796458773;
+	b=Dt2EyShTZl6bTUvq7tPqAB32avvHrOsPNR1xOThB7OZi75GO8x5FjegJJfRoSIX3eSLC
+	 i5ACvqoQcbd0ZCMCY4ge57LlvNDi5i+VS7+E8HWdKs4i7s/8pBlBV0zlLRHLOe70I9xrx
+	 9cvgH+dmN2z2OdANkslCoQ10I9F9ef6D80p6OTCm81zY+E3T4SMZlzW1WcEwvTB/zImBw
+	 rfr6uY1o9sFNzDE72lnViV4SnfNGHOn+Xs+rXZI6UmmfD97poyHykHys7DueY1ES86rNW
+	 5TTQL7NNNyrGRC02k1YIofIpfL76tZWpcHbYPWr2xAS3VIs2+HnW1/StAIcaghYNb5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458773;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hNGf0p8te5nrf4sbalK2aAQv9PuZ7NLZXf7GkDEm57M=;
-	b=JM+J1zt763bbVaiM5YJ/y9xNaXfYwmBx19EXgh84G1iYtJphehP1lOuSTI96Y5ymaPAZ
-	 UMsFkYYtuH06INzyA+vtq4A3vwYLMB/Ls2vlX2U6E3xu4ea5VXJ9yIODO5C3sZfhATw0d
-	 am1smFbf8r3BfCqYGr1VLZqN15hO4HRVamInLeUgJ9xDOS9OjiDc6WXA4XG11K7mUf3TZ
-	 1iWiw4vS8fR8SagkdH5cPjx5pOBrNCobIpDV57bv+2wW4tACc7gbPOYnpRdVH0c1/Tbkp
-	 7/el8nWKlq5bTJ+zT/9R+VAt1MiyNZNgmsdniL1ZeZROXqiGeEibHJ8XJu6ZhdRbuag==
+	bh=V/bYJE+xludLknIozzRAFtg8oAaSzFeuW/vGd7lp9oU=;
+	b=fWfYsly8Zf5lng5jnlzCpevfIIldfc8L5TvXJ4itGkTJxri4i9TDk4mEf6UAyukk8473
+	 syUB9cT2IbyXHm1UFyCRym5Txq53HHf+Azj21EnPn/wnxQ8PDgQdfgJOMF7T5HE9xELuB
+	 BS6UmZstEfnJN1owgyGHzwhERyd/kSK8VplPjBPwuTKQ9UgjsV9NVwvwzj1BXLzbR0idS
+	 DDBVImyERiwV/wWdF/yXGuuT/2m0BP/jGoW4FjxumksXMZRBDn383akZDM/Y+n9V12Vng
+	 3O6aYrobpXlwsy03NYPnwxuJ4DjJQ6tWuBKrYvDXrIzqv3NQhcwzfw3dVguC9ITd3Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Uu1QBeWZ;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cQdSOaXq;
+	arc=none smtp.remote-ip=115.124.30.131
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3CA1606A322
-	for <ocfs2-devel@lists.linux.dev>; Sat,  5 Dec 2026 08:19:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3CA1606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20DA7606A33F
+	for <ocfs2-devel@lists.linux.dev>; Sat,  5 Dec 2026 08:19:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20DA7606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Uu1QBeWZ
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cQdSOaXq
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796458766; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=hNGf0p8te5nrf4sbalK2aAQv9PuZ7NLZXf7GkDEm57M=;
-	b=Uu1QBeWZ7Ur0bAuphmX19UJZD0sUJ+DJgciq4g0gfwg7oLsLKOjlZ0h1PVomPmIu03UaTfjC5DEmpybPB8/2tdvcbT/aUOTncLsNWfnt7rWlHZMl+V0MGDk/YSI6mtcaGK25R+JcMgPJv0ZnjG8knQY5GmvbVFG0X81kEbJoqMU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGJGPZx_1796458765;
-Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGJGPZx_1796458765 cluster:ay36)
+	t=1796458769; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=V/bYJE+xludLknIozzRAFtg8oAaSzFeuW/vGd7lp9oU=;
+	b=cQdSOaXqz5Ucu2woGvsY0gm5iXMAHBxAwgcodWuu20aK3dGU6VsNM3ySIgde3h/4hvjWl6WCm4pgSc7P7mxiYpGo6jOmm/D0zneVjPLswhooIQwIPylLk6mnuthAmNmPpA/yy1bUvqLqEQhrs5p2pwtent2vuPUGm2J+TLZ3GiA=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGJGPb6_1796458768;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGJGPb6_1796458768 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Sat, 05 Dec 2026 16:19:26 +0800
+          Sat, 05 Dec 2026 16:19:28 +0800
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Heming Zhao <heming.zhao@suse.com>,
@@ -51,9 +51,9 @@ Cc: Mark Fasheh <mark@fasheh.com>,
 	ocfs2-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: [PATCH v17 01/10] ocfs2: Add new ocfs2_map_blocks() to introduce iomap feature
-Date: Sat,  5 Dec 2026 16:19:14 +0800
-Message-Id: <20261205081923.4097763-2-joseph.qi@linux.alibaba.com>
+Subject: [PATCH v17 04/10] ocfs2: refactor ocfs2_lock_allocators() and add a dio variant
+Date: Sat,  5 Dec 2026 16:19:17 +0800
+Message-Id: <20261205081923.4097763-5-joseph.qi@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3
 In-Reply-To: <20261205081923.4097763-1-joseph.qi@linux.alibaba.com>
 References: <20261205081923.4097763-1-joseph.qi@linux.alibaba.com>
@@ -70,157 +70,121 @@ Content-Transfer-Encoding: 8bit
 
 From: Heming Zhao <heming.zhao@suse.com>
 
-As part of migrating OCFS2 DIO read/write code paths towards the modern
-and performant iomap framework, here introduces ocfs2_map_blocks() to
-replace the legacy, high-overhead buffer_head based block mapping
-routines.
+ocfs2_lock_allocators() derives the worst case number of extent records
+from clusters_to_add + 2 * extents_to_split, which assumes the caller
+inserts one record per cluster.  A direct write does not: it allocates its
+whole contiguous range with a single ocfs2_add_inode_data() call, and
+ocfs2_add_clusters_in_btree() makes exactly one ocfs2_insert_extent()
+call, so at most one record is added.  It does not split an extent either,
+because unwritten extents are converted when the io is done.
 
-In addition, OCFS2_MAP_* flags are defined to bridge OCFS2 internal block
-mapping flags with the iomap API requirements.
+Factor the reservation into __ocfs2_lock_allocators() taking
+max_recs_needed directly.  ocfs2_lock_allocators() keeps its current
+computation, and ocfs2_lock_allocators_dio() passes one record when there
+is anything to allocate.
 
-Subsequent iomap integration patches will build on this core block mapping
-routine. The implementation draws inspiration from ext4_map_blocks().
+Reserving metadata is still driven by ocfs2_num_free_extents(), which
+counts the free records in the rightmost leaf - the same block
+ocfs2_figure_insert_type() tests - so a tree that needs to grow still gets
+a metadata reservation.
 
+No functional change for existing callers.
+
+Co-developed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Heming Zhao <heming.zhao@suse.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 ---
- fs/ocfs2/aops.c  | 71 ++++++++++++++++++++++++++++++++++++++++++++++++
- fs/ocfs2/aops.h  |  2 ++
- fs/ocfs2/ocfs2.h | 25 ++++++++++++++++-
- 3 files changed, 97 insertions(+), 1 deletion(-)
+ fs/ocfs2/suballoc.c | 50 +++++++++++++++++++++++++++++++++++++++------
+ fs/ocfs2/suballoc.h |  5 +++++
+ 2 files changed, 49 insertions(+), 6 deletions(-)
 
-diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
-index 4acdbb70882cd..5ae8cff9a56e8 100644
---- a/fs/ocfs2/aops.c
-+++ b/fs/ocfs2/aops.c
-@@ -126,6 +126,77 @@ static int ocfs2_lock_get_block(struct inode *inode, sector_t iblock,
+diff --git a/fs/ocfs2/suballoc.c b/fs/ocfs2/suballoc.c
+index 23c9fbb31cbd1..8c7e7b50efbc9 100644
+--- a/fs/ocfs2/suballoc.c
++++ b/fs/ocfs2/suballoc.c
+@@ -3242,15 +3242,20 @@ int ocfs2_release_clusters(handle_t *handle,
+  *
+  * File systems which don't support holes call this from
+  * ocfs2_extend_allocation().
++ *
++ * @clusters_to_add is the number of data clusters to reserve.
++ * @max_recs_needed is the worst case number of extent records this
++ * allocation can add.  It is not always @clusters_to_add: a direct write
++ * inserts its whole contiguous range with one ocfs2_add_inode_data() call.
+  */
+-int ocfs2_lock_allocators(struct inode *inode,
+-			  struct ocfs2_extent_tree *et,
+-			  u32 clusters_to_add, u32 extents_to_split,
+-			  struct ocfs2_alloc_context **data_ac,
+-			  struct ocfs2_alloc_context **meta_ac)
++static int __ocfs2_lock_allocators(struct inode *inode,
++				   struct ocfs2_extent_tree *et,
++				   u32 clusters_to_add,
++				   u32 max_recs_needed,
++				   struct ocfs2_alloc_context **data_ac,
++				   struct ocfs2_alloc_context **meta_ac)
+ {
+ 	int ret = 0, num_free_extents;
+-	unsigned int max_recs_needed = clusters_to_add + 2 * extents_to_split;
+ 	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
+ 
+ 	*meta_ac = NULL;
+@@ -3314,6 +3319,39 @@ int ocfs2_lock_allocators(struct inode *inode,
  	return ret;
  }
  
-+/* ocfs2 never allocates in this function */
-+int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
-+		    int flags)
++/*
++ * Reserve for an allocation which may add one extent record per cluster.  A
++ * buffered write inserts each cluster separately, and splitting an unwritten
++ * extent can add two more records.
++ */
++int ocfs2_lock_allocators(struct inode *inode,
++			  struct ocfs2_extent_tree *et,
++			  u32 clusters_to_add, u32 extents_to_split,
++			  struct ocfs2_alloc_context **data_ac,
++			  struct ocfs2_alloc_context **meta_ac)
 +{
-+	int err = 0;
-+	unsigned int ext_flags;
-+	u64 max_blocks = map->len;
-+	u64 p_blkno, count, past_eof;
-+	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
-+	int create = flags & OCFS2_GET_BLOCKS_CREATE;
-+
-+	if (OCFS2_I(inode)->ip_flags & OCFS2_INODE_SYSTEM_FILE)
-+		mlog(ML_NOTICE, "map_block on system inode 0x%p (%llu)\n",
-+		     inode, inode->i_ino);
-+
-+	err = ocfs2_extent_map_get_blocks(inode, map->lblk, &p_blkno, &count,
-+					  &ext_flags);
-+	if (err) {
-+		mlog(ML_ERROR, "get_blocks() failed, inode: 0x%p, "
-+		     "block: %llu\n", inode, map->lblk);
-+		goto bail;
-+	}
-+
-+	if (max_blocks < count)
-+		count = max_blocks;
-+
-+	map->pblk = p_blkno;
-+	map->len = count;
-+
-+	/*
-+	 * A truncate raced us and removed the cluster on a sparse file
-+	 * system.  Bail with the flags clear: the read caller reports
-+	 * IOMAP_HOLE, while the create caller (the direct-write re-write
-+	 * probe) instead allocates the cluster, so a write is never handed
-+	 * IOMAP_HOLE, which iomap_dio_iter() rejects.
-+	 */
-+	if (create && map->pblk == 0 && ocfs2_sparse_alloc(osb))
-+		goto bail;
-+
-+	if (p_blkno) {
-+		if (ext_flags & OCFS2_EXT_UNWRITTEN)
-+			map->flags |= OCFS2_MAP_UNWRITTEN;
-+		else
-+			map->flags |= OCFS2_MAP_MAPPED;
-+	}
-+
-+	if (!ocfs2_sparse_alloc(osb)) {
-+		if (map->pblk == 0) {
-+			err = -EIO;
-+			mlog(ML_ERROR,
-+			     "iblock = %llu p_blkno = %llu blkno=(%llu)\n",
-+			     (unsigned long long)map->lblk,
-+			     (unsigned long long)map->pblk,
-+			     (unsigned long long)OCFS2_I(inode)->ip_blkno);
-+			mlog(ML_ERROR, "Size %llu, clusters %u\n",
-+			     (unsigned long long)i_size_read(inode),
-+			     OCFS2_I(inode)->ip_clusters);
-+			dump_stack();
-+			goto bail;
-+		}
-+	}
-+
-+	past_eof = ocfs2_blocks_for_bytes(inode->i_sb, i_size_read(inode));
-+
-+	if (create && (map->lblk >= past_eof))
-+		map->flags |= OCFS2_MAP_NEW;
-+
-+bail:
-+	return err;
++	return __ocfs2_lock_allocators(inode, et, clusters_to_add,
++				       clusters_to_add + 2 * extents_to_split,
++				       data_ac, meta_ac);
 +}
 +
- int ocfs2_get_block(struct inode *inode, sector_t iblock,
- 		    struct buffer_head *bh_result, int create)
- {
-diff --git a/fs/ocfs2/aops.h b/fs/ocfs2/aops.h
-index 114efc9111e43..8dd6edd7c1a13 100644
---- a/fs/ocfs2/aops.h
-+++ b/fs/ocfs2/aops.h
-@@ -42,6 +42,8 @@ int ocfs2_size_fits_inline_data(struct buffer_head *di_bh, u64 new_size);
- 
- int ocfs2_get_block(struct inode *inode, sector_t iblock,
- 		    struct buffer_head *bh_result, int create);
-+int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
-+		    int flags);
- /* all ocfs2_dio_end_io()'s fault */
- #define ocfs2_iocb_is_rw_locked(iocb) \
- 	test_bit(0, (unsigned long *)&iocb->private)
-diff --git a/fs/ocfs2/ocfs2.h b/fs/ocfs2/ocfs2.h
-index 8bee145e48887..0c2674615c3d6 100644
---- a/fs/ocfs2/ocfs2.h
-+++ b/fs/ocfs2/ocfs2.h
-@@ -515,7 +515,30 @@ struct ocfs2_super
- 	struct ocfs2_filecheck_sysfs_entry osb_fc_ent;
- };
- 
--#define OCFS2_SB(sb)	    ((struct ocfs2_super *)(sb)->s_fs_info)
 +/*
-+ * Logical to physical block mapping, used by ocfs2_map_blocks()
-+ *
-+ * This structure is used to pass requests into ocfs2_map_blocks()
-+ * as well as to store the information returned by ocfs2_map_blocks().
-+ * It takes less room on the stack than a struct buffer_head.
++ * A direct write allocates its whole contiguous range with a single
++ * ocfs2_add_inode_data() call, which inserts at most one extent record, and
++ * it does not split an extent here (unwritten extents are converted when the
++ * io is done).
 + */
-+#define OCFS2_MAP_NEW			BIT(BH_New)
-+#define OCFS2_MAP_MAPPED		BIT(BH_Mapped)
-+#define OCFS2_MAP_UNWRITTEN		BIT(BH_Unwritten)
-+#define OCFS2_MAP_FLAGS		(OCFS2_MAP_NEW | OCFS2_MAP_MAPPED |\
-+				 OCFS2_MAP_UNWRITTEN)
++int ocfs2_lock_allocators_dio(struct inode *inode,
++			      struct ocfs2_extent_tree *et,
++			      u32 clusters_to_add,
++			      struct ocfs2_alloc_context **data_ac,
++			      struct ocfs2_alloc_context **meta_ac)
++{
++	return __ocfs2_lock_allocators(inode, et, clusters_to_add,
++				       clusters_to_add ? 1 : 0,
++				       data_ac, meta_ac);
++}
 +
-+struct ocfs2_map_block {
-+	u64 pblk; /* physical block# */
-+	u64 lblk; /* logical block# */
-+	u64 len;  /* number of block */
-+	unsigned int flags;
-+};
-+
-+/* Flags used by ocfs2_map_blocks() */
-+#define OCFS2_GET_BLOCKS_CREATE	(0x0001)
-+
-+#define OCFS2_SB(sb)	((struct ocfs2_super *)(sb)->s_fs_info)
+ /*
+  * Read the inode specified by blkno to get suballoc_slot and
+  * suballoc_bit.
+diff --git a/fs/ocfs2/suballoc.h b/fs/ocfs2/suballoc.h
+index 6042abc032f96..b1b725857fc6e 100644
+--- a/fs/ocfs2/suballoc.h
++++ b/fs/ocfs2/suballoc.h
+@@ -203,6 +203,11 @@ int ocfs2_lock_allocators(struct inode *inode, struct ocfs2_extent_tree *et,
+ 			  u32 clusters_to_add, u32 extents_to_split,
+ 			  struct ocfs2_alloc_context **data_ac,
+ 			  struct ocfs2_alloc_context **meta_ac);
++int ocfs2_lock_allocators_dio(struct inode *inode,
++			      struct ocfs2_extent_tree *et,
++			      u32 clusters_to_add,
++			      struct ocfs2_alloc_context **data_ac,
++			      struct ocfs2_alloc_context **meta_ac);
  
- /* Useful typedef for passing around journal access functions */
- typedef int (*ocfs2_journal_access_func)(handle_t *handle,
+ int ocfs2_test_inode_bit(struct ocfs2_super *osb, u64 blkno, int *res);
+ 
 -- 
 2.39.3
 
