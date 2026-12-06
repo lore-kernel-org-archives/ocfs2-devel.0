@@ -1,49 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796518303;
-	b=MuDeKJYxb0xkdLu1BDpxiVm7GKyjkGjtdP58piQybPRVv4EhBVywkLCaGB/ZDNzg1zMZ
-	 mOm1ApO7STkASN8E5fYrGp9G30OMbdCKb29nxFCGM9HMoWXHyLZU2v9dy+mUAux5hiR7i
-	 tu9p+EBWgqxhVzMnNOvcpz2fGACdsRC7rK5fYxMn5yKJjjSc5iedeLuDEhFf1VG6fMLlw
-	 SneF15p6So5IvwCA4oXbX/qsRmdSqnwYbwtm4fqMXzNz0nlEqssqul5c0Z+n9VKc8GPWV
-	 SrYxB88ZrFG+DzHcfv/lAfPAC2gb62EJMqOOv2+PHka0roI49ZcuoF5NP89OJh6Ci6w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796518303;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JRSwiwp9PxWxP86ry/yaEHLI6WQA7fRAzzb3z4QbEGg=;
-	b=BL6FFK3zhV3V7E3YagoKjOU9wNC9GvIHz9HOH3OJYtd93GB/AyGjFwW3FZ+BkIX85MLe
-	 5tDr6mVZ9GgiycIWRMnIJqc32i/TZgjF+rQh34NDwSRxBMv40+e69Uh0NwORitT3yJtMk
-	 HI0MUosK5Tipv1/9+jW01QzgyV4bn6I31UDI2/mb4PDlltdjfEzYKjVvjhSfvoOMzsXgg
-	 MnCoY2nqG9j8eNIX5aZYRl1MZ0etKekvkB0eIUHp2ZzYAebGb7W60pZmLHRswhMKUJ1Vq
-	 RUdolo1EtsKnpNdlPdY07n+Nhf/pcR4qTEyEHulzShvVhYxUVfdSmUSIYb0tOuM/j5A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=DmwqeRdb;
-	arc=none smtp.remote-ip=115.124.30.100
-Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796576573;
+	b=OwxXTNlDHF2JTBlhUc2JmIBqC3woDVKLwcX+ktI/r6GVJus2CCOEygWdYJOhetn1grH6
+	 em7jGoRM3QmECnjFmLgnpB29k4ls6glFgYV11JMtsLeEm5xTCCy9u6eUnjlLsZ7vtGIoV
+	 C4L/f+s/POPkRsOsRQKXap526mbbgnxZ+n+eg9xXwshY9pW12aE2Z8l5Usff9XqbhprIn
+	 zIcI6/y88VWGIhr7iZThiRne5/qUooz7MMRepcGqCR+bHqvURZcxkYYSMV9Zh7NQmWOma
+	 4MGxoZIO5vnMh6GiM6iRuAlui3f/Tm/9AwYvaJVkFTu4bQI3XaK+ZppsgH7U2PyI3Pw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576573;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=++4qm+5N9ijHch0eIRJngAvcrT01wdZs+PkJvCnje94=;
+	b=CrkkbxLEbhNdFBAfff9zfnD6OSaxqHJeiKURuIEyc3iTjKpyBF2rcX9IaW0TtXs8eaF3
+	 git0k/muojU1F8HkmpXMXY0CJOj6RP7ZXtMowAFYa4KKkOutzr9ICfs70CAc3UzexmiYj
+	 Ort4XLhtzGoMfl97LzqjCHwsL696YZaZiWpFsaUKnmxexQNE/xx1fX0mZEZvnDR6GzW7U
+	 QWHoNUyiHrohzOyQpL+m9JyIIKmmIPqgfUm8TvFuhpFkA7ylH2a6obA5UqDyas9LkRdIq
+	 Eg5H7FEtgpyjvx1JCaXYCLZETyNApkOf2O+XLdFGy/hJGpbko+DVuH89d1TULq4oFSg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eeKcb6kk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D712606A31F;
-	Sun,  6 Dec 2026 00:51:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D712606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD32C606A31F
+	for <ocfs2-devel@lists.linux.dev>; Sun,  6 Dec 2026 17:02:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD32C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=DmwqeRdb
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796518300; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=JRSwiwp9PxWxP86ry/yaEHLI6WQA7fRAzzb3z4QbEGg=;
-	b=DmwqeRdbd/OVrGKuWt5lXxvU9RSa+FCBLmLF3nd/6wGbYOH9YtNAupP0Y4mAXJ8GatBZc9kjgVucD/PYZmXfiwIzKTHrZa11Hb5st212HEW81ojXBIdPjUorftSq0czLEonvWbIajjmz+bB0xUEsA8mx25I1e6pakj8Uo/ccxRE=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R231e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGKVBzS_1796518298;
-Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGKVBzS_1796518298 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sun, 06 Dec 2026 08:51:39 +0800
-Message-ID: <bda4aac9-5b86-4cfc-a9f3-99ba4a461aa9@linux.alibaba.com>
-Date: Sun, 6 Dec 2026 08:51:37 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eeKcb6kk
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so25816835e9.2
+        for <ocfs2-devel@lists.linux.dev>; Sun, 06 Dec 2026 09:02:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796576571; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bpy4uwydXyyFVj1qqEf9vCN7acT47Z4rCpxkroK6kDlqJQkDaKtWiJ4dyxoLEh3qjI
+         wn/thwjSoSYHPYJB2W4VzoC9cjNf3xyQofnFHwyZwP8HPbPIX7vusYQ1V6OduEGYA7ma
+         QmgUTkNVoMoScWlbLVhOpn8pi9L5J0ed1FOmNQ0T+Gn10h1dh+ScksT66cohHxPRw6tF
+         QM5WW/jE+7fkiR6wDfoQxnEf2z/7acUPq0ujafMlJKBkcZSS1T/g6uA9sP9pQ0hopabm
+         H6KySMWWhCG1ypoEyPVn2xZ6zT+ZVo/iMXH1/2chaWmixFVmD5zKOWUSR1kewnBfRsZg
+         FwlA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=++4qm+5N9ijHch0eIRJngAvcrT01wdZs+PkJvCnje94=;
+        fh=muHN/+lknAEmbUItwfEKA8udxPRPhqP9BQDbNJFSihI=;
+        b=kmkmOxCcFC/wjIjRYLVNmxnZwLES6goi3Sj+W7OsGsWLJTIglRnjltjGkQheC6D+vW
+         Xvzxb9pNARU6cBhypPZG9/Gje9OH0MdkY4gC+/pYh/5/re3BX/bB6/tOyJqoV3++kdsV
+         KxQ/OgeLJcssPL472nGNNee93ultGy1/MuYGNfUFGbBUxx5MlzC/FS+dmUpJL2y+Qyx1
+         SUB77UQ/7HFApeCw/IEtOqo+iFNlc36m5GQTyUMKRIZ7Qn6d+R2eZO7zWd8Qxa1lbnBf
+         xwawvE7su/JZqh0KIV6R2HtIaINA5sVmZ30rl3R6H6vUCOPLZE67XA/zvd7wVrnHT6hx
+         PLRw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796576571; x=1797181371; darn=lists.linux.dev;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=++4qm+5N9ijHch0eIRJngAvcrT01wdZs+PkJvCnje94=;
+        b=eeKcb6kk21AQRLHfm2zfG10WLDzX1UgjwTtvxeMT6MUxbUIpqY/rKGK9FwSvwiKaBH
+         3HQ3qkY6r716nKOyRH2hhkeUxbAZTXCztZur9aDN2EVfaaadJ7PYDCdxi5MjRT07VPJ6
+         Ds+e58JHnIBQMLz6D3CNUb5eECToSz0R59BkT5iRov2Z6xYHNppaennabV6x+cPQvLSK
+         m+502TD1RgzuDCkPQArt8AbqBnfQ1K0quKInlWaQwej7Q8fzPHfW3GKCCxnFXp5UrP49
+         B9I531mXsweJsOHEhi89ZDx0tDJ8CSh8Qe8OGWa+PF055C3b/sTVZP5VJac0NP2mITPI
+         0Q0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796576571; x=1797181371;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=++4qm+5N9ijHch0eIRJngAvcrT01wdZs+PkJvCnje94=;
+        b=d4+iXCgu8KOdCfgBr1YDbv29cru11a7I8C4Gwwc75KAJnUvNvNSEPbp2e7OJ0+mZQH
+         1k7clpLKyscNFu4HULimS/yQRNjUBL1rXZfT0CTqlfgr7z17cJ13y/bW5IEGGaNGRjOu
+         aHLUE8y2weSMQ/lby6sp9zD2iKKwENsJpUC+YbWpghNcdXCehVQv5kk3pYTxC7HZ2tVV
+         /MS7ssFZYBHtflgMJRs+kz4zxwDAkxIyWHg0QljL9ngUMOsv0ihyuizETA4VyP5pDRqe
+         G4JhmgUvRQ3oF7ZfyFYvcszjo/x5FhfiWmaXvnA+Sx2DAI3TxAuVk9mnaB3AsrE1ByK3
+         BNhw==
+X-Gm-Message-State: APuU4Z+foWA2txdW8VZJ/91g5ggWVXD3k0ALwCgqGcZTdSWwED8pmjt4
+	6BsT9gyXhnKPH8KlKg/vHWqXkk2mHwft8VNhPCsu6hTiLQ9X2D63iwBSKWp3B2Mp5mnljyTCHYb
+	xU4lRPbyMgEKtuxkJVrUAfwaQDXnRwOFrvvTKnKYI6Jf9
+X-Gm-Gg: AZFdTZczaw17pGE3rWzHtrf5GY7tuKR/BfD7Pa011sgbxPVLzk9eZWaRbGlNNj1dSwc
+	us++gFMSy+P62VQIt5bNY41BonJ1zPCxeoz2Xj8g05SCtqobOGXtm7OtnC9Sx5ut/MB9ghcnu7U
+	0TxfeHi+4STibxxgCMAI0K/ncvYsgP20N34OSw3TbwT9SVzYPdK9bgoPfr4FHOEAlJJgYfsL68U
+	2Z1GpwvRLrz0+eHgOIqkmwuybf/Q4RFXIXFsPvLO3ZQgUSSSMNT0BNVsJXKng4JnPmMBkRuO0We
+	G3xHDDUzS5g/a8Vd8P1r98SknHFvf7qjE9prVBPkGZK2qHrG6j8qu+pkKYNE7XM9d6g3nVd7EJe
+	GJFMuiwTHJH2Gutuggts5fZ4ey7G5X7yBYbxXoJBOovKGeO7Ogdw6uwtoIXY=
+X-Received: by 2002:a05:600c:4595:b0:4a1:e00b:a10b with SMTP id
+ 5b1f17b1804b1-4bbeb851335mr152690735e9.7.1796576570838; Sun, 06 Dec 2026
+ 09:02:50 -0800 (PST)
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -53,84 +99,102 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v18 00/10] migrate ocfs2 DIO from buffer_head to iomap
-To: sashiko-reviews@lists.linux.dev, Andrew Morton
- <akpm@linux-foundation.org>, Heming Zhao <heming.zhao@suse.com>,
- Christoph Hellwig <hch@lst.de>
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- "ocfs2-devel@lists.linux.dev" <ocfs2-devel@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261205143959.704982-1-joseph.qi@linux.alibaba.com>
- <sashiko-outbox-251683@kernel.org>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <sashiko-outbox-251683@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: Gilberto Ferreira <gilberto.nunes32@gmail.com>
+Date: Sun, 6 Dec 2026 14:02:14 -0300
+X-Gm-Features: Aa3M54rzvAPjKBfWMqZr0T2vAL9tOzewLyOvPz_k01qC0ZH_pamzXj1lUrbVaJI
+Message-ID: <CAOKSTBsSXM=fxGOnH6hTmZYn5CS4DE40hJwdrrzNxr_pb+UGhQ@mail.gmail.com>
+Subject: =?UTF-8?Q?OCFS2_with_QEMU_io=5Furing_on_Linux_7=2E3=2B_=E2=80=94_successfu?=
+	=?UTF-8?Q?l_testing_with_DRBD_and_NVMe=2DoF?=
+To: ocfs2-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
+Hello Nico and OCFS2 developers,
 
+Following the recent discussions regarding OCFS2, QEMU, io_uring and
+the removal of IOCB_NOWAIT support from the legacy direct I/O
+implementation (commit 38273e7b153d), I would like to share some
+independent test results from my laboratory.
 
-On 12/5/26 11:17 PM, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 10-patch series:
-> 
-> - Patches 1-5: no issues found.
-> - Patch 6 ("ocfs2: rework the direct write context for multi-clu..."): 3
->   potential issues (1 Medium, 2 Low)
+I have been working with Proxmox VE since 2011 and am currently
+developing a highly available software-defined storage solution called
+KonnStor.
 
-The 1 Medium finding:
-O(w_clen·M) ip_lock scan in populate_write_desc, deferred performance improving.
+Previously, in my OCFS2-based virtualization environments, I had to
+change the QEMU asynchronous I/O mode to threads to avoid I/O issues.
 
-> - Patch 7 ("ocfs2: switch dio write path from buffer_head to iomap"): 9
->   potential issues (4 High, 4 Medium, 1 Low)
+With Linux 7.3+, I have now successfully run virtual machines on OCFS2
+using io_uring, without applying the experimental OCFS2 iomap patches.
 
-The 4 High findings:
-unlocked page truncation race in wr_map_blocks, described in limitation 1.
-unlocked truncate_inode_pages_range in cleanup_range, also described in limitation 1.
-iomap_begin checks i_datasync_tid before mapping, seems false postive.
-stranded OCFS2_DIO_ORPHANED_FL, described in limitation 2.
+Test environment
+- Two Proxmox VE nodes.
+- Two Debian Forky-based storage nodes.
+- DRBD synchronous replication.
+- Pacemaker and Corosync.
+- Fencing infrastructure.
+- NVMe over Fabrics (NVMe-oF).
+- Shared OCFS2 filesystem.
+- RAW virtual disk images.
+- QEMU asynchronous I/O configured as io_uring.
+- Linux 7.3 series kernel.
+Initial workload test
 
-The 4 Medium findings:
-unaligned/short range in cleanup_clusters, described in limitation 1.
-order-5 kvcalloc churn / O(N²) scans, described in limitation 3.
-redundant sync/journal commit on IS_SYNC DIO, pre-existing performance issue.
-unbounded upfront prefault under EX locks, deferred fix in follow-ups.
+A fio workload was executed for 180 seconds using a virtual machine
+backed by a RAW image on OCFS2.
 
-> - Patch 8 ("ocfs2: keep sub-page overwrites of written blocks on..."): 4
->   potential issues (1 High, 2 Medium, 1 Low)
+The results were:
+Metric Result
+Write operations 77,075
+fsync operations 77,074
+Write IOPS 428
+Write bandwidth 1,713 KiB/s
+Average write latency 1.145 ms
+Average fsync latency 1.181 ms
+P99 write latency 3.195 ms
+P99 fsync latency 3.752 ms
+Maximum write latency 99.742 ms
+Maximum fsync latency 34.743 ms
+Reported I/O errors 0The purpose of this workload was to evaluate
+synchronous write behavior and stability rather than maximum storage
+throughput.
 
-The 1 High finding:
-subpage probe maps blocks without inode lock, seems false postive.
+High availability testing
 
-The 2 Medium findings:
-probe uses PAGE_SIZE over s_clustersize, deffered cleanup.
-probe clamps map.len / over-probes ends, deffered cleanup.
+I also performed an abrupt failure of one of the storage nodes
+(STG200). No issues were observed during this initial test.
 
-> - Patch 9 ("ocfs2: write the dio zeroed head/tail buffers out be..."): 4
->   potential issues (1 High, 3 Medium)
+Additional testing is underway, including abrupt shutdown of a Proxmox
+compute node and VM recovery through the Proxmox HA stack.
 
-The 1 High finding:
-AB-BA deadlock write_zero_folios vs mpage_writepages, seems false postive.
+Initial observations
+- QEMU io_uring is working with OCFS2 on Linux 7.3+ in my test environment.
+- Switching to threads or native is no longer necessary in the tested
+configuration.
+- The experimental OCFS2 iomap patch series was not required to
+achieve these results.
+- The initial storage failure test was successful.
+- Further testing is needed to validate long-term stability,
+concurrent workloads, fencing and data integrity after repeated
+failures.
+These results appear consistent with Nico's findings regarding the
+legacy direct I/O implementation and IOCB_NOWAIT.
 
-The 3 Medium findings:
-waits on I/O under JBD2 handle and locks, by design.
-one 1-bvec bio per buffer_head, deffered cleanup.
-redundant jbd2_inode_add_write per folio, deffered cleanup.
+My storage architecture differs from the previously reported
+TrueNAS/iSCSI/dm-multipath environment, particularly because it uses
+DRBD synchronous replication and NVMe-oF.
 
-> - Patch 10 ("ocfs2: make buffered writes wait for in-flight direc..."):
->   2 potential issues (1 Medium, 1 Low)
-> 
+I am also following the ongoing OCFS2 iomap development with great
+interest. Once the implementation becomes available, I intend to
+compare its performance and behavior against the current stable kernel
+under virtualization and storage failover workloads.
 
-The 1 Medium finding:
-per-page ip_unwritten_list scan in write_begin, deffered cleanup.
+Thank you all for your continued work on OCFS2.
 
-> Detailed reviews have been sent as separate replies to patches 6-10.
-> 
+I would be happy to contribute further testing results, particularly
+involving Proxmox VE, DRBD, NVMe-oF and highly available shared
+storage.
 
-In summary, the left high findings are all known limitations. And for some
-medium findings, we'll fix them in follow-ups.
+Best regards,
 
-So let's get this series into linux-next for testing. And I'd like this is
-a candidate for the upcoming 7.5-rc1.
-
-Thanks,
-Joseph
+Gilberto Nunes Ferreira
++55 (47) 99676-7530 - Whatsapp / Telegram
++55 (47) 98471-6879 - Whatsapp / Telegram
