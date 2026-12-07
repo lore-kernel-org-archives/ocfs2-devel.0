@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796614775;
-	b=IlFoU6D/DJSf2qTU13YCQCKc+iLoWi8OCsWqQ1NWHRgUQcFYj5q8XCZvJ3a0IqmUBuHc
-	 k9zl/BiYBbbtQv5O83jaelqdkxwShI60Vi8V+fjq/M7B0kMDv4OUHGJWyYPvM8aHZZY+9
-	 ULCFSfRJbS4Tw0aRnEO4y+BcoNHy6+WG7Xa6edeAllHpj/ntZUe5xkKPfk0k2/5r3jjL+
-	 9rk2XUeDAS6bc1gSWFrb0utn+isOY9gF51Bgqbub/kKZLxvjBiFXf2EmtC7EHtx29939N
-	 qj6fgGcToPbPanhNN3NfZAYmmcfk80vGSuKd4l/jDfDYKaZVGo7DTnrLIRVkiH1em1Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614775;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EZUsdUA1WloWved+G5dQbm23Isr/TDemVawfTq4PrPc=;
-	b=WRhqrAFrgFRKHOZY4kPfpUXjdOBJrX91TlT6prxV2E5siQaJLUFTXtJq8AMmWCJ+NISX
-	 L7aq3gsnJT8MNTM7ReG2xlm8yn6fltsYjFBQTcN5bB4iKzJZi9NMuyhtrGwyAGBB/VmW+
-	 eAZNzubsEcKruUH497FGc4oXQKMFUmMAXRrnG0VrdkuNHoWKYa4Zu/K4LzBFmaHOA0YSS
-	 CPRPv1Phdibqb+YGfM0kAtr0bjNbWkGawCZhL2YPDn2lUgDGCqh7pOJIp3yAsLrUaphd+
-	 5w7TtGDgKI/qPOvssCGCpz+FgTtbrcaCYbdsmVkUzJweGMDyOka0IoMGeTEUdnV5GNg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oopPq0B6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3913F606A31F;
-	Mon,  7 Dec 2026 03:39:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oopPq0B6
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796614774;
-	b=EeCkP+F+Ls2Y2WHzxqwz3Ic1DU9y3EpqzHgTWM/6NBA8x3W5B/1l6AKw785FzWqOuOjV
-	 Rn92ni5SPNdqdWnLR6k/baip9qJYGYWefB3YtHLnSLmexCLeLsD5GdFEsapbOgz2w5sVh
-	 JSdoRAaNzSpfv27kcK0RuEqnvqPhUbe8iz9WzQBEQGBOUDthIQRZg1ziZArHGbLBQy3VZ
-	 3JsPs4p6dr5/SA5Tlphqdpc//5+o+hymDMHYgRWf5Xi/OKu3AI+Op/48FUjzM+42+AwqT
-	 wgR+CQjQSdmloEY9G7t6GvuvzCDraWX/LPSrFizVWEoqjZJwdtPXs7Bapm1o7qbnA4w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796614774;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EZUsdUA1WloWved+G5dQbm23Isr/TDemVawfTq4PrPc=;
-	b=ATu+uf7lqUwL/1GRRtTNB/34F0aJNKhpAYmIGTJ/7oLIJVbYxbxFxNfyw6m+O9Eaqnvy
-	 gBlcR+jP7GlUS+M6Rt635fXQOyPupiVpHUMg16m7qiDXFxk3SkezAEAs4gWRany0EqT29
-	 wAlEbEjuW200VpYCkolsYGNfCr1vJx0+Fhf3PPDR2xK5FvDgXnjQvoW0NJPNd3rNyNyzV
-	 3JYzDl3q9kOJwNJY0FZHOnrC7A6U1rmjD5FewgtZ+GJ/BOQnJD6qEFJYcMKzjNN48+d+A
-	 9yhQ1owARmso+fTwxuh7M5wEGREiN2osrmS3Q9FTEqr+uWdy6zo+KdN7jG5khj10yIg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796620507;
+	b=HCvSjkKAznjB9fJLObynpWoO8BW96W9+L8zPa6/vLgCo+Xuy4UOFEnmoBVcQKBnKDMZb
+	 dRhCcTMKHKzZacCIUzOXmytT3OPkVI49rvEEP9wXKLv1fnGNP9NaTAspX6uDGV3VETUCB
+	 slNuxkX3dL3RBbjZD2QuRO5kGAD35lHj6bqPGwQWr1RV65ugkDST9/SZMCUemdL+ucvRl
+	 vDJxp1fhlYcCENc8ggT0v4TIWjlaD+7izbkCn+8aDLaQc+xggomlv+ldn4Q/rUC+O6jLj
+	 NHqquCi4ada0lo1ZYIF6J1WLnxU3hKt4sQxKD3KtTXQG+XPRuPq31lMFA/jhwuVD+yg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796620507;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WXcKY2cZ41+q1H2htt1qlntM4AkeA/nKfEYXxtE+aLA=;
+	b=jrbvL4I3t//VJQ8hzlNRXBhBx2RtIxN0GUN0GsTwAQqwlU67BDU/c7qxwoJH5tA5W5Hu
+	 P/uYkvc7qUUIjL4EDcJUZXK5mhgg8rPzAmv2wlQzhLuavYytfKdueYt74LVxglSb0atGX
+	 lRqxWlJFfWWy/LMY5R5RonxoMDXMEOuopN9B+ovy4WaER8zAhU4mbmoR5qytIZgGufmlX
+	 X1ZVkxhXsxtGWkFIbpUsBdGtcGE48tNDA7X1xD64e8epMRFNi8DsoaqH2Ueli6/1yWszx
+	 oFTTFJio0POneZLbu4IwO+VUBYgtCeFAXxF2JCNNukL3k0pLfP/bUkhK//WCYAuYl+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cs.unc.edu;
+	spf=pass smtp.mailfrom=cs.unc.edu;
+	dkim=pass header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=apxIeirp;
+	arc=none smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 42AC51F00936;
-	Mon,  7 Dec 2026 03:39:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796614774;
-	bh=EZUsdUA1WloWved+G5dQbm23Isr/TDemVawfTq4PrPc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=oopPq0B6WTHS8KKQSTvIhCooKALq37v+uRYpp8ScSKJk5ppRnr1DJXN8VUe7Ktzp3
-	 eULwVHcoPxbsU6HCHcvVyEROacmy9OrUarof/s4DxK3kxdl+SOw9CBltXKpMSVZVi1
-	 rKEaraAUSWPisnqutsy9yrQ6QzYp+jaliMG8kSPv8Eu8nsLHRZt6xTbKZVLTaDCJwC
-	 rSgHsJyVvS1s9oKzu/Y4dcju/iQmwiuneMk4Cqmp3PqTVgmdjbAPScyfPtQZ2wMpjj
-	 PZliFGpvxr7GU0+KEPu8FLhVwvBIpJg976VVyRwONj64ACP7fdsucSx9HVSJ9nnjuo
-	 wHaxXFNdtNyOQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 968B750A9F;
-	Mon,  7 Dec 2026 03:39:33 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 21:39:34 -0600
-Subject: [PATCH] ocfs2: respect the destination layout when remapping
- inline data
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E10606A33A
+	for <ocfs2-devel@lists.linux.dev>; Mon,  7 Dec 2026 05:15:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84E10606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cs.unc.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.unc.edu
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=apxIeirp
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b5981c4834so25298877b3.2
+        for <ocfs2-devel@lists.linux.dev>; Sun, 06 Dec 2026 21:15:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cs.unc.edu; s=google; t=1796620506; x=1797225306; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WXcKY2cZ41+q1H2htt1qlntM4AkeA/nKfEYXxtE+aLA=;
+        b=apxIeirpSgzUYHEeFVdUDZ4QNnKZn0biQoDLnZMte7QN0LvgcinmKDx+lUWAfe2ci/
+         N2L8DJ727erw72O9NJkCN+9uL842if0VogHJ70NAKKOdJVM2FnNdBXLZgiai0gSEr4FA
+         prEHYxO1kDHPIaW5AgsEONqoYohmmhWm78md4JJCCN5CxXwP0FTD6cjeGgpRmt4sQlbj
+         4VvcE9EL99Dt2EL3I1G7/2gzAPegSCnt4wcxz2HoQGEVKPLWp8Gs3EU+iZsqpAClrvtE
+         TAvQJZnCLunJky9ZOp/mXfghV5dvb4HeuQYToQCRiThZqOEoeo54J/3eUlRVi4YjPzKx
+         ZS4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796620506; x=1797225306;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WXcKY2cZ41+q1H2htt1qlntM4AkeA/nKfEYXxtE+aLA=;
+        b=z9qoXhRjXyhVzqFZrov7QhGoMnBSrA7BLBZUDofixwczaM+UoIEnvYQYSuFFXlsOoX
+         Ded4XuSsxNcD+9IJbPijpUvtA5K+gC8K3aqLikKzdsvQ8k8xoA59cD5pD9z/shAjr+tV
+         FZFi21y9LsGAwsyrAtlpJdX8A65Ea7hCdgst3s9NPdIfgNhX23/iZ+3VbFPmyOeUiQdu
+         YMrL6fAYKy3csvM8LZA1ul/Wzv6GYoaVxNeFmbvprdE1u7td4/6XNkGTK3jzVr6nMypv
+         mvaiIqVavqT8j4orPq17hy7KTiPyqYcliN2HoCDU1R5IT5HC+EKVDXxRm9I4vuGWVIoa
+         t3TQ==
+X-Forwarded-Encrypted: i=1; AL+hErFeV4JyahOaXBW2COcj2iZ1TnfrSfiBLmSTUKOAvnIdw4xSQri7vDCPr9ZZP9M3qGiC4gZsELGXJU+Yag==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFXf0Jtxv+55bRTzt8beZyFH0swqUKjrQLFvIA+Mciy6qBKozK+
+	e/eipWbC7lRb1SB0kTz+3d8Dcfn0c7SK8xctVRfTNfhQsS4+SsvwmTrsuNambmnpRQ==
+X-Gm-Gg: AZFdTZciTy03dVGelyQ6qirTMqxsu596JoC8YZo3lbZXgCrPt6JVsy2bHclvWuPXiU9
+	X2LusssSoUzSFCXnqFa9lFE1q5gbrwIZmJMhSwrdTKoNv1i6JiC2QwbHE8ta64iGoGBj77KyKA/
+	QC1c5oi3etO0w/4y0dJjFYHMvCWEIpq1JSFcsW6KivbmgiXaCqIPBRXnIY76GkiN5TCrMkyyIFh
+	6dYnY/LKCnIY/e3M4VZw2srUcetrEQlzacbLB09HNtXVwf2k64Krm/8R+kNpj6E4MkkB4Zg29wF
+	ZGYV3gf4erdlYQfCAKHZib7X0YbNwNJnZZsnFltKI9DnenUWuW4oL51bhzggA/7Cpmlad0K+qnj
+	erSNL/yuvLSgHxNvt7zinqhrQBVte3+IyThxd1F01nsGYFDt3atJN9KhPWxLUWABEG7/+s3FqPi
+	zujPnphhV3gZHzADlL0d/CEWc/wIi0osDLi1xD3GjIb/h+np8TrzxJ20QqFM8nd6+y5BRUfxLtz
+	LlWQjaZ6xN+uyG0zRIgX5PxPHCRh8ODlC8t3oca7PFMBEP0djeA+Uc1GjP+ZK9moxRR/scET7Zk
+	XvayVqiQf359/LuwJLu/2rWglS1vh4/183dzUEBjh3IGAabSQvJn
+X-Received: by 2002:a05:690c:61ca:b0:8b4:f787:a170 with SMTP id 00721157ae682-8b660637f8cmr46375077b3.13.1796620506441;
+        Sun, 06 Dec 2026 21:15:06 -0800 (PST)
+Received: from cobra01.cs.unc.edu (cobra01.cs.unc.edu. [152.2.130.143])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6604050e5sm41218937b3.1.2026.12.06.21.15.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 21:15:06 -0800 (PST)
+From: Hengyu Liang <hengyul@cs.unc.edu>
+To: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Heming Zhao <heming.zhao@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Edward Adam Davis <eadavis@qq.com>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ocfs2: do not reject an inline punch that ends past the inline area
+Date: Mon,  7 Dec 2026 00:15:00 -0500
+Message-ID: <20261207051500.949104-1-hengyul@cs.unc.edu>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -83,174 +100,62 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-kbug-l1981-v1-1-88598e038644@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAHUqFmsC/yXMTQ5AMBBA4avIrDXp1E/KVcSCGgyCtIhE3F2x/
- BbvXeDIMjnIgwssHex4mT0wDMD01dyR4MYblFQpKpmKsd47MWGmUVTGJFrJSMctgg9WSy2f36w
- of7u9Hshs7wHu+wEQgkRNbgAAAA==
-X-Change-ID: 20261206-kbug-l1981-acc5820384f1
-To: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
- Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Heming Zhao <heming.zhao@suse.com>, 
- "Darrick J. Wong" <djwong@kernel.org>, ocfs2-devel@lists.linux.dev, 
- stable@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796614773; l=5235;
- i=anhnh.4work@gmail.com; s=20261127; h=from:subject:message-id;
- bh=q9qXnQIHsHsF1hV3c+sf4AJ69qYs5kZk9kuhxuiFeeo=;
- b=NJ8+XhFeEP1aj31ETSXuhlAcsa1dobw1f8+a6j/2Vfyn/vjNsJJKWBnzScfGjbJ/+AmmtUMfi
- EbInnQQlIjbA6zsZ5tq7dXXaSgw8YW54JYQZp3iskUC+kiKnGJhRIWc
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=9NJ/0SKqaFZmt1/I5XY11TZSNY2ys6RWB3gvqzrLHmI=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261127 with
- auth_id=1662
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Commit bc0a2f3a73fc ("ocfs2: pass u64 to ocfs2_truncate_inline maybe
+overflow") made ocfs2_remove_inode_range() return -EINVAL when the range
+ends past the inline capacity of the inode. However, the data of an inline
+file ends at i_size, and a range past that is normal. It works on extent
+files and on the other filesystems.
 
-A whole-file remap from an inline-data file calls
-ocfs2_duplicate_inline_data() on the existing destination. That helper
-is meant for a new reflink target. It sets id_count to the source's
-value and copies id_count bytes. If the destination has inline xattrs
-and the source has none, the destination loses them and is left with an
-id_count above its limit. If the destination has allocated clusters,
-its extent list is overwritten.
+As of now, fallocate(FALLOC_FL_PUNCH_HOLE) and madvise(MADV_REMOVE) of a
+block or more on a small file fail with EINVAL and leave the data as it is.
 
-On a default mkfs.ocfs2 volume, a plain cp of a 12-byte file into a
-directory with a default ACL succeeds. After a remount, the copy fails
-validation and the volume goes read-only:
+The issue can be reproduced on a default 4K volume with:
 
-  Invalid dinode #17944: inline data id_count 3896 exceeds max 3640
+    xfs_io -f -c "pwrite 0 3000" -c "fpunch 1000 4096" /mnt/f
 
-Copy only i_size bytes and keep the destination's id_count. If the
-destination is not inline-data and has no clusters, make it inline
-first. If the data does not fit or the destination has clusters, return
--EOPNOTSUPP and do not log it as an error.
+Before that commit, the call returns 0 and zeroes 2000 bytes. After that
+commit, it returns EINVAL.
 
-Found by a static analysis tool.
+This patch limits the range to i_size and returns early when nothing is
+left. Both ends then fit in the unsigned int arguments of
+ocfs2_truncate_inline(), so the syzbot issue stays fixed. i_size of an
+inline inode is already checked against id_count when the inode is read.
 
-Fixes: 29ac8e856cb3 ("ocfs2: implement the VFS clone_range, copy_range, and dedupe_range features")
+Fixes: bc0a2f3a73fc ("ocfs2: pass u64 to ocfs2_truncate_inline maybe overflow")
 Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
 ---
-Tested in QEMU on 292ac9b693fa (x86_64 defconfig + CONFIG_OCFS2_FS=y),
-"mkfs.ocfs2 -M local" with default features and mount options, as uid
-1000, cp from coreutils 9.4.
-
-Before: the case above. Also: a clone over a file with a user xattr
-drops the xattr; a 3800-byte source puts file data in the xattr header;
-a clone over a 3-byte file that has a cluster leaks the cluster. Each
-ends with the volume read-only.
-
-After: xattrs and ACLs are kept and fsck.ocfs2 -fn is clean. If the data
-does not fit or the destination has clusters, the clone gets -EOPNOTSUPP
-and plain cp falls back to a normal copy. Clones with no xattrs, onto a
-truncated file and onto a hole-only file still work.
-
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
-
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1): fs/ocfs2/file.o
-  fs/ocfs2/refcounttree.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- fs/ocfs2/file.c         |  3 ++-
- fs/ocfs2/refcounttree.c | 52 +++++++++++++++++++++++++++++++++++++++++++++++--
- 2 files changed, 52 insertions(+), 3 deletions(-)
+ fs/ocfs2/file.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/fs/ocfs2/file.c b/fs/ocfs2/file.c
-index 82c88fa8e98f..698aace25987 100644
+index 82c88fa8e98f..08f701b3f34f 100644
 --- a/fs/ocfs2/file.c
 +++ b/fs/ocfs2/file.c
-@@ -2792,7 +2792,8 @@ static loff_t ocfs2_remap_file_range(struct file *file_in, loff_t pos_in,
- 		up_write(&OCFS2_I(inode_out)->ip_alloc_sem);
- 	if (remapped < 0) {
- 		ret = remapped;
--		mlog_errno(ret);
-+		if (ret != -EOPNOTSUPP)
-+			mlog_errno(ret);
- 		goto out_unlock;
- 	}
+@@ -1824,16 +1824,15 @@ int ocfs2_remove_inode_range(struct inode *inode,
+ 		return 0;
  
-diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
-index 4f13b5a6faa7..385b3522f62e 100644
---- a/fs/ocfs2/refcounttree.c
-+++ b/fs/ocfs2/refcounttree.c
-@@ -4654,6 +4654,54 @@ static loff_t ocfs2_reflink_remap_extent(struct inode *s_inode,
- 	return remapped_bytes > 0 ? remapped_bytes : ret;
- }
+ 	if (OCFS2_I(inode)->ip_dyn_features & OCFS2_INLINE_DATA_FL) {
+-		int id_count = ocfs2_max_inline_data_with_xattr(inode->i_sb, di);
++		u64 byte_end = min_t(u64, byte_start + byte_len,
++				     i_size_read(inode));
  
-+/* Copy inline data to t_inode, which keeps its own layout. */
-+static int ocfs2_remap_inline_data(struct buffer_head *s_bh,
-+				   struct inode *t_inode,
-+				   struct buffer_head *t_bh,
-+				   loff_t len)
-+{
-+	int ret;
-+	handle_t *handle;
-+	struct ocfs2_super *osb = OCFS2_SB(t_inode->i_sb);
-+	struct ocfs2_inode_info *t_oi = OCFS2_I(t_inode);
-+	struct ocfs2_dinode *s_di = (struct ocfs2_dinode *)s_bh->b_data;
-+	struct ocfs2_dinode *t_di = (struct ocfs2_dinode *)t_bh->b_data;
-+	bool t_inline = t_oi->ip_dyn_features & OCFS2_INLINE_DATA_FL;
-+
-+	if (t_inline) {
-+		if (len > le16_to_cpu(t_di->id2.i_data.id_count))
-+			return -EOPNOTSUPP;
-+	} else if (t_oi->ip_clusters != 0 ||
-+		   len > ocfs2_max_inline_data_with_xattr(t_inode->i_sb, t_di)) {
-+		return -EOPNOTSUPP;
-+	}
-+
-+	handle = ocfs2_start_trans(osb, OCFS2_INODE_UPDATE_CREDITS);
-+	if (IS_ERR(handle)) {
-+		ret = PTR_ERR(handle);
-+		mlog_errno(ret);
-+		goto out;
-+	}
-+
-+	ret = ocfs2_journal_access_di(handle, INODE_CACHE(t_inode), t_bh,
-+				      OCFS2_JOURNAL_ACCESS_WRITE);
-+	if (ret) {
-+		mlog_errno(ret);
-+		goto out_commit;
-+	}
-+
-+	if (!t_inline)
-+		ocfs2_set_inode_data_inline(t_inode, t_di);
-+	memcpy(t_di->id2.i_data.id_data, s_di->id2.i_data.id_data, len);
-+
-+	ocfs2_journal_dirty(handle, t_bh);
-+
-+out_commit:
-+	ocfs2_commit_trans(osb, handle);
-+out:
-+	return ret;
-+}
-+
- /* Set up refcount tree and remap s_inode to t_inode. */
- loff_t ocfs2_reflink_remap_blocks(struct inode *s_inode,
- 				  struct buffer_head *s_bh,
-@@ -4681,8 +4729,8 @@ loff_t ocfs2_reflink_remap_blocks(struct inode *s_inode,
- 	if (pos_in == pos_out && pos_in == 0 && len == i_size_read(s_inode) &&
- 	    i_size_read(t_inode) <= len &&
- 	    (OCFS2_I(s_inode)->ip_dyn_features & OCFS2_INLINE_DATA_FL)) {
--		ret = ocfs2_duplicate_inline_data(s_inode, s_bh, t_inode, t_bh);
--		if (ret)
-+		ret = ocfs2_remap_inline_data(s_bh, t_inode, t_bh, len);
-+		if (ret && ret != -EOPNOTSUPP)
+-		if (byte_start > id_count || byte_start + byte_len > id_count) {
+-			ret = -EINVAL;
+-			mlog_errno(ret);
++		/* Both fit in the unsigned int of ocfs2_truncate_inline(). */
++		if (byte_start >= byte_end)
+ 			goto out;
+-		}
+ 
+ 		ret = ocfs2_truncate_inline(inode, di_bh, byte_start,
+-					    byte_start + byte_len, 0);
++					    byte_end, 0);
+ 		if (ret) {
  			mlog_errno(ret);
- 		goto out;
- 	}
-
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261206-kbug-l1981-acc5820384f1
-
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
-
+ 			goto out;
+-- 
+2.53.0
 
