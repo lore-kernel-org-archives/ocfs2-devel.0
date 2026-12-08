@@ -1,81 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713160;
-	b=16tqXnX9gdQVzPMBnFJwt5p5W52poWiTsEpTS4UsSq1Ax8uXQXi9U7IXY/1Dtt/tP423
-	 k2HVZ7WSj292Ziy26JNwydorCPZ7bSJ6KVqv5bdd7U12fsJHlUPhUlO2mzihntMSLdoW2
-	 hcj+PPqr6/9gn4EOMaM9GB9H3M5eiGFKthPTqMovnRInEBSjisHNnIoPXA0RhMSm6V1Kx
-	 ZAoqauYZ8YCJdDkK8ACRmCUhy9ZGXyXG1dw7mAWUde+rUM1pFpc3VG8WlQKzHO7JdXmbJ
-	 LuQ6L5C2IdXrJBfNPTvJI/Solj9ntAON3/2EGMo/c/tMQgt31l+tHgvgU0oXnyHwGOg==
+	t=1796716045;
+	b=mzmTDn52c2vteVWBIucCBGEGjnW8QVkzrIPfaeHlWKo+aYXrGSLgmhF9i5BA7t5UHT+p
+	 XcihShZ0bQQPgKQtrm+bLeGyNXXeyMMqVIpPbReGm9UvCtJ/MI9+zWbEbAxc66xyrrUjE
+	 +1Cwd1XqoVmErjnZ+nd4COh5CtfCz+LfkoYoxfIdrKMovnpsguL8DtbymULXGTYi8BMCW
+	 ChsAnJmtJxQyMT/RA1GhLi1gh1+bVfVaJdXgSEfhTzGN+f0ktnXOE/9pMmboQuGIbCfZL
+	 WUCcZTUFZtvVbsMXcIVfzRaJ5UACPojm5bQwyUFYxssfmwTSYkR/S02t+fDbu1XovHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716045;
 	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
 	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=HkQ8U1dUTkVjXP0dPMYMeKFWUGGdcDf38nWg024ZQxs=;
-	b=sqzKnYEpyBmDHlzXKo2ih4z/cEBs5sqpti9psIGbwsBFACIiEOl7RAf+X/4CVVykc24z
-	 H9fhyqKNhH/YbDGiLidnIRvNzJPD3dgnOWj1PybJojTUz2vO7gHcjO8RcMaIIog8pQkc5
-	 BM0i1ML5pv/Vdc+niDX+NTk7Wzj7In1wxvGBvdzMjr2GhPhKlF8RxaqhXW1hu07HemOs3
-	 NSIAU7NIU6/3JZMTus41m30W8d4dgJtCwDi23xuy05D0KnifFBU8e8+tRxBEq2c8UhSnP
-	 bgHCg/Pqr1NC0XSCIY2cBBktEoLeXLOyl3rOLd5gQaGwVprPMSu0wqm+vmwGAbdaw2w==
+	bh=qrn7+cwE5u/X/S72k/XdhL5S56wqHtEQAveonqEryR4=;
+	b=Ir6DiPc0tn7PjrasZowM/K6fmoR5VtL/5Ee/XOjLzNbuARLOF2PysOKMTg6kufTErn1v
+	 N2mSXkERkKulOtQWyL5iRWA76Qy8brtRpY4el/ifPn739hEJYb4nIIdgG94dyciiFBZLw
+	 DOt84iKtYABAXohSYqPLUwjgYGvI7jxkJI10L2/cjuHUjN/yy3H7pnS8c5f5nsxnxVl9V
+	 iup3+yUiDbk08GZCbWP3p54wgj6BTEUKTYPlLubJ4sOC/AFMQYCnAGWETqCG/08YeFtqG
+	 23cgPGbuwsKBAjWQMDUilnfRQKinseqs2acCTpvt7Dh/uvp/KEjV/G8DxzLxjYQfP4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=talkjune.com;
 	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=iewawPyM;
-	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=OMCIEiND;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=hCDYHOXT;
+	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=VXqGG+hN;
 	arc=none smtp.remote-ip=104.30.0.203
 Received: from a-cad.cloudflare-email.net (a-cad.cloudflare-email.net [104.30.0.203])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A50606A31D
-	for <ocfs2-devel@lists.linux.dev>; Tue,  8 Dec 2026 06:59:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17A50606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A9E606A32D
+	for <ocfs2-devel@lists.linux.dev>; Tue,  8 Dec 2026 07:47:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34A9E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=iewawPyM;
-	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=OMCIEiND
-DKIM2-Signature: i=1; m=1; t=1796713160; d=talkjune.com; mf=PGIxYXVqM2xi
-	cHdqcDd3ZWNlZW5ydmt1aXFhM2ZieWFpYXJ2eDZvYzIyb3I2emNyYzR0dnFAY2YtYm91bmNl
+	dkim=pass (2048-bit key, unprotected) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=hCDYHOXT;
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=VXqGG+hN
+DKIM2-Signature: i=1; m=1; t=1796716044; d=talkjune.com; mf=PGIxYXVqM3l2
+	ejVtaWp3eDRxcmRxZXlhdnBtM3JtNGF5eXlvZ21rbDZ3bHN5ZmdibHdodWFAY2YtYm91bmNl
 	LnRhbGtqdW5lLmNvbT4=; rt=PG9jZnMyLWRldmVsQGxpc3RzLmxpbnV4LmRldj4=; s=
-	cf-bounce:rsa-sha256:dgPCPkjcl54GCxOBOm8EhehVuQGreSMj7H6UyYexwOKOdGv5Q0PR
-	H9P/xgBClDbWT2ktRh8KkJsuZYV86P74F3NXike8PkPThLHGSEM9HtL3FNA9kuLYrteQxi15
-	44OQV7U7y+0BBOJfN3ZfaZ1MlM+68krQBSJK4NJ14SwDpGHIuSykg/zNtowj3qmp96Cxy4ch
-	5gGdh+T2eAjHGcMyNc3eXVtlSS61emvG95O2jbnicb49rTmtJJ4PPQLCcqvpkaXB/xTEA2OF
-	yM8I4Hdbd63SWeb+AtebuX7/KyON5gl7559pIaEAugQlJb4hXuCQpsDwFF2O9v8FtP3ZIa8I
-	1Q==;
-Message-Instance: m=1; h=sha256:UIdXqwJs6r2sMXYC39TH73z/MOshJHYLpDOKnJCY
-	UzU=:6x5JiWfDRImL37bo5oNnK2KQ/vdWZ21knDOPnW6d0Kc=;
+	cf-bounce:rsa-sha256:hFqp+sGvwcrRfb4DToE613DFYznvWD3kjLsTcgb9cWqU+qVtoq4p
+	z/KGbzvgU55LmrwUV/RHq+3k6awSwl8LvlYh/Gcr9z/Qs2B1r3U/hNV3POD8o4R4o4PKzvR1
+	OKK1hOY3mtRBLRn0fb978LgRt1tFxP+KUSoMiLUpuJ+/d3gRk2X5SOu5vwiSSmPUf7Z4s+9E
+	NNP6562h/z3VPgIruWBakokPC9J6bT9ergfx6Avuwmu5me7VpRzgGXdtN7E0uC7ReV1M6QiH
+	Pot7NunSolo7l9PUxDfflElwWfxT1VLkgv8GplPs15nXm9lKAq2MjiPBooQrgFq51zu2juZN
+	yQ==;
+Message-Instance: m=1; h=sha256:xR/kpUVsWTsQbiLRp0+Jn7nZc0IQ3CPT5arJM+N2
+	rSc=:FfAhJJhV5Drrf1/D2j0ESD6SFQ4sEN4Aq2oajG2w9Dk=;
 DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
 	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
 	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
 	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796713160; x=1797317960; bh=
-	HkQ8U1dUTkVjXP0dPMYMeKFWUGGdcDf38nWg024ZQxs=; b=iewawPyM4DKq6nmoSSokjS9GyrJ
-	kRImTPrK8bMUlqdG7bTr1j+NlqZOoCrEV3Qf4ipyxw1d7Q6ALiZVlcpFZlOoEK1tYqmuyDtP0OY
-	cCggbbNZKupaaQ/pXkUUfxyQ2o1Z8pbjvCKI/nBxboQnuVepr5ZI0eOjpFlrexKM+h4McOF72oR
-	wsrkI6vtV6uz4y7BVgMS+RzMuftsu1O7FN+j2CiOETHUna6vkA+YBOStoOTjurneKgdeFGBsogP
-	630WzX57PtNxbJY40aomedRvUIObBzHVI4GDHJR+cCYTW/DSGRv8E84V1Fvykx9rX1/uI2FCJvK
-	GETfag4356C2DaA==;
+	:list-owner:list-archive:otp-token:otp-token; t=1796716044; x=1797320844; bh=
+	qrn7+cwE5u/X/S72k/XdhL5S56wqHtEQAveonqEryR4=; b=hCDYHOXTyPn8B5+Yz2OmMkoS0L4
+	ggsSLJuiWUhsUTI1fklFcUUKfApTFX7QAh7TpwGwXJPS/nlbZ+9IaCa4CBDxF0ZkUwDfZpb01oB
+	7x7xFwkc2ncp+7LR63aa6hQpX3TD1cJ53jd32gUHOPwhuCSIQr1/iUXsz62UMZrFYayCQvDfJdr
+	Xs+yUuVaQ1VbQjVxD8ONGJ7Jq86q5LLsZIVMe8r33fbjzOTL8fdYRMSe9o5EnPFeg9h+bIb65aq
+	xQE0g7GIh6Nyo/1Xv9n1t+6LoQQTuQGYegrBWeIvtdLs5sAh3xy1OC5WMAHt4ul0ugHfEtFEsXJ
+	6NKt4BjnKyAPleA==;
 DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
 	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
 	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
 	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796713160; x=1797317960; bh=
-	HkQ8U1dUTkVjXP0dPMYMeKFWUGGdcDf38nWg024ZQxs=; b=OMCIEiNDWkPFpdHHkTQrw5cigBB
-	co9lBExR+qzAR5QNv2umFapa7aJgJlx+VMCXIKSzS2JdrXU0tlHnWPAPT6Egllng/+DdVgXWp17
-	64XwQkSkMlGvjY3Su3IdWiB0oCnObyB5UBy26zg215/QtHHCMyv2SWp1yE1ML8X3GuV8bpqHl+x
-	/o/nhtBbyoBVklxzfPLGaZCsJ6pkZUSPQtBAiwWW6sa02aI3l+AQxQcoucOtROnKF2+AySutXll
-	QuPpAJ7Rh1LbJlQHO8dBEqmj1/+byW1Z9lBuQ+B/khPx2ePuGfdo1RhDJRqk4hJDG2APOATmgx5
-	TWSf1ZayD7PQACw==;
+	:list-owner:list-archive:otp-token:otp-token; t=1796716044; x=1797320844; bh=
+	qrn7+cwE5u/X/S72k/XdhL5S56wqHtEQAveonqEryR4=; b=VXqGG+hNKX8WfWSzZvIKfKd8jrG
+	4NzofeB6kX9HHTcZP9JxTbq9A69+5A25mLJHrAINfkqQ41083ucC7iP/o3M0HxKn9sI36x1vxWo
+	yRuclVd6XnnjFoot1KYWEdHzfCqMnXePrASvdeoHjSTHoP9dnk/lt0q/Aa2xDJ39TIRCiE+kKBw
+	ZYecKpOyCJWBtcTtleCdaVHMHsB4cJoAjzlULdhZ7r2K63lvF77uguvucjv4AtSoYD18AIQvPvz
+	g1AtErj4xC3dOibKdn8oQ+O4fIT39nYDpxNtjaUR4gJQoJmt8x0mAV66MzZeJQ011JtlOpl7Qdh
+	ysR3Utvwrg7FJIg==;
 Feedback-ID: talkjune.com:5:3:Cloudflare
 From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <IR3ZggtWOr8G4vzstbwRnCZPmgvXnk8y9xe9@talkjune.com>
-Date: Tue, 08 Dec 2026 06:59:11 +0000
-Subject: [PATCH] ocfs2: validate the extent list of a refcount tree root
+Message-ID: <UwUdHjkL0q1iJ75f3uv0sjLS7qVlTFAO07W6@talkjune.com>
+Date: Tue, 08 Dec 2026 07:47:21 +0000
+Subject: [PATCH v2] ocfs2: validate the extent list of a refcount tree root
 To: "Joseph Qi" <joseph.qi@linux.alibaba.com>, "Heming Zhao" <heming.zhao@suse.com>, "Mark
- Fasheh" <mark@fasheh.com>, "Joel Becker" <jlbec@evilplan.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org, "Jiasheng
+ Fasheh" <mark@fasheh.com>, "Andrew Morton" <akpm@linux-foundation.org>, ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org, "Jiasheng
  Jiang" <jiashengjiangcool@gmail.com>
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
@@ -114,12 +113,13 @@ read.  l_count is set from ocfs2_extent_recs_per_rb() when the root is
 created and never changes.  A root never has zero records on disk:
 ocfs2_remove_refcount_extent() turns it back into a leaf in the same
 transaction that removes its last record.  In ocfs2_get_refcount_rec(),
-also fail if no record covers cpos, which an empty leaf extent block of
-a deeper tree can still cause, and if the leaf is itself a tree block.
+also fail if rec is NULL (which an empty leaf extent block of a deeper
+tree can still cause, without rejecting valid lookups below the leftmost
+leaf's e_cpos), and if the leaf is itself a tree block.
 
-Jiasheng Jiang posted the missing !found check in January [1] without a
-reproducer; the images below are one.  Andrew pointed at the root list gap
-in Sashiko's review of the rl_used patch [2].
+Jiasheng Jiang posted a NULL-deref check in ocfs2_get_refcount_rec() in
+January [1] without a reproducer; the images below are one.  Andrew
+pointed at the root list gap in Sashiko's review of the rl_used patch [2].
 
 Unpatched, on crafted images (x86_64 QEMU, clang 20 with KASAN and
 UBSAN_BOUNDS, so l_recs[] is checked against __counted_by(l_count)):
@@ -136,7 +136,9 @@ UBSAN_BOUNDS, so l_recs[] is checked against __counted_by(l_count)):
 
 With this patch, the same images are rejected when the refcount block
 is read, the write fails with -EROFS, and nothing is reported.  An
-unmodified tree root with two leaf blocks still works.
+unmodified tree root with two leaf blocks still works, including
+emptying the leftmost leaf and then reflinking a cluster below the
+remaining leaf's e_cpos.
 
 Found and written with an LLM coding assistant.
 
@@ -149,6 +151,18 @@ ree.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Mar Dominguez <mar@talkjune.com>
 ---
+Changes in v2:
+- Check !rec instead of !found in ocfs2_get_refcount_rec(): when the
+  leftmost leaf of a multi-leaf tree empties via
+  ocfs2_remove_refcount_extent(), l_recs[0].e_cpos is non-zero and a
+  later reflink below it validly leaves found =3D=3D 0 with
+  rec =3D=3D &el->l_recs[0] so ocfs2_adjust_refcount_rec() can lower the
+  leaf's rf_cpos.  Thanks to Sashiko AI review for catching this.
+- Verified with a regression test that empties the leftmost leaf of a
+  2-leaf tree and reflinks a cluster below the remaining leaf's e_cpos
+  (failed with -EROFS on v1, succeeds on v2), plus re-ran the crafted
+  image tests.
+
 Not in this patch: the extent list in an xattr value root (inode, xattr
 block or bucket) has the same two unchecked fields; a getxattr() reads
 past it and a growing setxattr() writes past it.  ZhengYuan Huang posted
@@ -160,11 +174,11 @@ available privately on request.
 [3] https://lore.kernel.org/ocfs2-devel/20260423085520.2180830-1-gality369@=
 gmail.com/
 
- fs/ocfs2/refcounttree.c | 51 ++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 48 insertions(+), 3 deletions(-)
+ fs/ocfs2/refcounttree.c | 50 ++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 47 insertions(+), 3 deletions(-)
 
 diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
-index 4f13b5a6fa..39a32b5628 100644
+index 4f13b5a6fa..717dbfb6c0 100644
 --- a/fs/ocfs2/refcounttree.c
 +++ b/fs/ocfs2/refcounttree.c
 @@ -147,10 +147,31 @@ static int ocfs2_validate_refcount_block(struct super=
@@ -213,23 +227,22 @@ g_info *ci,
 =20
  	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
  		ocfs2_find_refcount_rec_in_rl(ci, ref_root_bh, cpos, len,
-@@ -1179,6 +1201,14 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachi=
+@@ -1167,6 +1189,13 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachi=
 ng_info *ci,
- 			len =3D cpos_end - low_cpos;
+ 		}
  	}
 =20
-+	if (!found) {
++	if (!rec) {
 +		ret =3D ocfs2_error(sb,
-+				  "refcount tree %llu has no extent record for cpos %u\n",
-+				  (unsigned long long)ocfs2_metadata_cache_owner(ci),
-+				  low_cpos);
++				  "refcount tree %llu has an empty extent list\n",
++				  (unsigned long long)ocfs2_metadata_cache_owner(ci));
 +		goto out;
 +	}
 +
- 	ret =3D ocfs2_read_refcount_block(ci, le64_to_cpu(rec->e_blkno),
- 					&ref_leaf_bh);
- 	if (ret) {
-@@ -1186,6 +1216,21 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachi=
+ 	if (found) {
+ 		ret =3D ocfs2_get_refcount_cpos_end(ci, ref_root_bh,
+ 						  eb, el, i, &cpos_end);
+@@ -1186,6 +1215,21 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachi=
 ng_info *ci,
  		goto out;
  	}
