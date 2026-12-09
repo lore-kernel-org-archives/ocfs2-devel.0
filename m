@@ -1,87 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802710;
-	b=FkAGrf3bVOpRm7dVkgmlVoYCPmoz4ys+Lt/i9rV2P+QD7dk5kD3PSnmkgHEuLYml/4ft
-	 oxk3QMC2Mwkxz2CrjasXwShh/pxBa2b7DThDzJKfeFG+PsDfEu0BL/5kksOKkZarotLHE
-	 x72bGoh1FspT3P+RE3Sz/SnnKtmmYQ5Jhye7OEy+f7uUYCsZcyRDv/SppUWW7nTbE4h75
-	 0Iyh62GdcIjiUn4UaE6pz8M83ceO28VSg/1B1GFYNdAH3EG2fs0oTBVswn0pQETGU+dPl
-	 sA0wlFJ18DOA/2J9DCaetqJQi134kIlznqPZq5lV6Gj337FHako8/rsf/EFKloAqvuA==
+	t=1796814776;
+	b=jpo1tFGfNL1ZUzmCafC6tBwSsm9d0tNNBQZ7CQIKfhvmdXoN4MKuzDouq9DkMO/BqRwO
+	 xYdldb13qfXjw1W6GnebijqFhp1L0yKieWt1BCAuSqwVUEiUc2dr+DV5e8eGgRAUhH4iF
+	 2CE+fstne0KBkfV6h4DZ8NaDI+zW3PKdJFXnl1Xtr14lrpDFvkH7Mj8dlKXdu9o40uER3
+	 /C9+japnNBt+zIP5b7RVSrbAQXhgWPE2uhmDiZ8cVJzKiqYLgvo8mz1aV4c424o5uRZ84
+	 zBIQr9XNIHep7tcA34wvPeyEkdzfQnWinwyGRYhgaJrbQPYhSLCiqRYHlzP8AzXl4fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802710;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=sHgaeITbneAL5RM3Ae28ql9zfqGutlnTwHrJcVHLIEQ=;
-	b=W16HhWPRuCCrrUXQZnWF/jAOIfTcHZ0WMDFOfpfQzKGpE+PMInQbrIkbYhRQijf10Bnf
-	 okH4JQBkvEtaYbvVT4ZFDmZ5sKxtvEl3uzxXJS7QS/K6McAm/ISS4BVyJoKFvD/FrqNyL
-	 JS7LoJ3tET3WHynqIgYGOoA0m7JI59QmRN4oqN8Frec4NMW9i9dA2sX1dQihw0GUniIaP
-	 +wljo+KCgFy8YhqfbH6N7DPz3ClNQzB1unLXKU67AOh8803CzPuBGQ7bvLaypGAP4Sj1A
-	 3p5vwEM2f/SNXPQpUHh2NTuG2XHr9FMngRuyHHn7/UHMDuJczt6hEjeCtkcYyanji/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814776;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1a2DxeWX4ZVJ5VYf9HsmIMtM6QJcsH+fGITqGpReGYY=;
+	b=Vhx+E0Vtcx5CLl28/NrldUex4AGBO0ZSEXeVZL1hAXzCDYkpoPa+nOYEERMvjQQO83Xn
+	 3Vd/3qnpJ9mkQYQcdhRS2P0mBUKsUZKuXeAYXyZRlkMgpU9EZLVzIzPRAIjeFQhqBvfFP
+	 zE6LLi94JgTK4RQ9RBOqiY8EjQU+2y1o9TeHMtNDLP2YyjeGeT9+tYD4fb759ZyBCOwPy
+	 JHSrno/L0OsjYaK5FXPorf1srMdwGNGyWmtlGYZ9z0RfoBG+nH3R38MpKr70nwRrAmCuY
+	 JEOQ7HaIJ/Fr6+E30/4Bq+QfQHiilDo+vPU74tQbPA4UV8SfZJ2vVhHajVPy5jRWTQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GmESfYa0;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Ztq1eGnF;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A44E3606A32D
-	for <ocfs2-devel@lists.linux.dev>; Wed,  9 Dec 2026 07:51:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A44E3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA99D606A31D
+	for <ocfs2-devel@lists.linux.dev>; Wed,  9 Dec 2026 11:12:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA99D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GmESfYa0
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bb20f5e97aso65135a12.1
-        for <ocfs2-devel@lists.linux.dev>; Tue, 08 Dec 2026 23:51:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796802708; x=1797407508; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sHgaeITbneAL5RM3Ae28ql9zfqGutlnTwHrJcVHLIEQ=;
-        b=GmESfYa0zyxQweKLs3zmmJ+zHvxJZNjTlQ7KxjQdwz0vrlhwFC6VZzlO1LU3mN8HVd
-         mZsN1QoroYl+BFQKjn6klR4nLybBvbZKMUEpjsxDo0Ln31om4bSUqZFlX8qIEfkegcFh
-         MjHykNamYpCs5w+4xGoUdabnyB4zXI+mgLzjqwKqOLKnQdkCndBOnYmhfOTXRmW/VZPR
-         JBish5lE3xDH/8jC3P91/D93AB0VwCCM3LGqn5Y9u3TFdA8xV/8WfPOVKQ2DthTHZAxP
-         xnuMD7SRlZ9cervzqPdXBxu6AEowXx6rUnnEerWS2xbden3T75PoEEC+T7+rO3k+o2c5
-         BcXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796802708; x=1797407508;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sHgaeITbneAL5RM3Ae28ql9zfqGutlnTwHrJcVHLIEQ=;
-        b=xaVNBZwXlniXyBJ5rHTmrwRXD5U9CUDW7hU8PKCABSU4uCZjh1nbxvw9iiFIQ0PaBv
-         9cTBUoPk4wfDDPihnhCFQAxWqUBlNFq7uB1rSFhDhzGnNSnpInlcV15GlT+60GafjVJS
-         CJY37WeoYaNh+Rxg+/dRhU8nKJPUeQOPmWdQuQ8LH3sQ/N37k2ByJYmsamCVk0qzfUsW
-         8fUzBAorP7naICDgBLNd5yzIcf+PAq4OvdOEAF2oeS45onJsbvX3SWvKqeNQ+pnDGo2s
-         okRj51kqESJ0+vUPuRl2adITxJ7EH/9xvqhm3fMnZM7cvejkVxQtWlOqHs9Q7xfnGhzl
-         argQ==
-X-Forwarded-Encrypted: i=1; AL+hErH/xwxYjMW5H0d9AmyTOkrCQYdfarPWJ9Ip0fB1iTFg5bY7vdihPb/KYZK8EoArZl3H3CaRDuvWO0xYZQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEdwAQfyWNAFdBc2uqrfYC+M5/ZMeu2fBhPuFuUBk6xn/iED+iO
-	7wQTbhjJYn3C1ZHxuCBZTqVYkfDQJQLJL3yoSdRAmy1pVS4YLu/GVMmJ9wxtYYorPX3glrtAYRX
-	UhYh7oUs=
-X-Gm-Gg: AZFdTZfn9DGICasdIr3fhN8iJHYesR1azK3hn5aAZ7vnNoyG3HypI2VjT+dkyYEmmo+
-	muZYS+XHQqvaqHOIOMKMgpU5H2tjPFqSFZqlZHhTnixef1eD9H//YzWaW5enOLEfEl5F5LTo6QL
-	FLf/WhegL3YAlALyLkMMjkLPYvHAyOMkFgCJloPhkgxxtx58XMkqP2sx2Tj0su3z1fl2FhBAWBS
-	ApNpdyUvIeuweB2j0jJPtBc/Sev7LgkZuMeWR7yuGLtqkTZA9eJDKejCiMbraSxpCwVzdbAYMXA
-	tW+6Sj5I+Ea/WdIL8gqONemAeN9BB9CPcmFSeWfmbE8emkpKnaJ0WQttJ33pqTeSg13ooYZ4dIn
-	GNMpj49SFd4CNlftBtW+xWiVwEfE5KLBMM4f0w1+pT8K7leBHmamw6FrYCNaB2m4CP7Mk2V/mTn
-	3O67CpFn64M3yzCCpx6XbZNOUTLoAWI+KD1EsSsvSOQZhz+5Yo4EEKwyKFA2NHxXyQNm067i9lw
-	J2C7C5Ze7JzqUU5y2dGpyL80x/iAaK8TRNCMSFJFWo2e1Uqn0d03ERuZ7FKI9glZNxUZqdkOyYd
-	BA7hdAfPCo2mvTpJxohXd+EmmAfco/L9Fg==
-X-Received: by 2002:a05:6402:a30b:b0:6b7:c8fb:53cc with SMTP id 4fb4d7f45d1cf-6be5d6788f8mr943119a12.1.1796802707984;
-        Tue, 08 Dec 2026 23:51:47 -0800 (PST)
-Received: from [10.202.112.30] ([202.127.77.110])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884242aebsm997457a91.0.2026.12.08.23.51.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 23:51:47 -0800 (PST)
-Message-ID: <4debdc9b-b3ca-45ec-a0b8-cc43fe29d199@suse.com>
-Date: Wed, 9 Dec 2026 15:51:43 +0800
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Ztq1eGnF
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796814767; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=1a2DxeWX4ZVJ5VYf9HsmIMtM6QJcsH+fGITqGpReGYY=;
+	b=Ztq1eGnFYfEMSPjgEnb3a+z7YeayvGMBE49vjgeMcGEkoUTzrKuH/gKLAIDYcFP/D7Xm0zCC9eMaY1e6mQz3WfHQWwgTElWqSL9IMqJe/HaU9LUmwAZXIcMkFCLzvuRhUe8LGtTFNo4Hn+GoHdEPNu3L4hjh+tFHJtG90P7LL+I=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R531e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGtXQvG_1796814765;
+Received: from 30.221.145.119(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGtXQvG_1796814765 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 19:12:45 +0800
+Message-ID: <70d3f8f9-63a1-418a-8921-87f3ca5af0e6@linux.alibaba.com>
+Date: Wed, 9 Dec 2026 19:12:44 +0800
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -92,55 +54,67 @@ List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ocfs2: write out the folios zeroed for a direct write
-To: Nico Schmidt <nico.schmidt@pegaprox.com>
-Cc: mark@fasheh.com, jlbec@evilplan.org, joseph.qi@linux.alibaba.com,
- ocfs2-devel@lists.linux.dev
-References: <20261208130948.644482-1-nico.schmidt@pegaprox.com>
- <5e2b431d-53e3-487f-9bf3-33b079aefa17@suse.com>
- <20261208151818.1285108-r-nico.schmidt@pegaprox.com>
-From: Heming Zhao <heming.zhao@suse.com>
-Content-Language: en-US
-In-Reply-To: <20261208151818.1285108-r-nico.schmidt@pegaprox.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH v6 01/12] ocfs2: reject local xattrs with both an empty
+ name and an empty value
+To: Siddh Raman Pant <siddh.raman.pant@oracle.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <cover.1796639284.git.siddh.raman.pant@oracle.com>
+ <c33a05fb04bfb4d43f3102e2d1b254502f21ce2d.1796639284.git.siddh.raman.pant@oracle.com>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <c33a05fb04bfb4d43f3102e2d1b254502f21ce2d.1796639284.git.siddh.raman.pant@oracle.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/8/26 23:18, Nico Schmidt wrote:
-> On 12/8/26 21:48, Heming Zhao wrote:
->> The direct IO was migrated from buffer_head to iomap in patch set [1], and
->> the issue mentioned here was also fixed in patch 9/10 [2].
->>
->> [1]: https://lore.kernel.org/ocfs2-devel/20261205143959.704982-1-joseph.qi@linux.alibaba.com/
->> [2]: https://lore.kernel.org/ocfs2-devel/20261205143959.704982-10-joseph.qi@linux.alibaba.com/
-> 
-> Hi Heming,
-> 
-> thanks, yes. The commit message links 9/10 as well; this patch takes
-> the same approach on the buffer_head path.
 
-Oh, just notice the link.
 
+On 12/7/26 6:28 PM, Siddh Raman Pant wrote:
+> ocfs2_validate_xattr_entries_flat() allows xe_name_offset to equal
+> region_size when both the name and local value are empty. Converting
+> the block to a bucket moves that offset to OCFS2_XATTR_BUCKET_SIZE.
+> If the entry survives the update, ocfs2_validate_xattr_bucket()
+> rejects it on the next read and makes the filesystem read-only.
 > 
-> It is meant for the kernels that still have that path: mainline until
-> the iomap series is merged, and the stable trees, which will not get
-> the conversion. The bug is in released kernels since v4.6, and we hit
-> it as corrupted VM disk images on 7.0.y distribution kernels.
+> Even an empty pair that starts inside its block can reach the end.
+> ocfs2_xa_block_wipe_namevalue() can shift it there when removing
+> another entry. ocfs2_defrag_xattr_bucket() can also place it there
+> when packing a bucket, and the next lookup uses a nonexistent buffer.
 > 
-> If you and Joseph prefer to fix mainline only through the iomap series,
-> I can send this to stable@vger.kernel.org once 9/10 is in mainline,
-> with its upstream commit noted and the difference explained, as
-> Documentation/process/stable-kernel-rules.rst asks for. Which way do
-> you prefer?
+> Reject an empty local pair in ocfs2_validate_xattr_entry(), which
+> checks both blocks and buckets. An ACL has an empty name and a
+> value. A named attribute can still have an empty value.
 > 
-> Thanks,
-> Nico
+> A Sashiko review of another patch exposed this missing bounds check.
+> 
+> Fixes: 012255961c9e ("ocfs2: Enable xattr set in index btree")
+> Reported-by: Sashiko AI <sashiko-bot@kernel.org>
+> Link: https://sashiko.dev/#/patchset/20261204120536.161006-1-siddh.raman.pant@oracle.com?part=1
+> Link: https://sashiko.dev/#/patchset/20261204152650.349289-1-siddh.raman.pant@oracle.com?part=2
+> Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
 
-I'd like to backport 9/10 to stable, as that keeps the delta between
-mainline and stable minimal.
+Looks fine.
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 
-@Joseph
-What's your opinion?
-
-Thanks,
-Heming
+> ---
+>  fs/ocfs2/xattr.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
+> index 71e5986bafaa..5fc71934b069 100644
+> --- a/fs/ocfs2/xattr.c
+> +++ b/fs/ocfs2/xattr.c
+> @@ -242,6 +242,11 @@ static int ocfs2_validate_xattr_entry(struct super_block *sb, u64 blkno,
+>  {
+>  	u64 value_len = le64_to_cpu(xe->xe_value_size);
+>  
+> +	if (ocfs2_xattr_is_local(xe) && !xe->xe_name_len && !value_len)
+> +		return ocfs2_error(sb,
+> +				   "Xattr in block %llu has neither a name nor a value\n",
+> +				   (unsigned long long)blkno);
+> +
+>  	if (value_len > OCFS2_XATTR_INLINE_SIZE &&
+>  	    ocfs2_xattr_is_local(xe))
+>  		return ocfs2_error(sb,
 
