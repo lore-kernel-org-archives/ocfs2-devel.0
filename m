@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820571;
-	b=nHI/iE3+A6OK3LImMvXGdAXeuqtpIYN2WXsFJoR0JJdNB6jKGfG89IjFQCb5M0XXJHRR
-	 rGtTnB13WnFx3M3BgAT9vJ+GwWMy/2TVJrwOTw9nTmDV4J4wsX8HiDVZSLbtpXOemDKic
-	 XXhdWv5zuNicPr4aeGaYxQ5Fx0z9/AwjFW3k+u102iosdkUZq47qm764ppkgs26wiPAJc
-	 ZdnntegLt23pBK6ziWRvo/q/KDQloqHxrO7MSTuM3zMn8Y0ieTMPmmd9LN2nDe2IAzqus
-	 LWQlO+RJtKCWP4rMS84usFnksf2TaiRj8a4Ap3HGP03y7yIc8/AIoC78fJDy0sfk4xg==
+	t=1796820793;
+	b=l0pGe4GOaDNdbjtGPK4MoAExc2dwIf1XF9DOuEmAQWjU1jknNcuCtno5e7ynrkJmrr40
+	 fZg17i6292rHMkNvpvyghigFqa47c+FH6yxR6UDn4c70zs1EdSUUt5i0NS8GTeQ3I27XT
+	 CvfRDVBxa7k0cMmBiRpUNw+YmaBlHsQvstsXAxyQpFBQINCPkjezc7cW6bHWaZM8KYVmH
+	 Dwh54ArDb7aWmU6oKktUsY/UukNhqaZDFuMv5ln4T/l11ZVMEIuIGsf++jOblAH3hM6um
+	 QSkw8emKjYCZH/kOznye7RgSDOxHAuxCi5OifPDkn+ZK3aiHy4lQXby1jV9uBBM5/gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820793;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=xeOxnm5H6NImvnM98PR+6sXF3qyTPLKtQN70VFHbzVw=;
-	b=jT3ld33efHpj50gx6xt2OBFAHdytaz6A6oeyr4PSK5D9aKOxUMRvcf3pPA+0OL/amjM+
-	 a6nCZlfzX9k1MggJJhHucpql8ZZySVCnhkurGrPWqB0CvPJq4aAm0h0GAex+9E3tnBFeQ
-	 ag6IAzaCV5LE03VWCJH4FuH/UnyqEteWrMsvtEtUiUarQhf9lSOQEITw/pF7xPF/YSZTh
-	 jdzptRMxCuBbydrfj5Dk0bLBIExMvdoBiq7XxXneNvP61gRR52CaL+dgBl8hgUKUFDbVE
-	 dIJmtr1giArbMNzgmzwDAOOiVwHdVmA91Frxk6hxcfEJ1YFu52I5QSviHuGSfprCMEw==
+	bh=T3BEPg1ZaGAyP3Z7CD0Y0fuVhjlbQ0cl6/QaA/E+Uzs=;
+	b=L4E+R39fSX8mN6zui92KboVzjhOM+VrtpMxSTJJqmuuW5o5PwGX1eZ3q8k0JwNVvTqBm
+	 TCFqnmyeJ0Q/C/v/UzZ97DZPt6ZrZ3iK2J3pN80rySmBpHN0uw6k7+DaW82U1QtDVtRIK
+	 Y+EbKMFhu3RXb3uBjPSy1wE6ZXqt0fUU80fP6aGW/oT0hKQN5Y1pxl8r5MBeFNTKmJYLU
+	 ipfL//dDtea1QkS7/gRYY350ubdZ9kmnbvAUMBlCVjy45Pth81MZMM3PlcVtYF6024FQA
+	 qlm1wMwkOBEDUm5Mpz8EMnbXERxI+BCYW0iJSXx3h0sj5eepH6TLJNvpfczsea3c6yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WoC6xNrR;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WGPP+MUr;
+	arc=none smtp.remote-ip=115.124.30.97
+Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB9A3606A330
-	for <ocfs2-devel@lists.linux.dev>; Wed,  9 Dec 2026 12:49:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB9A3606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64F7606A688
+	for <ocfs2-devel@lists.linux.dev>; Wed,  9 Dec 2026 12:53:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A64F7606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WoC6xNrR
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WGPP+MUr
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796820557; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=xeOxnm5H6NImvnM98PR+6sXF3qyTPLKtQN70VFHbzVw=;
-	b=WoC6xNrRnNM1iywNZ+V2GJ4y6PI6cOMx2OaErO1BWu646Wwz+oEEZJ94A6eHfGOBHXq0lwbe7sh+cH8LrhL2jnNHajQVHMlgw0cbkKlWaLZjOmo4375qRsD5rZzjVpmPiCAuCnSWsWKILp0A+1yoNP8C9R4le1P+aOjVoZtqKmM=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGtjIMF_1796820556;
-Received: from 30.221.145.119(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGtjIMF_1796820556 cluster:ay36)
+	t=1796820787; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=T3BEPg1ZaGAyP3Z7CD0Y0fuVhjlbQ0cl6/QaA/E+Uzs=;
+	b=WGPP+MUrEf4jc2Q75S9rIxv69ifoTcUwVO19FwZidnXf8eyiTenHSk61tEKDn79R8jl/FdWa7NFkqi1gL4yS0QCam3ma4we8wBd+vJnuTow9px6scvGaYU3m834iky0JEBAtS73hUN+z+20aXVMm2jgoNmADEURSxpC2TjbvBRs=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R341e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGtfe3u_1796820786;
+Received: from 30.221.145.119(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGtfe3u_1796820786 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 20:49:16 +0800
-Message-ID: <df587399-3594-4f18-b609-1ca2f8e4e332@linux.alibaba.com>
-Date: Wed, 9 Dec 2026 20:49:16 +0800
+          Wed, 09 Dec 2026 20:53:06 +0800
+Message-ID: <e0c02e35-7e43-4848-8c0b-70486ab74c05@linux.alibaba.com>
+Date: Wed, 9 Dec 2026 20:53:06 +0800
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -54,93 +54,46 @@ List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 12/12] ocfs2: use the bucket accessor when restoring
- xattr search
-To: Siddh Raman Pant <siddh.raman.pant@oracle.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 00/12] Sashiko inspired OCFS2 fixes
+To: Siddh Raman Pant <siddh.raman.pant@oracle.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Mark Fasheh <mark@fasheh.com>,
+ Joel Becker <jlbec@evilplan.org>, Heming Zhao <heming.zhao@suse.com>,
+ ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org
 References: <cover.1796639284.git.siddh.raman.pant@oracle.com>
- <48b014778952d8a11c4e2591c5c89ebfcc641eed.1796639284.git.siddh.raman.pant@oracle.com>
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <48b014778952d8a11c4e2591c5c89ebfcc641eed.1796639284.git.siddh.raman.pant@oracle.com>
+In-Reply-To: <cover.1796639284.git.siddh.raman.pant@oracle.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
+Hi,
+Minor comments on patch 04/06/11, see separate replies for each.
+Others look fine and I've given my Reviewed-by.
 
+Thanks,
+Joseph
 
 On 12/7/26 6:28 PM, Siddh Raman Pant wrote:
-> ocfs2_xattr_update_xattr_search() compares candidate names using a
-> bucket-relative offset from the first buffer. Cluster alignment keeps
-> the whole bucket in one page, so valid names are already reached
-> correctly.
+> Initially had posted the last commit (== v1), but Sashiko review loop
+> led to a rabbit hole with AI fun.
 > 
-> ocfs2_validate_xattr_bucket() already documents that the entry array
-> is contiguous across the bucket's buffer heads and that cluster
-> alignment keeps the whole bucket in one page. It rejects an unaligned
-> bucket block number before accessing the entry array. Here,
-> ocfs2_xattr_create_index_block() places the bucket at the start of a
-> newly allocated cluster. The conversion adjusts each xe_name_offset
-> to be relative to the whole bucket.
+> Thanks,
+> Siddh
 > 
-> Let's resolve the offset with ocfs2_xattr_bucket_get_name_value() and
-> select the corresponding buffer, matching the other lookup paths, so
-> that we avoid inlined cross-buffer pointer arithmetic past xs->end
-> (which can also trick less intelligent AI models into a false OOB).
+> Siddh Raman Pant (12):
+>   ocfs2: reject local xattrs with both an empty name and an empty value
+>   ocfs2: reject xattr names that overlap the header or entries
+>   ocfs2: reject xattr bucket entries that overlap the header
+>   ocfs2: check the layout of cached xattr blocks
+>   ocfs2: check the space used by xattr values and value roots
+>   ocfs2: validate the extent list in external xattr value roots
+>   ocfs2: reject invalid short external xattr values
+>   ocfs2: reject misaligned xattr name offsets
+>   ocfs2: reject overlapping entries in xattr blocks
+>   ocfs2: copy all xattr names and values when converting a block
+>   ocfs2: exclude holes from the xattr bucket's name/value length
+>   ocfs2: use the bucket accessor when restoring xattr search
 > 
-> When both names are empty and the namespaces match, skip the buffer
-> lookup. The old memcmp() read zero bytes even when an empty pair
-> pointed just past the last buffer.
+>  fs/ocfs2/xattr.c | 255 ++++++++++++++++++++++++++++++++++++-----------
+>  1 file changed, 195 insertions(+), 60 deletions(-)
 > 
-> Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
-
-Looks fine.
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-
-> ---
->  fs/ocfs2/xattr.c | 24 ++++++++++++++++++++----
->  1 file changed, 20 insertions(+), 4 deletions(-)
-> 
-> diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
-> index 5d9601ef9bea..4030aaf7a4bb 100644
-> --- a/fs/ocfs2/xattr.c
-> +++ b/fs/ocfs2/xattr.c
-> @@ -4913,16 +4913,32 @@ static void ocfs2_xattr_update_xattr_search(struct inode *inode,
->  	count = le16_to_cpu(xs->header->xh_count);
->  	for (i = 0; i < count; i++) {
->  		struct ocfs2_xattr_entry *xe = &xs->header->xh_entries[i];
-> +		int block_off, name_off;
->  
->  		if (ocfs2_xattr_get_type(xe) != xi->xi_name_index)
->  			continue;
-> +
->  		if (xe->xe_name_len != xi->xi_name_len)
->  			continue;
-> -		if (!memcmp(xs->base + le16_to_cpu(xe->xe_name_offset),
-> -			    xi->xi_name, xi->xi_name_len)) {
-> -			xs->here = xe;
-> -			return;
-> +
-> +		/* Empty names already match; no buffer access is needed. */
-> +		if (xi->xi_name_len) {
-> +			const char *name;
-> +
-> +			if (ocfs2_xattr_bucket_get_name_value(inode->i_sb,
-> +							      xs->header, i,
-> +							      &block_off,
-> +							      &name_off))
-> +				continue;
-> +
-> +			name = bucket_block(xs->bucket, block_off) + name_off;
-> +
-> +			if (memcmp(name, xi->xi_name, xi->xi_name_len))
-> +				continue;
->  		}
-> +
-> +		xs->here = xe;
-> +		return;
->  	}
->  
->  	/*
 
