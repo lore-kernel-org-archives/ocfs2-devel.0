@@ -1,92 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845844;
-	b=GTGeSfAccE4Oc/GKd9a3mdCf1nnKnYacRJA1hb40GMd+6y5SrCswoGMmpUkYnePGTnfy
-	 1o08hz/lTfqhaPgIN1l5YdZWbKH/Ax82eUN/vizzXAsDtAzLLRlLY2heHkNScD4Fbq5dD
-	 jNuUbIdlWRrlGuDuhWZ80G5V4w+3/wbyWSv5UGltzm1FAK0VFJejsEoHeXgEvTAP07MMT
-	 pRwLjIsfUtxTC4OTJfnPfXTVcfKSXFaU2gKhtuOcThjnwNPh9aPO6lgZT/CgOlCjRmIqP
-	 QbyI0B/rk+q7C2O1v1AZUiHTxhbm4ieppnl6jKRZVWDqnlNUs4XWY/GUiMIF/bLm2NQ==
+	t=1796864792;
+	b=oOzOD3IAo8AvZO1WHurtQfTz+xU8cmHQ438hTseXSrarNSAic/vijN3iVKC+pyq8WqZA
+	 RlK/0FWOQ34haNraB7BpAEvhqQhj7TvmGb19bx09JPQmU6xP7cRR7JFxUXIWf488EVgSn
+	 DVqIOHdZjcOnzyNo2fEurky4+YVrkyAplhIPA6/Gg55UPTV1pNZKj2e2Wj2hGphg2kgGJ
+	 TvbjwF2GeJmY9EWGrVvaMZGC5rHUgAuB5Vve73nfYehTX3y7wss3LQG+LurZ57n6X1AdL
+	 oNuSCtQ+jwo7ZnjUaNcyJdMIrzQTNkhBnBy6dnR3WSPsYkV/MAq5+WUfQSFzuCawz9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845844;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DrybwucdlH3Ljf94I5Ba7VnNHFkHG4x4binLWUVXWuc=;
-	b=wAxN6bQgQ3ExwIht5gMYQKswlutweTOOoWNMc6KHAizlBxrZiUsPj5NOe6xOnqhsmSCf
-	 CPokZKd+sn8JWZVMkJG9ZKh588Ecvt/l3FCaP2i+R/T431dMxNnVcwuIQpct55b0q3PNq
-	 2EjbJbW+c1q9E3R/3KK5cOZ5zUG2s31Daq+eVJy8exr/AQPEDEq+0szUyZuUF9uh3x3zV
-	 9GGxnF6k/AadFEPyzJRMs8yGt6S2kSl4E4JFQNJ4B5VFeMR4jvBajtdA1/ymoymu6dgH7
-	 RXxCpxTfUqfMEkc/iaT6P/ETtaQRN75VTcZoFzj39Nm/jdtcmLm8sIFeJJ+akKI1avw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864792;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Dez0fgXNZhdMiUo3mjNA3STMhIMPVlislzB28JT3frQ=;
+	b=XSCQgvXqu/7FHdSWQiuzYVv6Fcb+aZEhKLDISouAIPVtIWdPaZDVqSLZJ7wjyRMSwUMC
+	 GT+NufK7v8GHoyASD7+XFyy+qFCV1ZgUXb6wFmtgAEMCQc8Ag9ZlCJpiblCYIkTA1+rAI
+	 Tt+nFVm9tLIpGuHWSWL1zZv9JjMjecCy/g/As8+PqrVgbURspCyO9wpVwUrwM+fDxZaNQ
+	 KkSYTUWpge0kaAIb/aIQ4nT1goyNoWXL18OOkSMOxTRilUiz4O+ByV9TkvCXIrCEkvnqU
+	 1+SWa9+Lu6C03hFz9ci9ffjcXDGz9tKMrpq/r/ruEYWPG1Cp36xBPTq7GKCNbaYQW1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aF5d8FKR;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oK6Y1VjO;
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C4A606A31D
-	for <ocfs2-devel@lists.linux.dev>; Wed,  9 Dec 2026 19:50:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08C4A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 372F7606A327
+	for <ocfs2-devel@lists.linux.dev>; Thu, 10 Dec 2026 01:06:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 372F7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aF5d8FKR
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55d3563e50eso14629251cf.0
-        for <ocfs2-devel@lists.linux.dev>; Wed, 09 Dec 2026 11:50:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796845843; x=1797450643; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DrybwucdlH3Ljf94I5Ba7VnNHFkHG4x4binLWUVXWuc=;
-        b=aF5d8FKRUCni5CZ+9z4GlyF8c7MluBSBeVwg8bc9qL32iSFdTJUctuLl73Cj8eCV6b
-         RhCPZo7TvGWrz71BnwG3na2l8PgJJSmxqodWurDEvq1pQXK5cxLQrzGQlq14tV+GHWjF
-         M6dgtxOrBwv870uImhi9XSuEVgR2TYKCg9zx3LSYuukx1U3IPh1NkhxZxV+kwSBD5eKJ
-         Fyv+lIuVzTKzDi2Py0lm/ICmLG1y5wu4MshF4nTwGzF6Ld47AGXqp9v/lQ2nfEpAvOQF
-         as7FoC+7rydADTgYLOtN9S1dVjwv+ptXLy/dBPnah4I4sjIpKDSeqBFcYWNI/U4rQx2+
-         dTzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796845843; x=1797450643;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DrybwucdlH3Ljf94I5Ba7VnNHFkHG4x4binLWUVXWuc=;
-        b=1PDSgODn78N+0X+RxW3jrRHMo/yTOfx4ZHgEszKybl1vkohAWaMuDdKZhLtEIGPoKK
-         Sy12w+9I+wV5yKzAVuDHHc3CKbN1o6XUu7+KhxTn4EGmJump1unCuT8t3OafY8FZtfYa
-         Mi9IyoXtnzA8IGulr9HEh9SiMeOyPwUbLVQ9CjkiVLWvDrL9tJurc9STThkeFbH+0oY1
-         TN+qpOQ0XN7K1xoh6DL/pBAhoGZnCoA2HApAFVanJNq0spGto3EhY1PqfWGTFizp0b/O
-         kqSneV4PDsE8AfWkyTCqq6AwFX6Z+KyuYFs7ezfD6cqUQWca1uOZlBnvgJ0jGIuxijA4
-         O4GQ==
-X-Forwarded-Encrypted: i=1; AL+hErFYD52ZD3wtWqQ5V9OF99sNpHF1XdaZ5s/ooAluU4Mc/ZhafOKyCVEiCzGXgt1EU3P0To/Pxkarl/6UCA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z836WLP8qQqq9pkiDJNwoh090DWYkrOgUNoWUd3HgzXOXLJ9RW4
-	3DitNJUcYg7WJ7AYHsmZQytOgcDz6v++bV/5lvNvQW2TgHXyo0dKCQEn
-X-Gm-Gg: AZFdTZcvwOJ6DTDJxFhnpHWjXA4GQfL1pBxk/Dl1wQCGNlAZ6mE5HjL0lyN7MLWZTrt
-	I6GYdB8koYGSrgg3Hc+h9POxHTgJNul18HpiwVMEzHUZqSHbP9GtkPK5oUMK8qA2xVl/UYD5zS3
-	pj8bbVJOPxl0sXJ5z+e+d94WOyX59frFwIuI4sKoipU6wHcAsxUetsa/MJ+gO1Ogy/x9Yb9Plha
-	LNVw3as95wjpCNf/ecptCs77+aykusp5wKB4wMUblRudFb1hYNSELwXvVdq0qHpeYDKAUBswG21
-	F79jtPEcRI8efENt9xHx2EVkQOWsTY3lMxYqweBYi0GhCs0bA+Dm63tyJDSWGh+1HgUnnlNJ0R7
-	Qcec2MYxhrs531/93doEOXnbd1xLGgfea1G7V/uGuSrYIiiaXWaXQ+OdEQkvf3uiU5KJdfmW5t8
-	0AeSy5mQdWrN2ssvy7w4Z9b7MGD5roFaq4q5SrS3+g6IgEqis/sXpUM2kwt8kCFp/1LocuGFZrX
-	Kf6dDzqbWrCwd+GBvg9XsG/czLqZp4RaiCQ+qg02hOJi2N4/8bvGfQCcXXWfQEuI5Jbh4nBjr+4
-	y0YBoQfiloPDZUnPMclm
-X-Received: by 2002:a05:622a:4207:b0:536:93e0:4b46 with SMTP id d75a77b69052e-55e7da224f4mr56533751cf.25.1796845842790;
-        Wed, 09 Dec 2026 11:50:42 -0800 (PST)
-Received: from localhost ([70.8.223.26])
-        by smtp.gmail.com with UTF8SMTPSA id d75a77b69052e-55e7c45c701sm29314161cf.17.2026.12.09.11.50.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 11:50:42 -0800 (PST)
-From: "Peter Graham" <petegeeg@gmail.com>
-To: "Mark Fasheh" <mark@fasheh.com>, "Joel Becker" <jlbec@evilplan.org>,
- "Joseph Qi" <joseph.qi@linux.alibaba.com>
-Cc: "Heming Zhao" <heming.zhao@suse.com>,
- "Andrew Morton" <akpm@linux-foundation.org>, <ocfs2-devel@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>
-Subject: [PATCH] ocfs2: check target superblock in ocfs2_reflink_ioctl()
-Date: Wed, 09 Dec 2026 14:33:59 -0500
-Message-ID: <20261209193359.c112a36fd1763c69@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oK6Y1VjO
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796864788; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=Dez0fgXNZhdMiUo3mjNA3STMhIMPVlislzB28JT3frQ=;
+	b=oK6Y1VjON+kV0BxlTMtMoaQMYnDWMpTPFCCLnw7Rf/rnb4/eLlWdH+OhHOtjwjYviyC2LZyESgDLgu/+9D2iCWFS/4au8fTtgUAWlRolij6c60vqhm7e6qbym3G4q8AoaMJDBOBIfgHVTkgfnM3PV01/wLxdrqZ1IG0nMhLVv0c=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XGuvTQ7_1796864787;
+Received: from 30.221.145.144(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGuvTQ7_1796864787 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 10 Dec 2026 09:06:27 +0800
+Message-ID: <cd5369b5-2432-426d-851b-a1b0a44a6ed6@linux.alibaba.com>
+Date: Thu, 10 Dec 2026 09:06:26 +0800
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -96,46 +53,52 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ocfs2: write out the folios zeroed for a direct write
+To: Nico Schmidt <nico.schmidt@pegaprox.com>
+Cc: heming.zhao@suse.com, mark@fasheh.com, jlbec@evilplan.org,
+ ocfs2-devel@lists.linux.dev
+References: <20261208130948.644482-1-nico.schmidt@pegaprox.com>
+ <5e2b431d-53e3-487f-9bf3-33b079aefa17@suse.com>
+ <20261208151818.1285108-r-nico.schmidt@pegaprox.com>
+ <4debdc9b-b3ca-45ec-a0b8-cc43fe29d199@suse.com>
+ <d60e848a-38bc-4cdc-aa0c-672f46778c15@linux.alibaba.com>
+ <20261209171037.3490760-r-nico.schmidt@pegaprox.com>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <20261209171037.3490760-r-nico.schmidt@pegaprox.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-ocfs2_reflink_ioctl() resolves the user-supplied oldname and newname
-paths and checks only that both reside on the same mount, without
-verifying that they belong to the OCFS2 superblock of the ioctl file
-descriptor. On an OCFS2 mount with refcount support enabled, passing
-paths on another filesystem causes ocfs2_reflink() to interpret the
-foreign superblock's s_fs_info as struct ocfs2_super, resulting in a
-slab-out-of-bounds read in ocfs2_refcount_tree() (or further
-type-confused superblock and inode access if the refcount feature bit
-happens to be set). Reject cross-superblock paths with -EXDEV by
-checking old_path.dentry->d_sb != inode->i_sb alongside the mount check.
 
-Fixes: bd50873dc725 ("ocfs2: Add ioctl for reflink.")
-Cc: stable@vger.kernel.org
-Assisted-by: Gemini:gemini-4-neon
-Signed-off-by: Peter Graham <petegeeg@gmail.com>
----
-Tested in a QEMU x86_64 KASAN VM on mainline b83b037f934e (v7.4-rc6+):
-cross-filesystem OCFS2_IOC_REFLINK calls now fail cleanly with -EXDEV
-with no KASAN report, while same-filesystem OCFS2 reflinks still succeed.
-A minimal reproducer is available privately to maintainers on request.
 
- fs/ocfs2/refcounttree.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+On 12/10/26 1:10 AM, Nico Schmidt wrote:
+> On 12/9/26 14:02, Joseph Qi wrote:
+>> I'm afraid neither of them can be backported to old kernel. And I don't
+>> add Cc stable tag in each of them.
+>>
+>> So if you want this fixed on LTS, it needs a separate patch written
+>> against the old buffer_head DIO + ocfs2_unwritten_check path.
+> 
+> Hi Joseph,
+> 
+> thanks for making that clear. The patch in this thread is written
+> against exactly that path, the buffer_head direct I/O with
+> ocfs2_unwritten_check as it is in v7.4-rc5, so it may already be that
+> separate fix. As it is, it fits the trees that keep the folios in
+> w_folios (v6.14 and later); for older LTS trees I would prepare an
+> adapted version for w_pages.
+> 
+> How would you like to take it: reviewed here on ocfs2-devel for the
+> LTS trees, or sent to stable@vger.kernel.org once 9/10 is in mainline,
+> with its upstream commit noted and the difference explained? Either
+> is fine with me.
+> 
 
-diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
-index 4f13b5a6f..56aa222b8 100644
---- a/fs/ocfs2/refcounttree.c
-+++ b/fs/ocfs2/refcounttree.c
-@@ -4485,7 +4485,8 @@ int ocfs2_reflink_ioctl(struct inode *inode,
- 	}
- 
- 	error = -EXDEV;
--	if (old_path.mnt != new_path.mnt) {
-+	if (old_path.mnt != new_path.mnt ||
-+	    old_path.dentry->d_sb != inode->i_sb) {
- 		mlog_errno(error);
- 		goto out_dput;
- 	}
--- 
-2.53.0
+I think the really impact is patch 10?
+I'd rather send the distinct old-path fix to stable + ocfs2-devel, with
+prefix specified target stable kernel version, and let's review separately
+for LTS tree.
+
+Thanks,
+Joseph
+
