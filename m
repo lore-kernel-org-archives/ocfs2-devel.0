@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796882792;
-	b=T/OX08lUB8Wq5KB7WDXHhc07Gmmumd3wLFqH1fEsxYzqA8jbfblA+V4tLLpsrAMjC6st
-	 Pv/rogI328WCLHcQ1Wo5VVYnFuAleJ2Ga9xcbCKdZDQxURBW823KuqAj19O/fnbuloSOd
-	 2Kz8Mw6he0PecSucrsWSXQc/5dx+fpbZ69OdM2l8x3aSDdyt1jmX1T1IpvwNoO80FjFsi
-	 QTv6sZ98m2OG3IsPyEdU8dQZyyNZXRQpSnThb9xTJQ36jSR76AXsUgiGqWBPOBf09hWfA
-	 fzr7gnL7oCYfmZ0aFFNM3vEZb/nIsaayVxfgCjA/ccUaVeeTSwA0Xs3lfOKrXJ6aGwg==
+	t=1796883276;
+	b=LgJmMlLpXuJnRF/mKvlg8nzwbDVdwfve6/5lmyZJ+fQIObXTUDusv1NCAj228Ir1gpSR
+	 NocqQPHE7h6/ibkoCdRyW/oH2g1OQYON11ohHGFfznS0Jaya5g9q8uYd+P5rE6+XZPcsG
+	 iKp/cljIPcbH4dc0yqGzgSVzecp5UpuK/ZazcjqeoqIaCq1c+WuElpOp3d3IeMps0iNNT
+	 kS+3IItxgZ3DIwpZYLE9WqoV+gd2cj1u7gm+e98jrjOkiBfQxwqMxKjGJ9/jEAKcsaTqo
+	 StMDWXNqVLvyuPEA49yMkkno3NzE+dp0n0Btq7pq5yKpclCrEP6Ta7vErn2ME974Seg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796882792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796883276;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Date:MIME-Version:User-Agent:Subject:To:References:Cc:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=fSAs/LgTsasLVPeSFlwAiGJ702NJDyhZ7+uSaHV8uBA=;
-	b=QF7myd/rbQLrax4cAEKKiJ0iUzqVcL9X/YXgbR0z0kFtXzGhavo+QOKXH6DXQZfcXUNT
-	 cbCaDZ8b5L9mx1f2H2OOCeM6XjVKNSFb51onx0gCMNlbi9zwS/S0UPTd8GV5pERaxbnOk
-	 2JYGLcYnYHQMPxGf+fsFE8jIgEa3xk4zRDG+0A+Ayx+JANydmw9TTnUE4pMDS60ACqfoX
-	 Qb4G8Fa8aOjSVLY+YCmj+cJzX4OCQlqyKuhaIKVqB0RQDQCVrUa+SWCDJmtPqIGEfZxzI
-	 sqdSdraC3LKO8zf2ezZpfuANJPSJlcXvyII0fb99kdJkzFM4kNcVIEqrXKgTXe2l1fQ==
+	bh=7QHoDQ+qTPAxhl1G4q60HqdsoEuu4jswUi5x+EB/Zr8=;
+	b=rYDxbWZ1LKrlUK3owfSNhKJKlIFzuBb0lblp9SflraZlLJRvKFIhv8FPee2KQAqiP0WP
+	 3FeFQV0XswwZBusLa5WCU2nWxLYT/XTeXewEPZywHZQ2rQVrH1km3iF2Dc8F2+gyDEd7k
+	 VkUuBR8hURbp9j6vC84rk6eQXDn0cNpZCQUFkYiKPGgipv/oWVwczekM3oZDrKl7uLDGn
+	 a11YEIj+KfWku5ORTS8mo9lr+JNfSAr2s4NV47DGsk6u++lywbrRx2V9r4cJYHm0a5NI4
+	 /lNxP4T4R84yZYO/aBKT/qOsXsVHrTavR28UwoQ3NiYmui/YDdwaoD7qmykA8WdAH8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qPi8IA4t;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IASQsuFY;
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD89606A31A
-	for <ocfs2-devel@lists.linux.dev>; Thu, 10 Dec 2026 06:06:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DD89606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C56606A325
+	for <ocfs2-devel@lists.linux.dev>; Thu, 10 Dec 2026 06:14:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C56606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qPi8IA4t
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IASQsuFY
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796882788; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=fSAs/LgTsasLVPeSFlwAiGJ702NJDyhZ7+uSaHV8uBA=;
-	b=qPi8IA4tpWK7Up9+vCrwdxRIaodHLuDaapjNVCRzHY25qxr2o+kVPvUg7gH1WfCHh+NuFmoKY1Lj46MrsHw+h6oflGLfXPE0CP69oBnQmnqLUxNanZIY3mggYBKvxkpFC4CGWMORNNyF+RzZ9PIn+2v7U7a5uPRNS8SkjVY5shc=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R471e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGvlCMs_1796882786;
-Received: from 30.221.145.144(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGvlCMs_1796882786 cluster:ay36)
+	t=1796883273; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=7QHoDQ+qTPAxhl1G4q60HqdsoEuu4jswUi5x+EB/Zr8=;
+	b=IASQsuFYcQ2XCEBfKMTpgovSUloZ/Fu+ibtFbkPhRe5XbsqFtLDJ5w5vaKayDtxO235j1hFdVESpL6Cq8zQmLwX8nhZveBYYdHdq5fNwl1RJynmhgqsOsA5PGtIwu/x/b8cLLDiNZ3ybEjeYEOIDJ7hSEAKlxHpJkmefkZ3lKG0=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGvhaml_1796883272;
+Received: from 30.221.145.144(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGvhaml_1796883272 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 14:06:27 +0800
-Message-ID: <67ed5706-9ccf-438b-bf12-597ef850ee57@linux.alibaba.com>
-Date: Thu, 10 Dec 2026 14:06:26 +0800
+          Thu, 10 Dec 2026 14:14:32 +0800
+Message-ID: <cdf7d8d8-5e3e-46a2-85f5-7a763b8cffb5@linux.alibaba.com>
+Date: Thu, 10 Dec 2026 14:14:31 +0800
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -54,168 +54,203 @@ List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ocfs2: respect the destination layout when remapping
- inline data
-To: anhnh.4work@gmail.com, Andrew Morton <akpm@linux-foundation.org>
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Heming Zhao <heming.zhao@suse.com>, "Darrick J. Wong" <djwong@kernel.org>,
- ocfs2-devel@lists.linux.dev, stable@vger.kernel.org
-References: <20261206-kbug-l1981-v1-1-88598e038644@gmail.com>
+Subject: Re: [PATCH v2] ocfs2: validate the extent list of a refcount tree
+ root
+To: Mar Dominguez <mar@talkjune.com>
+References: <UwUdHjkL0q1iJ75f3uv0sjLS7qVlTFAO07W6@talkjune.com>
+Cc: Heming Zhao <heming.zhao@suse.com>, Mark Fasheh <mark@fasheh.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Jiasheng Jiang <jiashengjiangcool@gmail.com>, ocfs2-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261206-kbug-l1981-v1-1-88598e038644@gmail.com>
+In-Reply-To: <UwUdHjkL0q1iJ75f3uv0sjLS7qVlTFAO07W6@talkjune.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
-On 12/7/26 11:39 AM, Anh Nguyen Hoang via B4 Relay wrote:
-> From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+On 12/8/26 3:47 PM, Mar Dominguez wrote:
+> ocfs2_validate_refcount_block() checks rf_records of a refcount leaf
+> but skips a tree root (OCFS2_REFCOUNT_TREE_FL), on the grounds that its
+> rf_list is checked by ocfs2_validate_extent_block().  It is not: that
+> validator only runs on the extent blocks below the root, so l_count and
+> l_next_free_rec of the root list are used as read from disk.
 > 
-> A whole-file remap from an inline-data file calls
-> ocfs2_duplicate_inline_data() on the existing destination. That helper
-> is meant for a new reflink target. It sets id_count to the source's
-> value and copies id_count bytes. If the destination has inline xattrs
-> and the source has none, the destination loses them and is left with an
-> id_count above its limit. If the destination has allocated clusters,
-> its extent list is overwritten.
+> ocfs2_get_refcount_rec() walks rf_list.l_recs[] down from
+> l_next_free_rec - 1 and __ocfs2_find_path() walks it up to
+> l_next_free_rec, so a copy-on-write write or a reflink on a refcount
+> tree whose root says l_next_free_rec = 0xffff indexes up to 1 MiB past
+> the 4 KiB block, and an oversized l_count lets the extent tree code
+> insert records past it.  With l_next_free_rec = 0, rec stays NULL in
+> ocfs2_get_refcount_rec() and is dereferenced.
 > 
-> On a default mkfs.ocfs2 volume, a plain cp of a 12-byte file into a
-> directory with a default ACL succeeds. After a remount, the copy fails
-> validation and the volume goes read-only:
+> ocfs2_get_refcount_rec() also passes the leaf a root record points to
+> straight to ocfs2_find_refcount_rec_in_rl().  If that leaf has
+> OCFS2_REFCOUNT_TREE_FL set, the rl_count/rl_used checks added by
+> commit 4ca62df6bc07 ("ocfs2: validate rl_used against rl_count in refcount
+> block validator") are skipped for it, and rl_used is used unchecked.
 > 
->   Invalid dinode #17944: inline data id_count 3896 exceeds max 3640
+> Check l_count and l_next_free_rec of a tree root when the block is
+> read.  l_count is set from ocfs2_extent_recs_per_rb() when the root is
+> created and never changes.  A root never has zero records on disk:
+> ocfs2_remove_refcount_extent() turns it back into a leaf in the same
+> transaction that removes its last record.  In ocfs2_get_refcount_rec(),
+> also fail if rec is NULL (which an empty leaf extent block of a deeper
+> tree can still cause, without rejecting valid lookups below the leftmost
+> leaf's e_cpos), and if the leaf is itself a tree block.
 > 
-> Copy only i_size bytes and keep the destination's id_count. If the
-> destination is not inline-data and has no clusters, make it inline
-> first. If the data does not fit or the destination has clusters, return
-> -EOPNOTSUPP and do not log it as an error.
+> Jiasheng Jiang posted a NULL-deref check in ocfs2_get_refcount_rec() in
+> January [1] without a reproducer; the images below are one.  Andrew
+> pointed at the root list gap in Sashiko's review of the rl_used patch [2].
 > 
-> Found by a static analysis tool.
+> Unpatched, on crafted images (x86_64 QEMU, clang 20 with KASAN and
+> UBSAN_BOUNDS, so l_recs[] is checked against __counted_by(l_count)):
+> - root l_next_free_rec = 0xffff, copy-on-write of a reflinked cluster:
+>     UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:1162:10
+>     index 65534 is out of range for type 'struct ocfs2_extent_rec[]'
+> - root l_next_free_rec = 0, same write:
+>     KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+>     RIP: 0010:ocfs2_get_refcount_rec+0xdc3/0x1270
+> - a leaf with OCFS2_REFCOUNT_TREE_FL set, same write:
+>     UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:943:10
+>     index 2 is out of range for type 'struct ocfs2_refcount_rec[]'
+>     kernel BUG at fs/ocfs2/refcounttree.c:3278!
 > 
-> Fixes: 29ac8e856cb3 ("ocfs2: implement the VFS clone_range, copy_range, and dedupe_range features")
+> With this patch, the same images are rejected when the refcount block
+> is read, the write fails with -EROFS, and nothing is reported.  An
+> unmodified tree root with two leaf blocks still works, including
+> emptying the leftmost leaf and then reflinking a cluster below the
+> remaining leaf's e_cpos.
+> 
+> Found and written with an LLM coding assistant.
+> 
+> Link: https://lore.kernel.org/ocfs2-devel/20260118190523.42581-1-jiashengjiangcool@gmail.com/ [1]
+> Link: https://lore.kernel.org/ocfs2-devel/20260710133355.7c0b0d781d148f1262138902@linux-foundation.org/ [2]
+> Fixes: e73a819db9c2 ("ocfs2: Add support for incrementing refcount in the tree.")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-
-Looks fine.
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-
+> Signed-off-by: Mar Dominguez <mar@talkjune.com>
 > ---
-> Tested in QEMU on 292ac9b693fa (x86_64 defconfig + CONFIG_OCFS2_FS=y),
-> "mkfs.ocfs2 -M local" with default features and mount options, as uid
-> 1000, cp from coreutils 9.4.
+> Changes in v2:
+> - Check !rec instead of !found in ocfs2_get_refcount_rec(): when the
+>   leftmost leaf of a multi-leaf tree empties via
+>   ocfs2_remove_refcount_extent(), l_recs[0].e_cpos is non-zero and a
+>   later reflink below it validly leaves found == 0 with
+>   rec == &el->l_recs[0] so ocfs2_adjust_refcount_rec() can lower the
+>   leaf's rf_cpos.  Thanks to Sashiko AI review for catching this.
+> - Verified with a regression test that empties the leftmost leaf of a
+>   2-leaf tree and reflinks a cluster below the remaining leaf's e_cpos
+>   (failed with -EROFS on v1, succeeds on v2), plus re-ran the crafted
+>   image tests.
 > 
-> Before: the case above. Also: a clone over a file with a user xattr
-> drops the xattr; a 3800-byte source puts file data in the xattr header;
-> a clone over a 3-byte file that has a cluster leaks the cluster. Each
-> ends with the volume read-only.
+> Not in this patch: the extent list in an xattr value root (inode, xattr
+> block or bucket) has the same two unchecked fields; a getxattr() reads
+> past it and a growing setxattr() writes past it.  ZhengYuan Huang posted
+> checks for it in April [3], which no longer apply after this year's xattr
+> validators.  I have a version that checks it when the block is read,
+> tested the same way, if that is wanted.  The crafted images are
+> available privately on request.
 > 
-> After: xattrs and ACLs are kept and fsck.ocfs2 -fn is clean. If the data
-> does not fit or the destination has clusters, the clone gets -EOPNOTSUPP
-> and plain cp falls back to a normal copy. Clones with no xattrs, onto a
-> truncated file and onto a hole-only file still work.
+> [3] https://lore.kernel.org/ocfs2-devel/20260423085520.2180830-1-gality369@gmail.com/
 > 
-> This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+>  fs/ocfs2/refcounttree.c | 50 ++++++++++++++++++++++++++++++++++++++---
+>  1 file changed, 47 insertions(+), 3 deletions(-)
 > 
-> Testing:
-> - Compile-tested on x86_64 (allmodconfig, W=1): fs/ocfs2/file.o
->   fs/ocfs2/refcounttree.o; no new warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> ---
->  fs/ocfs2/file.c         |  3 ++-
->  fs/ocfs2/refcounttree.c | 52 +++++++++++++++++++++++++++++++++++++++++++++++--
->  2 files changed, 52 insertions(+), 3 deletions(-)
-> 
-> diff --git a/fs/ocfs2/file.c b/fs/ocfs2/file.c
-> index 82c88fa8e98f..698aace25987 100644
-> --- a/fs/ocfs2/file.c
-> +++ b/fs/ocfs2/file.c
-> @@ -2792,7 +2792,8 @@ static loff_t ocfs2_remap_file_range(struct file *file_in, loff_t pos_in,
->  		up_write(&OCFS2_I(inode_out)->ip_alloc_sem);
->  	if (remapped < 0) {
->  		ret = remapped;
-> -		mlog_errno(ret);
-> +		if (ret != -EOPNOTSUPP)
-> +			mlog_errno(ret);
->  		goto out_unlock;
->  	}
->  
 > diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
-> index 4f13b5a6faa7..385b3522f62e 100644
+> index 4f13b5a6fa..717dbfb6c0 100644
 > --- a/fs/ocfs2/refcounttree.c
 > +++ b/fs/ocfs2/refcounttree.c
-> @@ -4654,6 +4654,54 @@ static loff_t ocfs2_reflink_remap_extent(struct inode *s_inode,
->  	return remapped_bytes > 0 ? remapped_bytes : ret;
->  }
+> @@ -147,10 +147,31 @@ static int ocfs2_validate_refcount_block(struct super_block *sb,
+>  	/*
+>  	 * rf_records (rl_count/rl_used/rl_recs[]) is only meaningful when
+>  	 * this block is not an interior tree block (OCFS2_REFCOUNT_TREE_FL);
+> -	 * in that case the same union bytes hold an extent list (rf_list)
+> -	 * instead, which is validated by ocfs2_validate_extent_block().
+> +	 * in that case the same union bytes hold the root extent list
+> +	 * (rf_list) instead.  ocfs2_validate_extent_block() only checks
+> +	 * the extent blocks below the root, so check rf_list here.
+>  	 */
+> -	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
+> +	if (le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
+> +		if (le16_to_cpu(rb->rf_list.l_count) !=
+> +		    ocfs2_extent_recs_per_rb(sb)) {
+> +			rc = ocfs2_error(sb,
+> +					 "Refcount block #%llu has an invalid l_count of %u\n",
+> +					 (unsigned long long)bh->b_blocknr,
+> +					 le16_to_cpu(rb->rf_list.l_count));
+> +			goto out;
+> +		}
+> +
+> +		if (!rb->rf_list.l_next_free_rec ||
+> +		    le16_to_cpu(rb->rf_list.l_next_free_rec) >
+> +		    le16_to_cpu(rb->rf_list.l_count)) {
+> +			rc = ocfs2_error(sb,
+> +					 "Refcount block #%llu has an invalid l_next_free_rec of %u (l_count %u)\n",
+> +					 (unsigned long long)bh->b_blocknr,
+> +					 le16_to_cpu(rb->rf_list.l_next_free_rec),
+> +					 le16_to_cpu(rb->rf_list.l_count));
+> +			goto out;
+
+Seems we'd better also reject l_tree_depth >= OCFS2_MAX_PATH_DEPTH here.
+Otherwise in refcount write path:
+et_root_el = &rb->rf_list
+  ocfs2_new_path_from_et
+    ocfs2_new_path
+
+It hits BUG_ON(le16_to_cpu(root_el->l_tree_depth) >= OCFS2_MAX_PATH_DEPTH)
+before __ocfs2_find_path's graceful ocfs2_error() depth check.
+
+Thanks,
+Joseph
+
+> +		}
+> +	} else {
+>  		if (le16_to_cpu(rb->rf_records.rl_count) !=
+>  		    ocfs2_refcount_recs_per_rb(sb)) {
+>  			rc = ocfs2_error(sb,
+> @@ -1126,6 +1147,7 @@ static int ocfs2_get_refcount_rec(struct ocfs2_caching_info *ci,
+>  	struct super_block *sb = ocfs2_metadata_cache_get_super(ci);
+>  	struct ocfs2_refcount_block *rb =
+>  			(struct ocfs2_refcount_block *)ref_root_bh->b_data;
+> +	struct ocfs2_refcount_block *leaf_rb;
 >  
-> +/* Copy inline data to t_inode, which keeps its own layout. */
-> +static int ocfs2_remap_inline_data(struct buffer_head *s_bh,
-> +				   struct inode *t_inode,
-> +				   struct buffer_head *t_bh,
-> +				   loff_t len)
-> +{
-> +	int ret;
-> +	handle_t *handle;
-> +	struct ocfs2_super *osb = OCFS2_SB(t_inode->i_sb);
-> +	struct ocfs2_inode_info *t_oi = OCFS2_I(t_inode);
-> +	struct ocfs2_dinode *s_di = (struct ocfs2_dinode *)s_bh->b_data;
-> +	struct ocfs2_dinode *t_di = (struct ocfs2_dinode *)t_bh->b_data;
-> +	bool t_inline = t_oi->ip_dyn_features & OCFS2_INLINE_DATA_FL;
-> +
-> +	if (t_inline) {
-> +		if (len > le16_to_cpu(t_di->id2.i_data.id_count))
-> +			return -EOPNOTSUPP;
-> +	} else if (t_oi->ip_clusters != 0 ||
-> +		   len > ocfs2_max_inline_data_with_xattr(t_inode->i_sb, t_di)) {
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	handle = ocfs2_start_trans(osb, OCFS2_INODE_UPDATE_CREDITS);
-> +	if (IS_ERR(handle)) {
-> +		ret = PTR_ERR(handle);
-> +		mlog_errno(ret);
+>  	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
+>  		ocfs2_find_refcount_rec_in_rl(ci, ref_root_bh, cpos, len,
+> @@ -1167,6 +1189,13 @@ static int ocfs2_get_refcount_rec(struct ocfs2_caching_info *ci,
+>  		}
+>  	}
+>  
+> +	if (!rec) {
+> +		ret = ocfs2_error(sb,
+> +				  "refcount tree %llu has an empty extent list\n",
+> +				  (unsigned long long)ocfs2_metadata_cache_owner(ci));
 > +		goto out;
 > +	}
 > +
-> +	ret = ocfs2_journal_access_di(handle, INODE_CACHE(t_inode), t_bh,
-> +				      OCFS2_JOURNAL_ACCESS_WRITE);
-> +	if (ret) {
-> +		mlog_errno(ret);
-> +		goto out_commit;
-> +	}
-> +
-> +	if (!t_inline)
-> +		ocfs2_set_inode_data_inline(t_inode, t_di);
-> +	memcpy(t_di->id2.i_data.id_data, s_di->id2.i_data.id_data, len);
-> +
-> +	ocfs2_journal_dirty(handle, t_bh);
-> +
-> +out_commit:
-> +	ocfs2_commit_trans(osb, handle);
-> +out:
-> +	return ret;
-> +}
-> +
->  /* Set up refcount tree and remap s_inode to t_inode. */
->  loff_t ocfs2_reflink_remap_blocks(struct inode *s_inode,
->  				  struct buffer_head *s_bh,
-> @@ -4681,8 +4729,8 @@ loff_t ocfs2_reflink_remap_blocks(struct inode *s_inode,
->  	if (pos_in == pos_out && pos_in == 0 && len == i_size_read(s_inode) &&
->  	    i_size_read(t_inode) <= len &&
->  	    (OCFS2_I(s_inode)->ip_dyn_features & OCFS2_INLINE_DATA_FL)) {
-> -		ret = ocfs2_duplicate_inline_data(s_inode, s_bh, t_inode, t_bh);
-> -		if (ret)
-> +		ret = ocfs2_remap_inline_data(s_bh, t_inode, t_bh, len);
-> +		if (ret && ret != -EOPNOTSUPP)
->  			mlog_errno(ret);
+>  	if (found) {
+>  		ret = ocfs2_get_refcount_cpos_end(ci, ref_root_bh,
+>  						  eb, el, i, &cpos_end);
+> @@ -1186,6 +1215,21 @@ static int ocfs2_get_refcount_rec(struct ocfs2_caching_info *ci,
 >  		goto out;
 >  	}
+>  
+> +	/*
+> +	 * ocfs2_validate_refcount_block() only checks rf_records of
+> +	 * blocks without OCFS2_REFCOUNT_TREE_FL, so a leaf must not
+> +	 * carry it.
+> +	 */
+> +	leaf_rb = (struct ocfs2_refcount_block *)ref_leaf_bh->b_data;
+> +	if (le32_to_cpu(leaf_rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
+> +		ret = ocfs2_error(sb,
+> +				  "refcount tree %llu has a tree block %llu as a leaf\n",
+> +				  (unsigned long long)ocfs2_metadata_cache_owner(ci),
+> +				  (unsigned long long)ref_leaf_bh->b_blocknr);
+> +		brelse(ref_leaf_bh);
+> +		goto out;
+> +	}
+> +
+>  	ocfs2_find_refcount_rec_in_rl(ci, ref_leaf_bh, cpos, len,
+>  				      ret_rec, index);
+>  	*ret_bh = ref_leaf_bh;
 > 
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261206-kbug-l1981-acc5820384f1
-> 
-> Best regards,
-> --  
-> Anh Nguyen Hoang <anhnh.4work@gmail.com>
-> 
+> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
 
