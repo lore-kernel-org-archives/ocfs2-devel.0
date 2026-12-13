@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928887;
-	b=40RLWqZhByJVyASbxhZiA/LxQIJcTzKOC9N4/W/cpwm6xW6qi7kgZ4ORkQfPtev0Y8nr
-	 cYDj0fCEOPpiYGscsNnnOnsYsj+Yfapw3GyDmzovdpo/YyCXoO+qbDVZU14VQMDJnYHZi
-	 6dl6Tk/LU7L8l2CTY7satwNxXxooBd59Posfon4YBchTpqgNB9hXJFVevE1q0SPDIku5T
-	 ZOJuz/LH21sUiMBbutnwaJeC5XAahtJc2Xvuzq8TZvsuCNoA3Vjq5hATtcZdERi1yrUpd
-	 JiXXnNUP83CwejbV4qF9S5bzWpS7KlHPJNZYra5Edhns6CnrLsHA2OUZK9KNwJImWMQ==
+	t=1797194026;
+	b=vw4h3JuhITRBtpp/t3ZeeaxXSQod+LOP9IXmxMOdAm7yhkVm3Ae74W0/yQtekGfrSzut
+	 oPfO8RFpjS7IL8Ol4H6pJn3io2Z+j8zG5YqBPgNbKc4IJCNg22NtfGO5X+xJ9u8s+fXpZ
+	 w+PnhieL/CZTNsk8cFgWvOFTgeXlF3nN5gmHzdsXFd9JJ7Rbx5K5kh1cfQjVkTXliT5DD
+	 EHXXgXP7cHyomPzHegGBqHtgaOBxnhT5sq4rRrBobzxs5ZWbTW9Yrl6ECtfbriToIdSAL
+	 yS7ZPcgtRV+NMpX790u5xbfGZUBoFMctU6OYfRTPGi/+zlvSsuoKWPj+bzk2eIcSqeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928887;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lQnO/uxqjLVLySGhyWRukQCkCXZjHgmkhhtcXySJriM=;
-	b=oTd7SnA4Du/bTqmOcuwfFAYYU1krK7g+Im45WHP68+eT8I0/3uGOu7yHwPMcD4xWJlYw
-	 p+CxxKWa1soZ2VGnQle40Nbf84cHNpHw3osAUbbpBBxvNEQrdqS8AiCtp9cXB6H5SxCBv
-	 1i5wxZJrdjljvV5267CvSkkYegU4MrNYH3RVcXfFVpg+ZEu4UiaZPvRSRe1yH93BTLiOs
-	 aoOiNFjzjk8CacEEiPXxfR2T20x+DxdrCZiXbdu2kStjA1VHhxh8JKNfbt7YrRIlOGGCT
-	 nAxsLdwwC5j9/IFEXczkbJ3E0aHkCeQOtiXXDGpR3MEB1cwzTcbTjAICLcx5C4OnJhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797194026;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=ME+0k3RNRDTKIbu8muZvqQ32BHnlSpyQvXdwfkGgczw=;
+	b=TGtBffQEVtb42gKytExAYyP0JvqJYYexxVMWb8/VujjcIyVor1eu8FLvHS33KuSFM8Bd
+	 vcIonmiVXp/opwp0k+v+T3q735r9YPuvvHgjvg6KkyfHYbH97DyqDzexZxc75EKM1pPXa
+	 bCvi+80kTx+86Ub7Zys/FOr8WwGkmgyok7gmVqCmqqqmAw8YatEEg1vdLhi4mJ+cE6Nbc
+	 Y2abi/pmzIXzR/2tSAsAZqphYtNyl9YE6pnaHWvifvyZBM45cBmDjUwxlP7akRxYr0MxK
+	 LpKS37jc/X6PALtUL4n5OlfwXiJGTiUXVuO435jacUrKY1CMD/KDnoaFHHRw+qIX5Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pegaprox.com;
-	spf=pass smtp.mailfrom=pegaprox.com;
-	dkim=pass header.d=pegaprox.com header.i=@pegaprox.com header.a=rsa-sha256 header.s=protonmail header.b=mKvK1CIy;
-	arc=none smtp.remote-ip=79.135.106.113
-Received: from mail-106113.protonmail.ch (mail-106113.protonmail.ch [79.135.106.113])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C02606A331
-	for <ocfs2-devel@lists.linux.dev>; Thu, 10 Dec 2026 18:54:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2C02606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pegaprox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pegaprox.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pegaprox.com header.i=@pegaprox.com header.a=rsa-sha256 header.s=protonmail header.b=mKvK1CIy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pegaprox.com;
-	s=protonmail; t=1796928884; x=1797188084;
-	bh=lQnO/uxqjLVLySGhyWRukQCkCXZjHgmkhhtcXySJriM=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=mKvK1CIyb8OPOJ9vY094hzqrn4IQO5Ux17akSy+qpQ7BWwxzWMvzjRzpbfYXq4QRV
-	 xIzbZ4bCtJO55hlLp4X4O3IZP/MhLY49xk0lkY46xFHz959v3qqmrO9suO4vQY09GZ
-	 FnQz4JUMwsu7kIwxYxk1BFbixNPDaxk06NQiVZtiPZHcNPYi1hNYFk4zpcobCEgwAZ
-	 JjM7b2QTiuL31tF5f/D4kgvAsjY2gV9fseq9796E2jzQ6rdEnHj/NIWFR2kenr9ZOk
-	 ntqcZ4Gn4muKVvziW6VmQO+zc2ZI901CJOJjTx4hJEjajiRglW71IOrtsSZdm5Iwqj
-	 i9Um7geSGHGwg==
-X-Pm-Submission-Id: 4jlhhd3G7Nz2ScNR
-From: Nico Schmidt <nico.schmidt@pegaprox.com>
-To: mark@fasheh.com,
-	jlbec@evilplan.org,
-	joseph.qi@linux.alibaba.com
-Cc: heming.zhao@suse.com,
-	ocfs2-devel@lists.linux.dev
-Subject: Re: [PATCH] ocfs2/cluster: keep a restarted node out until it is reported down
-Date: Thu, 10 Dec 2026 19:54:40 +0100
-Message-ID: <20261210185425.2210844-1-nico.schmidt@pegaprox.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210185025.2210243-1-nico.schmidt@pegaprox.com>
-References: <20261210185025.2210243-1-nico.schmidt@pegaprox.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89622606A32E
+	for <ocfs2-devel@lists.linux.dev>; Sun, 13 Dec 2026 20:33:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89622606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4cc89e86e4dso3952364b6e.2
+        for <ocfs2-devel@lists.linux.dev>; Sun, 13 Dec 2026 12:33:46 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797194025; x=1797798825;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ME+0k3RNRDTKIbu8muZvqQ32BHnlSpyQvXdwfkGgczw=;
+        b=kOxF5ZN2Axr6CUFaF9QwAVfOG1ZMIxIUoVCVaNzpCWRJ65Ig/zu7knYm8AFO4Imum4
+         4etyh1ZL266t8HapaEOCwGVefYvgPXP1C/rsFbVznMggUOfgyJlwNLoCGVfVITdiONt3
+         yfW41VF++4m0Dr2kg1zY1ohIrTYJl4M8Zu8eSAGthZzhpRpjEdjdMsj99nIbnhOGbohs
+         N89phKH9YH8m0Kjo6phH/Wx023auoP5L3kamuvhoKn/All2G2ugNqnyf2iUj4rN7xGzh
+         2aeHHErSShtDwMTrXlmgE/mS0TZkJj7CrabMqLdapSXgD0J9HDXIG34Ibm5kcbpVjJv5
+         UWWA==
+X-Forwarded-Encrypted: i=1; AL+hErGDyUco1k7ixUPSbK5rvrMKOOMh9r7CASbydZh5CcdD+fofj5kqOcKKaOejy/hdKki5fhI5eW8SP3cB7A==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9oP5yxeuQ7O68dc0CyBUw+uklgllfm/ggyCWVCZhNfhOr05V8v
+	+5olA2pbI5Nxn0d5/n1U3cg2Oe6BebSN07VU3DzuwdgmFrFl9idVMUFVS2SLW5HGE1kWwK7JklM
+	fnrvRu2kk8rQBmK7DtV2Jkl+bPjnqha62loT/MfJ+pqfMwuIsJ/EZ+zTCGL0=
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -66,102 +58,63 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:c1ba:b0:572:e8fb:2125 with SMTP id
+ 5614622812f47-57fe99bc2bamr6066497b6e.20.1797194025723; Sun, 13 Dec 2026
+ 12:33:45 -0800 (PST)
+Date: Sun, 13 Dec 2026 12:33:45 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b1f0129.77af066b.f53e0.01b1.GAE@google.com>
+Subject: [syzbot] Monthly ocfs2 report (Dec 2026)
+From: syzbot <syzbot+list3a1ae89af8a0fe5ffbd2@syzkaller.appspotmail.com>
+To: jlbec@evilplan.org, joseph.qi@linux.alibaba.com, 
+	linux-kernel@vger.kernel.org, mark@fasheh.com, ocfs2-devel@lists.linux.dev, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Some background and the test results for this patch.
+Hello ocfs2 maintainers/developers,
 
-Summary: with global heartbeat, a node that crashes and starts its
-heartbeat again before the dead time is over is never evicted. The other
-nodes see it leave one region at a time for about two seconds, never all
-regions at once, so o2hb never runs the node down callbacks. o2dlm keeps
-the dead node in the domain map, everything that needs one of its locks
-hangs, and the restarted node cannot mount ("Timed out joining dlm
-domain ... after 90200 msecs"). It lasts until the restarted node stops
-its heartbeat cleanly, which evicts it within a second or two.
+This is a 31-day syzbot report for the ocfs2 subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/ocfs2
 
-We first hit it on a three-node Proxmox cluster with four global
-heartbeat regions on an iSCSI SAN: after SysRq-b, the node started its
-heartbeat again 28 to 56 s later (dead time 60 s). The datastore hung on
-the two other nodes for 18 minutes in one case and 3 minutes in the
-other, until we stopped the heartbeat of the restarted node by hand. A
-node that fences itself and reboots within the dead time
-(kernel.panic=30 there) ends up in the same state.
+During the period, 0 new issues were detected and 1 were fixed.
+In total, 16 issues are still open and 63 have already been fixed.
+There are also 3 low-priority issues.
 
-Affected: reproduced on v7.4-rc5 (fe6ff8d5d675). heartbeat.c is the same
-in next-20261127. The aggregation of the per-region live lists that
-hides the generation change is in the first version of heartbeat.c
-(a7f6a5fb4bde). With local heartbeat it only shows with two or more
-mounted volumes and ends when the restarted node's mount gives up;
-global heartbeat (54b5187b5a1a) made it permanent, because the regions
-run independently of mounts and a booting node starts all of them first.
+Some of the still happening issues:
 
-Reproduction on v7.4-rc5, two QEMU guests:
-- o2cb cluster with two nodes, global heartbeat, four regions (a 4G data
-  volume, mkfs.ocfs2 -b 4K -C 1M -T vmstore -N 4 --global-heartbeat,
-  plus three 1G heartbeat volumes), O2CB_HEARTBEAT_THRESHOLD=31;
-- data volume mounted on both, on each node a loop that creates, fsyncs
-  and removes small files in one directory that both nodes use;
-- hard reset of node 1 (QEMU "system_reset"); it starts o2cb at boot,
-  which starts the heartbeat on all four regions, 30 to 100 s after the
-  reset in our runs (host load varied; we raised the threshold to 61 for
-  one pair of runs to keep the restart inside the dead time);
-- on node 0, watch /sys/kernel/debug/o2hb/livenodes and
-  /sys/kernel/debug/o2hb/<region>/livenodes, the kernel log, the writer
-  and /sys/kernel/debug/o2dlm/<domain>/dlm_state.
+Ref  Crashes Repro Title
+<1>  435478  Yes   possible deadlock in ocfs2_try_remove_refcount_tree
+                   https://syzkaller.appspot.com/bug?extid=1fed2de07d8e11a3ec1b
+<2>  50091   Yes   possible deadlock in ocfs2_reserve_suballoc_bits
+                   https://syzkaller.appspot.com/bug?extid=5d516fba7bc3c966c9a9
+<3>  20088   Yes   possible deadlock in ocfs2_setattr
+                   https://syzkaller.appspot.com/bug?extid=d78497256d53041ee229
+<4>  9618    No    possible deadlock in ocfs2_xattr_set
+                   https://syzkaller.appspot.com/bug?extid=ba9a789bd1f4d21fcefe
+<5>  6342    Yes   kernel BUG in ocfs2_write_cluster_by_desc
+                   https://syzkaller.appspot.com/bug?extid=18a87160c7d64ba2e2f6
+<6>  604     Yes   kernel BUG in ocfs2_reserve_suballoc_bits
+                   https://syzkaller.appspot.com/bug?extid=fd05de09d1267725aa95
+<7>  481     Yes   kernel BUG in ocfs2_dio_wr_get_block
+                   https://syzkaller.appspot.com/bug?extid=f8b081be889b639423bb
+<8>  306     Yes   kernel BUG in _ocfs2_free_suballoc_bits
+                   https://syzkaller.appspot.com/bug?extid=2d6d9df993967dde8297
+<9>  38      No    possible deadlock in ocfs2_xattr_set_handle (2)
+                   https://syzkaller.appspot.com/bug?extid=b4732eab3dcd27c32ae6
+<10> 74      Yes   kernel BUG in ocfs2_populate_inode
+                   https://syzkaller.appspot.com/bug?extid=779d072a1067a8b1a917
 
-Without the patch (two runs, dead time 60 s and 120 s): node 1 left the
-live list of one region at a time and was back about 2 s later each
-time; the global live map stayed "0 1"; o2net accepted the connection of
-the new incarnation; no eviction; dlm_state showed "Domain Map: 0 1",
-recovery INACTIVE; the writer on node 0 was blocked in
-__ocfs2_cluster_lock (230 s and 223 s, until we ran "o2cb.init offline"
-on node 1, which evicted it about 2 s later); a mount on node 1 failed
-after the 90 s join timeout.
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-With the patch (four runs): node 1 left each region on its generation
-change and stayed out ("is quiet elsewhere, not joining yet" with
-ML_HEARTBEAT logging); it was evicted when it had restarted the last
-region (48.7 s, 50.3 s and 119.8 s after the reset, the last one with a
-dead time of 120 s) or, in one run where it came back late, at the dead
-time; recovery and journal replay followed, node 1 joined all regions
-again and could mount.
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
 
-Other checks with the patch:
-- one region removed and added again (o2cb
-  remove-heartbeat/add-heartbeat plus o2cb.init online) on a live node
-  with the volume mounted: the region let the node join again on the
-  first sample, no eviction, no stall of the writers;
-- crash without restart: eviction at the dead time, as before;
-- clean leave (umount, o2cb.init offline): immediate, no stall;
-- local heartbeat, one volume, the restarted node mounts it at boot:
-  evicted on the generation change, as before;
-- local heartbeat, two volumes: evicted at the dead time instead of
-  150 s after the reset; the restarted node's first mount failed both
-  with and without the patch (with: -107 from dlm_join_domain, because
-  the node down event came while its join was in flight).
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
 
-Why not simply treat a generation change as a node down: a restart of a
-single region on a node that keeps running (the remove/add case above)
-would then evict a live node. Evicting at the first generation change if
-the node is quiet everywhere else would be faster, but would declare the
-node dead in regions that have neither seen its generation change nor
-timed it out. The patch keeps the rule that a region drops a node only
-on its own evidence and only stops the new incarnation from hiding the
-old one.
-
-Not tested: more than two nodes, a crash of the lowest-numbered node,
-real hardware or multipath (the guests run under nested virtualization,
-so boot times varied), stable trees (the patch applies with fuzz to
-v5.10 through v7.3, the join condition gained a node check in 7.4), and
-the case of a node whose writes stall on all other regions while one of
-its regions restarts, which we only reasoned about. No sparse or smatch
-run.
-
-The bug was found in our lab tests. The analysis, the reproduction on
-v7.4-rc5 and the patch were done with Claude Code (an AI coding
-assistant, model Claude Opus 5.5); it read the heartbeat, o2net and
-o2dlm code, set up the two-node QEMU bench and ran the tests above. The
-bench scripts and logs are available if you want them.
-
-Best regards,
-Nico
+You may send multiple commands in a single email message.
