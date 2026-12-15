@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322287;
-	b=3F+UFUblvMeUipRfQfFjADEyK7V3qSZz5/WbRlBpf4KPmltSxR/aPMbAuTnrZKzDST2e
-	 4RfcdZ+ay3TbXkkfCzikd6UCn6n4cIyYph7jiQ1f+FZn0e/IgluDVDX2gzH5PlscJu1J8
-	 T7UjfTTiKgaySV9/NNNyN3B3RStafZMGrItx7EXuz8XW4llAcwkJNqDYGDhlK0panffsR
-	 49PuhHaNiDRJHzD60hN76NdBykDSzwvkk9um7m/57ccGWpbo10Quvi+LWh89MYyd45y4S
-	 eJ/cgB+/OUS41dfzRKHQlll1eAv4ONT7nkqQ3Oi7bi1ypB8cjmFT4pTHHS2LWTiGnmA==
+	t=1797325169;
+	b=YAMat0CocC6znvM9ZYL+mBq2TiJuxdIzIkjEPtP5oHKq2kGCp2MDyBWgiX11p0v9r9bj
+	 P1YoCC5LfU/AEYiJgtD1R/FEcBwt1Q65+bU58Pc14gFWdlWPwW41qaQUiTxTSMLKzNLOy
+	 rwKVacVzdZFROCKVVymQe5jmPxJYX2ZbP2NimnIOhlLKNiGKwkNE2Ls0uYT6FIknCwqqM
+	 xc5+VtP7zY02zg5a8Dj5x2gVEwwA4YBhTyowVKSzToQtsxpSCbedV+ldaAPPbxEnSjZYh
+	 fqYN+IudX9FtAgAwKglNImAhfjLxdatr8OHuOEwH0WFbdPWoP14IqHFgsU5wlpPUfVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322287;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xfRgAUnGhRWDUoGKS9wmgk6kiGWqhwMgmOGTBlq8MHM=;
-	b=BxZp1CONXdNiADI4YCHE6IRji1DuXhhOTgXgK5h7TIuJH8XiTcx90nfW8JkvzxgrJbNM
-	 16p5msEMFVyWpkqx+uZDLdrlz32KXvv5UyNIdyE0zuLXARudYYDZof8y6tMGMRMc7oUWi
-	 8jPCK9hU3p/iQEKgXirb4+kTC32rWyEohyoDUDmSXBAo3ImG5MNrnyPyO9P5lL2462VLX
-	 3gCIM38KFhvQjeXwSIO8aQhhLPIxtar325Vqxl+5rSwbUcUl3eMr7o+JqpdEPOKDS/TnV
-	 j2827S4jNWJAcQ/Vt13B3/jN4td0YfUYZQyHLmveuztyBGDdu9PuZIkgvFbrRIIGeYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325169;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=tTbEr/WNqrU9PtQ20oOmVhDhLvcRFqAWEycoU1qhk14=;
+	b=Wf1jB0eu0q98FfhNlAomilzl/0J2Om2O/Cl6NUi+zKRZ/JaZ26j4E6n1+72RE3gK8Zq6
+	 D03G4pJOWS6awtyySz9AALGViF0E9NOHLX9wTWQrh3JzTuZKY4dpTfkBII9sXWJW3/3j6
+	 uU/c8dllcc1ig+/Mc/Gx1QaDjC3xw1+Y2dmD4NzgGup7ZWdJfp4CFpyej4dSFBVbKsIU7
+	 BMLvwQmonvUyZkZjCiE6Ki9MokRzPCW7hMM3SDL83Rb+DKqVRPxPCKAr9FDoMN1v0/wTa
+	 TBNqr2mVx1ZPLVO/7huvb+1nI1AxhJWxByl684uOGhsShgPx47ljJzCqn5Pmhp4TPQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqlb5wQ9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mrEt/8Xf";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDF3606A31D
-	for <ocfs2-devel@lists.linux.dev>; Tue, 15 Dec 2026 08:11:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD54606A31D;
+	Tue, 15 Dec 2026 08:59:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqlb5wQ9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C15BB1F00936;
-	Tue, 15 Dec 2026 08:11:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrEt/8Xf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5914A1F01564;
+	Tue, 15 Dec 2026 08:59:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797322287;
-	bh=xfRgAUnGhRWDUoGKS9wmgk6kiGWqhwMgmOGTBlq8MHM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lqlb5wQ9XLk7mEegqPXXmxCFc4nqRUajU0qfQ60S4fjqMirRoWRZ+x2nNW4GvtMY2
-	 yooQI8i0eNkLYffWlnkjmsGuNYgsvzb59nMen027OJql+mzmOqjyinoGLXwJKX46vz
-	 CAcjdmFb+lqoVRPoPoBusx2JL+0mfDzKwOlV1D9df/1fpHqUxmWMrEMtDVzgfo0KeZ
-	 2iSLZuVlC/j0T5Tn6vI223XmVMS6NUW6Z7mKKMZ1vCjy03fQXuqqBPFxU5kVypTQCb
-	 we8uYel7Dnki7FfoVRAXi9EjOdPHVHE13QYmlu2/Xd+D+DTdpNCURU+qR32yszWc5D
-	 LO2k2U6MWAlSQ==
-Message-ID: <sashiko-outbox-270168@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] ocfs2: fix BUG_ON in ocfs2_clear_cow_buffer()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: wangyu <wangyu6@uniontech.com>
-Cc: ocfs2-devel@lists.linux.dev, "Mark Fasheh" <mark@fasheh.com>, "Joel
- Becker" <jlbec@evilplan.org>, "Joseph Qi" <joseph.qi@linux.alibaba.com>
-In-Reply-To: <172256155716348E+20261215075101.194419-1-wangyu6@uniontech.com>
-References: <172256155716348E+20261215075101.194419-1-wangyu6@uniontech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797325168;
+	bh=tTbEr/WNqrU9PtQ20oOmVhDhLvcRFqAWEycoU1qhk14=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mrEt/8XfF3jmvCUCLbLMtAlA8b+1V+EwXjaI22R4fWseoK7MjFD1dMzppZXeTxc68
+	 rdqOwGpARqNvJCwrCvO4iKgzJDf+narIHjXxUn8pEp1vWGqXUh97Dx1j7lz4YCMzy7
+	 uygDls1thDV60bJWTRzh54G+q8IMBg2PwrJr5h0OV5aBWtvVXnjWPqhLKcHaqB6jWh
+	 1x3xT/ilvrRakQVtM2FWH8HUEigFUynAl4E0mncyLbKkyM8tMUfuNy9+Mu9v9eBV5V
+	 QuHtoCszjHX3m7gXZOlQ5vrQftgWdjtzMsFFaJwnI3Kr4NoliUmXRLqVWdAm6kWs71
+	 obrE0Ran8hSiw==
+Date: Tue, 15 Dec 2026 09:59:24 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Christoph Hellwig <hch@lst.de>
+Cc: Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org, 
+	linux-ext4@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, 
+	ocfs2-devel@lists.linux.dev
+Subject: Re: [PATCH 5/9] fs: copy fiemap extents to userspace after
+ ->fiemap() returned
+Message-ID: <20261215-filmhochschule-echten-brodeln-a73ff4d9f3c0@brauner>
+References: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org>
+ <20261214-work-fiemap-kbuf-v1-5-f7b64765130b@kernel.org>
+ <20261215080337.GC26944@lst.de>
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -60,117 +61,51 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 08:11:23 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261215080337.GC26944@lst.de>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ocfs2: unmap_mapping_range() in __ocfs2_move_extent() misses
-  tail page
-- [Medium] ocfs2: per-extent unmap and truncate hold global locks in
-  __ocfs2_move_extent()
---
+On Tue, Dec 15, 2026 at 09:03:37AM +0100, Christoph Hellwig wrote:
+> On Mon, Dec 14, 2026 at 05:35:46PM +0100, Christian Brauner wrote:
+> > FS_IOC_FIEMAP passes the caller's extent array to the filesystem and
+> > fiemap_fill_next_extent() copies each extent to userspace from inside
+> > ->fiemap(). So the copy runs under whatever the filesystem holds at that
+> > point. ext4 holds inode_lock_shared(), xfs holds the iolock, nilfs2
+> > holds inode_lock(). And ext4, f2fs, nilfs2 and gfs2 support fiemap on
+> > directories so there it is the i_rwsem of the directory. A page fault in
+> > the extent array holds that lock for as long as the fault takes. With
+> > userfaultfd a fiemap on an ext4 directory blocks every create in that
+> > directory and, once a create is waiting, every lookup of an uncached
+> > name until the fault is resolved:
+> 
+> That's not really any different than say a file read?
 
-commit be6869b2d3cd03c5fd5ca12e2205ba35e29b8764
-Author: Wang Yu <wangyu6@uniontech.com>
+Yes, which is also a problem.
 
-ocfs2: fix BUG_ON in ocfs2_clear_cow_buffer()
+> > The extent array can also be a mapping of the file that is being mapped.
+> > btrfs, ocfs2 and gfs2 all deadlocked that way and all three have their
+> > own workaround. btrfs collects the extents in a buffer first, ocfs2
+> > drops ip_alloc_sem around the copy and gfs2 disables page faults and
+> > retries.
+> 
+> All of them have the problem of taking the same lock over copying
+> to/from user that they also take in the page fault handler.  Which
+> is a massive pain in the but and requires horrible workaround in
+> I/O path.  We really need to fix that.
 
-This commit checks buffer_heads in [from, to) during
-ocfs2_duplicate_clusters_by_page() so dirty buffers on a clean folio are
-written back instead of hitting BUG_ON(buffer_dirty(bh)).  It also skips
-duplicating unwritten extents in __ocfs2_move_extent(), unmapping and
-truncating their cached range before replacing the extent.
+Yes.
 
-> diff --git a/fs/ocfs2/move_extents.c b/fs/ocfs2/move_extents.c
-> index 93b45531bf7d8..35ff8a7a1b187 100644
-> --- a/fs/ocfs2/move_extents.c
-> +++ b/fs/ocfs2/move_extents.c
-
-[ ... ]
-
-> @@ -60,11 +61,27 @@ static int __ocfs2_move_extent(handle_t *handle,
->  	u64 ino =3D ocfs2_metadata_cache_owner(context->et.et_ci);
->  	u64 old_blkno =3D ocfs2_clusters_to_blocks(inode->i_sb, p_cpos);
-> =20
-> -	ret =3D ocfs2_duplicate_clusters_by_page(handle, inode, cpos,
-> -					       p_cpos, new_p_cpos, len);
-> -	if (ret) {
-> -		mlog_errno(ret);
-> -		goto out;
-> +	/*
-> +	 * Unwritten extents contain no valid data to duplicate, and
-> +	 * ocfs2_get_block() leaves their buffers unmapped, so skip the page
-> +	 * copy to avoid retrying writeback on dirty buffers that can never be
-> +	 * written out.  However, a racing MAP_SHARED fault can still leave
-> +	 * buffers mapped to the old clusters, which are freed below, so drop
-> +	 * the cached ranges first.
-> +	 */
-> +	if (!(ext_flags & OCFS2_EXT_UNWRITTEN)) {
-> +		ret =3D ocfs2_duplicate_clusters_by_page(handle, inode, cpos,
-> +						       p_cpos, new_p_cpos, len);
-> +		if (ret) {
-> +			mlog_errno(ret);
-> +			goto out;
-> +		}
-> +	} else {
-> +		loff_t start =3D ocfs2_clusters_to_bytes(inode->i_sb, cpos);
-> +		loff_t end =3D ocfs2_clusters_to_bytes(inode->i_sb, cpos + len);
-> +
-> +		unmap_mapping_range(inode->i_mapping, start, end - start, 0);
-> +		truncate_inode_pages_range(inode->i_mapping, start, end - 1);
->  	}
-
-[Severity: High]
-Can unmap_mapping_range() miss the trailing overlapping page here when
-PAGE_SIZE > s_clustersize?
-
-unmap_mapping_range() computes the page index and count independently witho=
-ut
-adding the sub-page offset of holebegin into holelen:
-
-mm/memory.c:unmap_mapping_range() {
-	...
-	pgoff_t hba =3D (u64)holebegin >> PAGE_SHIFT;
-	pgoff_t hlen =3D ((u64)holelen + PAGE_SIZE - 1) >> PAGE_SHIFT;
-	...
-	unmap_mapping_pages(mapping, hba, hlen, even_cows);
-}
-
-With 64 KiB pages and 4 KiB clusters, an unwritten extent at cpos =3D 15 wi=
-th
-len =3D 2 gives start =3D 61440 and holelen =3D 8192, so hba =3D 0 and hlen=
- =3D 1,
-skipping page 1.  truncate_inode_pages_range() then zeroes that cluster and
-discards its buffers in truncate_inode_partial_folio() without unmapping PT=
-Es.
-
-A writable MAP_SHARED PTE on page 1 stays active across extent replacement,
-so later writes bypass ocfs2_page_mkwrite(), leave the extent unwritten on
-disk, and silently lose data while re-exposing dirty unmapped buffers.
-
-Aligning start down and end up to PAGE_SIZE before computing the length
-passed to unmap_mapping_range() would cover the tail page.
-
-[Severity: Medium]
-Should unmap_mapping_range() and truncate_inode_pages_range() be moved out =
-of
-__ocfs2_move_extent() so they do not run per extent under global allocator
-locks and an open JBD2 transaction?
-
-ocfs2_move_extent() holds tl_inode->i_rwsem, gb_inode->i_rwsem, the
-cluster-wide exclusive global-bitmap DLM lock, and an open journal handle
-across __ocfs2_move_extent() (and ocfs2_defrag_extent() similarly holds
-tl_inode->i_rwsem and a journal handle).
-
-On memory-mapped files with fragmented unwritten extents, this triggers
-per-extent cross-CPU TLB shootdowns and folio_wait_writeback() under those
-global locks, stalling concurrent cluster allocations and journal commits.
-
-ocfs2_move_extents() already holds the inode locks and ip_alloc_sem across
-__ocfs2_move_extents_range(), so unmapping and truncating unwritten extents
-outside per-extent transactions and allocator locks (as
-ocfs2_remove_inode_range() does) would avoid this contention.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/172256155716348E+20=
-261215075101.194419-1-wangyu6@uniontech.com?part=3D1
+> > Note that a caller with a large array could rely on most filesystems
+> > mapping all extents without dropping i_rwsem so far. Now it is dropped
+> > after each page of extents, i.e., after 73 extents with 4k pages, and
+> > the file can change in between just like it can change between two
+> > calls. Also, if the extent array is bad we only notice after a page of
+> > extents has been mapped and not at the first extent.
+> 
+> That is a fairly low limit.  And at the same time a really large
+> allocation.  File systems generally have a count of extents per inode
+> that could help with sizing - it would not be correct for range queries,
+> but for the common all file query it is very useful.
+> 
+> For that we'd need to keep the user copy logic inside the method, which
+> seems relatively easily doable.a
