@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304499;
-	b=3sVQlDwthyQBOWue17SSCQnHJuBwG2O7C9JziIpt3/OJKev493F4gdxrHTbpSBUcE0Eh
-	 d4UQ4N1Y6T026qJu56ztHhWnMe9UPOgiUMguIKQcuamnImCUEMc3mT1Mpr0bGIcNt/WPs
-	 2918JdNJujL+ZRkls68Qj/KJ7eRgD7eYfYvo75E/ERSI0azp0vfGJMrzWO+fbK0gUAZaF
-	 LcYztbHrAuCXmFHlqA12pzIiXbdht/Ay9b3rnQEpbomdWbyA/A/Ifw1wpHUOeMCfS9ghH
-	 sZH24ujYTW+BTI+gCX/kpVxdQNzfiXWUBbDBlAJVH4A/Yw6385TaD64+YIqnqcjm+VA==
+	t=1797306207;
+	b=UYgtqKl79RW/TJ0UqVHgX0Kyj2uy6Z4J68XsC8ufOH5BkO10F8n92GyeLOUs0NqGB/uz
+	 gbL/59wjGzSJBYliO34s9VTJBUPPZ7f9hX56wOTBCOV+U+VQXQLyRZjrJOsBJ8iUKkr6N
+	 sn1/+18iLUwzLj4jftQpHevhoXG4gTILly84eDhI5ZBLjOcPo9S7hObQ4TP+c277N83SM
+	 XK+Ah376pmo2RMqOJPxxMhRnCr1OMdPaFeHcPzRe9oZ4tx9cbXPNQp2smBh7w4IpSDCXq
+	 S8SHTd50dFIX4nk5ns439H0YI+YSxWwMCFt6Xlr2/bk7lKVpoHWqggwx7BW2/aKd11g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304499;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=PsZ4ytrt/mvT1NQLE1JhVz8/KgMJubAPFvVKzW0rx3g=;
-	b=T4hIw/IWOwWtBjtVNltOAiUTYa5/qS0/t+ThtuJzQFDgJxmQCztB7FUSXvTJIOe+FICi
-	 wPOpOiKpVzagfg/m3DIyRfrfOC2Gx4gd+krGczyuSnrrdA4w7llop4oXg05VAO2gb1GEb
-	 YAmZ2vNH7YWBmw4mRu8v9jSNf7NGijiIQl5EPH/N6OpUgjFuxwYGbxioigGzTFSGQFVkY
-	 Zrty7goqtOxmKI/mexV0t1UIetPzRHsLFsbOXDY+emU++cIeLfdQ7yR29y6AhcXDvqJOi
-	 vGEr9JbFPz+nGmrmWSmVX7gG2GFC+eHupOZqy9kLwSe2d9FDUOWCcwPsMqimJ2nIIWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797306207;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=FS9WjZiVjOVLe9622YADLy+0sOumBBerCPYs7zSMDRc=;
+	b=MbxIVkyhVCNJ1ecgMQsbX31wwaPpaRUBBzlkBqtqvsKs/z3HlcMsHFA3MdEpESeeYpCD
+	 /NiYeK0xvjmheMpkK5LIoIRu74nvzOmsKf1fS5arMRhmID0kl3MEXgftLoJQdRSv0AvVr
+	 HvTRJlKQ0/NwH5DXFBiS1kCHfnDs0apRiKieNlNPp+/Ikn/CVZN8QFK9Axut+9i0zecaE
+	 S6mU/i4VMnxbqW4bgFd5FXfVX5fbFI/9PJCXHPfhvOH7NfPnmbCgJxBQcxQYQgbB3TXs3
+	 J3hLIgTHC/HYEFKZVEjVl2uTgC1TiWlXTZqL/Ayp7X03TsI8PKqOORrb9WBZoOincOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b="SRsd4Q/V";
-	arc=none smtp.remote-ip=54.206.34.216
-Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHzSaxW3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA7DC606A31D
-	for <ocfs2-devel@lists.linux.dev>; Tue, 15 Dec 2026 03:14:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA7DC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21337606A31D
+	for <ocfs2-devel@lists.linux.dev>; Tue, 15 Dec 2026 03:43:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=SRsd4Q/V
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1797304426;
-	bh=PsZ4ytrt/mvT1NQLE1JhVz8/KgMJubAPFvVKzW0rx3g=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=SRsd4Q/VsUnusNjJIIYczTNcTaGdHx3iojUZn9P0l86jK2SmHjksAQAkKn10g+c/Z
-	 O6lxEEj8GTiXPQvkekEazA551epUNVYMkIrPuI49oC0U2tY4BSWVq/LljUjAFqsZqa
-	 YfrUremarPgOvs6wVrIUxCHnEbGdA0xS6xNQM7Rc=
-X-QQ-mid: esmtpsz20t1797304419t56176816
-X-QQ-Originating-IP: K+6FdwEhGeO/rQrCtsEdY9m4HmbjdbfovOjqwPi5kQ4=
-Received: from PECI2040 ( [113.57.152.160])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 15 Dec 2026 11:13:37 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 8604444397997549099
-EX-QQ-RecipientCnt: 8
-From: wangyu <wangyu6@uniontech.com>
-To: Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Heming Zhao <heming.zhao@suse.com>,
-	ocfs2-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Wang Yu <wangyu6@uniontech.com>,
-	syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
-Subject: [PATCH] ocfs2: fix BUG_ON in ocfs2_clear_cow_buffer()
-Date: Tue, 15 Dec 2026 11:12:24 +0800
-Message-ID: <B14E8AF533F80E50+20261215031337.65659-1-wangyu6@uniontech.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHzSaxW3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A93A1F01564;
+	Tue, 15 Dec 2026 03:43:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797306206;
+	bh=FS9WjZiVjOVLe9622YADLy+0sOumBBerCPYs7zSMDRc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BHzSaxW3T7ZScy1zXncHNnG0HZ/7vfShwGrtZoix24UVpwIYkwUmur4O3ZSkSVF5h
+	 7/faYR/46hPBt4aoVRYL4IaCruRFjpSixlnhA3mGdwreTnvNnHoRsuBi7+UIR8aR3G
+	 j73J1BQC+bJHgkqDtWHU5jimD9pmoj9xqkohl4BmmxSyn3UmXy6+1+7jxirbKr6w+B
+	 F3yuISbSpR6+EEw8MMmo5zZP7x1tHDpfY0zYYQZP0WbLIiac/Lwi5evusdmkXECVfz
+	 UJ2fjuOOa/cZk8obfXdOsF1QNM9Cjth2KtJS57ZEP0SZUkTvd0xpc9EZeF5lTUEwO5
+	 lPgg7c2Isf4zw==
+Message-ID: <sashiko-outbox-269940@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ocfs2: fix BUG_ON in ocfs2_clear_cow_buffer()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: wangyu <wangyu6@uniontech.com>
+Cc: ocfs2-devel@lists.linux.dev, "Mark Fasheh" <mark@fasheh.com>, "Joel
+ Becker" <jlbec@evilplan.org>, "Joseph Qi" <joseph.qi@linux.alibaba.com>
+In-Reply-To: <B14E8AF533F80E50+20261215031337.65659-1-wangyu6@uniontech.com>
+References: <B14E8AF533F80E50+20261215031337.65659-1-wangyu6@uniontech.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -72,146 +60,115 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-0
-X-QQ-XMAILINFO: OKKvvo6f47/bTKxS/BqBWSm51KuKphB9Mlk+1fT9738GTpJlNtAJdNcr
-	K8F3rXWt8sXeStbwbvd654J5lCi9MprvRDJVE1gxC/N2+eMT7avQAYdkzQ7LrgvVZvP2q4W
-	pSMQG9U3sa/OMeSjtj2gUr4xk6GDcEypNkJYjgtp6gSEa93segLoCbfuSJg7Qmu3hNOhW0D
-	9YWYsw9oEKCQGuAshyrBGT76mw3NaD7mQtpL4FFLwC4e6v1UGWdL9y5xz3yTTIHh2t02VSC
-	Gp15yKPScg/ntZaxVMG1DuGT0AVEb8cayxMajHUJRZJ8eEaxQ11dloPSBQNfw4YXwsKJVuy
-	fMWBV1OYiOQxfXHxeQaDl+nRxZvWxpFVtMKpYmLwsJMr+80iWynwi6tNVuHEKZsvzbll5zX
-	+V+YYZ0KDnoABnJpZ0oWQDTO/vWxWeu7htqb/p3ivA6a8O2o8Jk2PoeBP0v0KA/3Cud0459
-	RsOtrzstw3dOrvvdE1QsP40evfEEiLAElQlIrce6DAzqTU5rdNVUezxh90Q1yQcrJObcLAC
-	chNKSLRbax/E0Kln3ZuA+s09I82FpftS28x8HdJdX3JJjT8C0hedLH5sc31xWlIa6NxXG17
-	DlIIOwd/lHw8iMbZTqNHG9JM2voWsYZFqANsua6+2A7+WakrhWoboiFJ8SnXkBxO5XjRu8t
-	wHyZ6tBLmk2X9N5Q6TmCmjtpS1D0utOELOesYK/BmkopiJfZbV1mgwFMWXvR26geJovA8+N
-	rcp9HxvgDi8FzwVBXP8S/9wJdIDNJtP6owSUoXIfU0QKzMdFHs9XCggrLUSxbMQAkdwcQsZ
-	s9mvc2VM2O8PGuA8i9eXamoW4VYsV0kuGBdIcGrNJqxqAkCnyUy0KWmvD5phiPt7dC0BRTh
-	yuUsySPqhUgAxxCNZrfnffclNtHLuF4ysisU6x6QNX/FsuuIj56bqdlZbPAa0bhUSOS1HUa
-	nD/PobvLdLD3zbdHhIGZqn0cqtn9GP5B/CZMvSCkv+1NM/2zHTtEXiYkiLDhTrA4A866Lr/
-	iC8XB8YHM5arnBvZwbtX6sndFjhozSyi7JUnCUF5rtqLKXi/9wZLeQJY/ZiaBj4HXj8lFMt
-	g==
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-X-QQ-RECHKSPAM: 0
+Date: Tue, 15 Dec 2026 03:43:26 +0000
 
-From: Wang Yu <wangyu6@uniontech.com>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Critical] ocfs2: folio_mark_dirty() writes non-uptodate buffers to
+  disk during CoW
+- [Critical] ocfs2: mid-loop error in ocfs2_duplicate_clusters_by_page()
+  corrupts mappings
+- [High] ocfs2: unhandled -EAGAIN from
+  ocfs2_duplicate_clusters_by_page() breaks callers
+- [High] ocfs2: claimed clusters leaked when
+  ocfs2_duplicate_clusters_by_page() fails
+--
 
-ocfs2_duplicate_clusters_by_page() assumes the folio it is about to CoW has
-no dirty buffers, and only writes back the page when folio_test_dirty() is
-set.  A buffer_head can remain dirty while PG_dirty is clear, because
-mark_buffer_dirty() returns early when BH_Dirty is already set without
-setting PG_dirty, while writeback may already have cleared PG_dirty in
-folio_clear_dirty_for_io().  The existing check therefore misses such dirty
-buffers and walk_page_buffers() passes them to ocfs2_clear_cow_buffer(),
-which triggers BUG_ON(buffer_dirty(bh)).
+commit f902b76263442e5a912374b7a8ffa7fadee20fe8
+Author: Wang Yu <wangyu6@uniontech.com>
 
-Check the buffer_heads in the [from, to) range as well, mark the folio
-dirty if needed so writeback picks it up, and bound the number of writeback
-retries per page while the caller's journal transaction handle is held,
-returning -EAGAIN if the page cannot be cleaned.
+ocfs2: fix BUG_ON in ocfs2_clear_cow_buffer()
 
-This fixes the following syzbot report:
+This commit extends ocfs2_duplicate_clusters_by_page() to check for dirty
+buffer_heads in [from, to) when PG_dirty is clear, mark the folio dirty
+before writeback, and bound writeback retries with -EAGAIN.
 
-kernel BUG in ocfs2_clear_cow_buffer
+> diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+> index 44a191f7e3523..cc8baadfcb56c 100644
+> --- a/fs/ocfs2/refcounttree.c
+> +++ b/fs/ocfs2/refcounttree.c
 
-Fixes: 6f70fa519976 ("ocfs2: Add CoW support.")
-Reported-by: syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=69c3bc471900052ecff5
-Signed-off-by: Wang Yu <wangyu6@uniontech.com>
----
+[ ... ]
 
-Note: syzbot's "#syz test" patch testing is currently disabled
-(https://github.com/google/syzkaller/issues/8122), so this change was
-validated locally instead:
+> @@ -3058,15 +3065,51 @@ int ocfs2_duplicate_clusters_by_page(handle_t *ha=
+ndle,
 
-  base commit: <83f1454877cc>
-  - before the patch: the syzbot C reproducer triggers
-    <kernel BUG in ocfs2_clear_cow_buffer>
-  - after the patch:  the same reproducer no longer triggers the crash
+[ ... ]
 
- fs/ocfs2/refcounttree.c | 47 +++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 45 insertions(+), 2 deletions(-)
+> +			if (dirty) {
+> +				if (++retries > OCFS2_COW_DIRTY_RETRIES) {
+> +					folio_unlock(folio);
+> +					folio_put(folio);
+> +					ret =3D -EAGAIN;
+> +					break;
+> +				}
 
-diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
-index 4f13b5a6faa7..62625154f1db 100644
---- a/fs/ocfs2/refcounttree.c
-+++ b/fs/ocfs2/refcounttree.c
-@@ -2956,6 +2956,12 @@ static int ocfs2_clear_cow_buffer(handle_t *handle, struct buffer_head *bh)
- 	return 0;
- }
- 
-+/*
-+ * Bound the number of dirty-page writeback retries for a single page while
-+ * the caller's journal transaction handle is held.
-+ */
-+#define OCFS2_COW_DIRTY_RETRIES	5
-+
- int ocfs2_duplicate_clusters_by_page(handle_t *handle,
- 				     struct inode *inode,
- 				     u32 cpos, u32 old_cluster,
-@@ -2983,6 +2989,7 @@ int ocfs2_duplicate_clusters_by_page(handle_t *handle,
- 
- 	while (offset < end) {
- 		struct folio *folio;
-+		int retries = 0;
- 		page_index = offset >> PAGE_SHIFT;
- 		map_end = ((loff_t)page_index + 1) << PAGE_SHIFT;
- 		if (map_end > end)
-@@ -3005,15 +3012,51 @@ int ocfs2_duplicate_clusters_by_page(handle_t *handle,
- 
- 		/*
- 		 * In case PAGE_SIZE <= CLUSTER_SIZE, we do not expect a dirty
--		 * page, so write it back.
-+		 * page, so write it back.  A dirty buffer_head does not
-+		 * necessarily imply folio_test_dirty(): mark_buffer_dirty()
-+		 * returns early when BH_Dirty is already set without setting
-+		 * PG_dirty again, while writeback may already have cleared
-+		 * PG_dirty in folio_clear_dirty_for_io().  Check the buffers
-+		 * in [from, to) as well, matching the range walk_page_buffers()
-+		 * will pass to ocfs2_clear_cow_buffer().
- 		 */
- 		if (PAGE_SIZE <= OCFS2_SB(sb)->s_clustersize) {
--			if (folio_test_dirty(folio)) {
-+			struct buffer_head *bh, *head = folio_buffers(folio);
-+			bool dirty = folio_test_dirty(folio);
-+			unsigned int block_start = 0;
-+
-+			if (head) {
-+				bh = head;
-+				do {
-+					unsigned int block_end =
-+						block_start + bh->b_size;
-+
-+					if (block_end > from && block_start < to &&
-+					    buffer_dirty(bh)) {
-+						dirty = true;
-+						break;
-+					}
-+					block_start = block_end;
-+					bh = bh->b_this_page;
-+				} while (bh != head);
-+			}
-+
-+			if (dirty) {
-+				if (++retries > OCFS2_COW_DIRTY_RETRIES) {
-+					folio_unlock(folio);
-+					folio_put(folio);
-+					ret = -EAGAIN;
-+					break;
-+				}
-+				if (!folio_test_dirty(folio))
-+					folio_mark_dirty(folio);
- 				folio_unlock(folio);
- 				folio_put(folio);
- 
- 				ret = filemap_write_and_wait_range(mapping,
- 						offset, map_end - 1);
-+				if (ret)
-+					break;
- 				goto retry;
- 			}
- 		}
--- 
-2.50.1
+[Severity: High]
+Do any callers of ocfs2_duplicate_clusters_by_page() handle or retry
+-EAGAIN?
 
+In __ocfs2_page_mkwrite(), -EAGAIN is passed to vmf_error(), which returns
+VM_FAULT_SIGBUS and kills the faulting process on transient dirty-page
+contention.  In ocfs2_file_write_iter() -> ocfs2_prepare_inode_for_write(),
+-EAGAIN propagates directly to userspace from blocking regular-file writes.
+
+> +				if (!folio_test_dirty(folio))
+> +					folio_mark_dirty(folio);
+
+[Severity: Critical]
+Can folio_mark_dirty() mark non-uptodate sibling buffers dirty and write
+uninitialized page memory to disk?
+
+When s_blocksize < PAGE_SIZE <=3D s_clustersize, a partial-page write via
+ocfs2_map_folio_blocks() leaves sibling buffers !BH_Mapped and !BH_Uptodate
+over uninitialized memory.  folio_mark_dirty() -> block_dirty_folio() runs
+before folio_test_uptodate(folio) is checked and dirties every buffer.
+
+filemap_write_and_wait_range() then falls back to __block_write_full_folio(=
+),
+which maps those buffers via ocfs2_get_block() and submits REQ_OP_WRITE
+without checking buffer_uptodate(bh).  This overwrites valid on-disk data,
+including shared refcounted blocks, with uninitialized kernel memory.
+
+Using filemap_dirty_folio(mapping, folio) instead would mark the folio dirty
+for writeback without dirtying clean or non-uptodate buffers.
+
+>  				folio_unlock(folio);
+>  				folio_put(folio);
+> =20
+>  				ret =3D filemap_write_and_wait_range(mapping,
+>  						offset, map_end - 1);
+> +				if (ret)
+> +					break;
+
+[Severity: Critical]
+When either new break exit triggers on a later page in the loop, what
+happens to the earlier folios already remapped to new_block?
+
+Earlier iterations have already run ocfs2_map_and_dirty_folio(), mapping
+those folios to new_block and adding them to the active jbd2 handle.  In
+ocfs2_move_extent(), ocfs2_block_group_set_bits() only marks *new_phys_cpos
+allocated after __ocfs2_move_extent() succeeds.
+
+On a mid-loop error, ocfs2_move_extent() skips setting the allocation bits
+and commits the handle at out_commit.  That flushes the remapped folios to
+unallocated clusters and leaves them BH_Mapped to free blocks while the
+extent tree still points to phys_cpos, corrupting whoever allocates them.
+
+[Severity: High]
+Will these new failure exits leak claimed clusters when callers commit the
+active transaction?
+
+In ocfs2_make_clusters_writable(), __ocfs2_claim_clusters() allocates
+new_bit/new_len in the handle before calling ocfs2_replace_clusters(); on
+error it jumps to out_commit and commits the handle without freeing those
+clusters.
+
+In ocfs2_defrag_extent(), __ocfs2_claim_clusters() likewise claims
+new_phys_cpos/new_len before __ocfs2_move_extent().  On failure it neither
+sets need_free nor jumps to out_commit, and then overwrites ret with
+ocfs2_cow_sync_writeback(), leaking the clusters and swallowing the error.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/B14E8AF533F80E50+20=
+261215031337.65659-1-wangyu6@uniontech.com?part=3D1
