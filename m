@@ -1,84 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275419;
-	b=xpitxGmcrCf8ikgSSnSYWXX0h38I+lYKU6nEjr316iRYsIvw9uvXaBSnhzYHbZQ6ptaV
-	 eogctUdV3C5+vhfCyRiueFpWB8Ntn4UIcaekPeoMVISbPZU05lBePeXh30SbCskxzLkk1
-	 ww5OvOlH7U3+9XLRJYr2kqbOOlN0+U0Cvg/gPcne1BljKrT46RH7w4gogCVm6SdQnVRzQ
-	 k6sPIJ5w/523kKn/xzylcmQAnZ4GH4dULtyxlJfiZR+HVERNVQKl+gdfg8KsJiWCuC9T7
-	 DzTpMVkmu35wYtF/gsEg2l+XF9foPFJSWbBdqROyTGkJxdYiBnLF52oOfAoiWWJ/JQQ==
+	t=1797304499;
+	b=3sVQlDwthyQBOWue17SSCQnHJuBwG2O7C9JziIpt3/OJKev493F4gdxrHTbpSBUcE0Eh
+	 d4UQ4N1Y6T026qJu56ztHhWnMe9UPOgiUMguIKQcuamnImCUEMc3mT1Mpr0bGIcNt/WPs
+	 2918JdNJujL+ZRkls68Qj/KJ7eRgD7eYfYvo75E/ERSI0azp0vfGJMrzWO+fbK0gUAZaF
+	 LcYztbHrAuCXmFHlqA12pzIiXbdht/Ay9b3rnQEpbomdWbyA/A/Ifw1wpHUOeMCfS9ghH
+	 sZH24ujYTW+BTI+gCX/kpVxdQNzfiXWUBbDBlAJVH4A/Yw6385TaD64+YIqnqcjm+VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275419;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type;
-	bh=rFGFrHMzrIwUp0z5JtUv/l4GAJUG4a/Hv3ndyo+Fs6Y=;
-	b=PFP+5PSQvhDOjQ5qfRyPW0gtM1zrHX4oXPX+7ThpOtE3VvbpPaVDdqzt7uAEsYB8rB6B
-	 RucXWlLkWEkbBspfcTwrjgfMJlJLDrRn9+UoITvwL/j4RdJ9AAh6lk4mOCvk2bBvsqYrR
-	 KQ4dEJ/h7sl+UWyJpx4Nc/OG+oMasXkKjuFOm15HxwEyoL+4P0N/nZ/2SqEWhrvvlgnkn
-	 gjqUj2e4jGi3FK6/jaU87idq3dLQVUACBXcmEIMuQO5J6nADxgZ8iJ9iLA5p2+nG75vau
-	 dfbcsUxkNDklf1TJSvv1jtcSI/2dqOHzNuyyLD1oxuZBUiey92LcnDDHK/LwYJzhY0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304499;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=PsZ4ytrt/mvT1NQLE1JhVz8/KgMJubAPFvVKzW0rx3g=;
+	b=T4hIw/IWOwWtBjtVNltOAiUTYa5/qS0/t+ThtuJzQFDgJxmQCztB7FUSXvTJIOe+FICi
+	 wPOpOiKpVzagfg/m3DIyRfrfOC2Gx4gd+krGczyuSnrrdA4w7llop4oXg05VAO2gb1GEb
+	 YAmZ2vNH7YWBmw4mRu8v9jSNf7NGijiIQl5EPH/N6OpUgjFuxwYGbxioigGzTFSGQFVkY
+	 Zrty7goqtOxmKI/mexV0t1UIetPzRHsLFsbOXDY+emU++cIeLfdQ7yR29y6AhcXDvqJOi
+	 vGEr9JbFPz+nGmrmWSmVX7gG2GFC+eHupOZqy9kLwSe2d9FDUOWCcwPsMqimJ2nIIWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R9rxTkwS;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b="SRsd4Q/V";
+	arc=none smtp.remote-ip=54.206.34.216
+Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8236A606A329
-	for <ocfs2-devel@lists.linux.dev>; Mon, 14 Dec 2026 19:10:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8236A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA7DC606A31D
+	for <ocfs2-devel@lists.linux.dev>; Tue, 15 Dec 2026 03:14:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA7DC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R9rxTkwS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797275417;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rFGFrHMzrIwUp0z5JtUv/l4GAJUG4a/Hv3ndyo+Fs6Y=;
-	b=R9rxTkwSERwNsdZLOoGFEZHjTm1+UoCX88BXuC31cGBDlOLWBdMXUmB1RTAt2GHu/cLQ/N
-	eW3Q3TcNdF9ed0LBRrIzDTzoUECfFnKIlFosfsj+H/8jBp5rswq+2SY5sdtHTPH9mFjhCW
-	KxyaM++Esd+mx+n+WOA2EklkRQKF6lo=
-Received: from mail-yx1-f72.google.com (mail-yx1-f72.google.com
- [74.125.224.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-372-N6pwZoXZPgOsMPqKGdRc6w-1; Mon, 14 Dec 2026 19:10:15 +0000
-X-MC-Unique: N6pwZoXZPgOsMPqKGdRc6w-1
-X-Mimecast-MFC-AGG-ID: N6pwZoXZPgOsMPqKGdRc6w_1797275415
-Received: by mail-yx1-f72.google.com with SMTP id 956f58d0204a3-67c041acd09so5569620d50.3
-        for <ocfs2-devel@lists.linux.dev>; Mon, 14 Dec 2026 11:10:15 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275415; x=1797880215;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=rFGFrHMzrIwUp0z5JtUv/l4GAJUG4a/Hv3ndyo+Fs6Y=;
-        b=KY2sVBm37YhdAhjvw0XIRVfPOOsX2Y+5yOFq9lYtCot9cYm9l7kdLnfzO8Q+7U56ym
-         mOe52baFA3ug8lGAZ2K31judpZR9gffbuvL7TU+M4GP0w6SQms68D8XJlCXlEjvunuBh
-         Hg9ODjaqDvYo1WtfAzEUAIup2JFG0jDuTdG+ze7R5R4kSNBTFZGmAX6dcr/DYsOJIW1M
-         JDr82js64oPLXZgIEoyYcnLa+Jgul5OqPTZrZzK+spsqOEk9y46QUnb0QQepXCIfkoeb
-         +KNFV7CKNF53ZHqk580Srq9UDK4VNT02+nP1oL840PMPN2XYm6QrRK8xYqJoZNSbOl45
-         jrww==
-X-Forwarded-Encrypted: i=1; AL+hErFzptENfMSE4pa3oYntCStnI+TE8tP2CHZa6GCkgQLwaXFVwpdHzze2WarwxvEm6iw0llJgEQQx9XIXrg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGHr/4iieuEeXfw9MOQv2WeOGjZiCTxfhVHu8Fka3tz58vslWFW
-	Qw9NVmG6M+7TNZ20y41m9yoYk7kNF45bMx3/Ly9Aa4HudDbCgJDjfaujSSXvOHsa05+fzgQvgjS
-	nNbtuRsqcJIrMof/k1kpDdFak+MtzNUGhjIa6dTBHykSM/pta2BfM/n9fkpugeLDXlkSTrDS6Iv
-	dP84Fe9ksxkxBQgPdnYOPwnNx3wi9yoi0Ts5xdoUc=
-X-Gm-Gg: AZFdTZce6FU9n3TF5miLH6G1PAdJ62ShkXlVjxESiaszFTAzh0eVizD2v0oMhg+YSyZ
-	OMNKPCpAvgVxW2ycXqlGNE74ZxWsQqMp5JLE26H1nbDU2SdvXw/L4t/h4IAAeIogP3rqAv5Nagy
-	wFw2ZPzmzPz1ePCS5QiWm9QVdq/mgaeMVE98eT3vg743im8XrprmtG23Sckaykf0sXpnnjecvqg
-	FK6xf2oi994AlzwbhHUJDJKLSDW9vlFDORm6I9R0qrMSw==
-X-Received: by 2002:a05:690e:11c1:b0:67d:b995:a5af with SMTP id 956f58d0204a3-68067e16295mr2466114d50.116.1797275415174;
-        Mon, 14 Dec 2026 11:10:15 -0800 (PST)
-X-Received: by 2002:a05:690e:11c1:b0:67d:b995:a5af with SMTP id
- 956f58d0204a3-68067e16295mr2466098d50.116.1797275414715; Mon, 14 Dec 2026
- 11:10:14 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=SRsd4Q/V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1797304426;
+	bh=PsZ4ytrt/mvT1NQLE1JhVz8/KgMJubAPFvVKzW0rx3g=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=SRsd4Q/VsUnusNjJIIYczTNcTaGdHx3iojUZn9P0l86jK2SmHjksAQAkKn10g+c/Z
+	 O6lxEEj8GTiXPQvkekEazA551epUNVYMkIrPuI49oC0U2tY4BSWVq/LljUjAFqsZqa
+	 YfrUremarPgOvs6wVrIUxCHnEbGdA0xS6xNQM7Rc=
+X-QQ-mid: esmtpsz20t1797304419t56176816
+X-QQ-Originating-IP: K+6FdwEhGeO/rQrCtsEdY9m4HmbjdbfovOjqwPi5kQ4=
+Received: from PECI2040 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Tue, 15 Dec 2026 11:13:37 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 8604444397997549099
+EX-QQ-RecipientCnt: 8
+From: wangyu <wangyu6@uniontech.com>
+To: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Heming Zhao <heming.zhao@suse.com>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Wang Yu <wangyu6@uniontech.com>,
+	syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
+Subject: [PATCH] ocfs2: fix BUG_ON in ocfs2_clear_cow_buffer()
+Date: Tue, 15 Dec 2026 11:12:24 +0800
+Message-ID: <B14E8AF533F80E50+20261215031337.65659-1-wangyu6@uniontech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -88,83 +72,146 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org> <20261214-work-fiemap-kbuf-v1-6-f7b64765130b@kernel.org>
-In-Reply-To: <20261214-work-fiemap-kbuf-v1-6-f7b64765130b@kernel.org>
-From: Andreas Gruenbacher <agruenba@redhat.com>
-Date: Mon, 14 Dec 2026 20:10:02 +0100
-X-Gm-Features: Aa3M54q81AxzK5q0CBe70u0xA38VaSitncQ2tERB40OCIFM9ArxO8ZAEkeKLYJU
-Message-ID: <CAHc6FU7xaLucNpiwT_MXLVU98uozRnKOCHcH4-YcroRN8rQ8Tw@mail.gmail.com>
-Subject: Re: [PATCH 6/9] gfs2: don't handle page faults in gfs2_fiemap()
-To: Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, linux-fsdevel@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org, 
-	linux-ext4@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, 
-	ocfs2-devel@lists.linux.dev
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: ifPyhlcGW3WpdoRsC0JYsYfZUy5AvdprZKR51dBVRX4_1797275415
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: OKKvvo6f47/bTKxS/BqBWSm51KuKphB9Mlk+1fT9738GTpJlNtAJdNcr
+	K8F3rXWt8sXeStbwbvd654J5lCi9MprvRDJVE1gxC/N2+eMT7avQAYdkzQ7LrgvVZvP2q4W
+	pSMQG9U3sa/OMeSjtj2gUr4xk6GDcEypNkJYjgtp6gSEa93segLoCbfuSJg7Qmu3hNOhW0D
+	9YWYsw9oEKCQGuAshyrBGT76mw3NaD7mQtpL4FFLwC4e6v1UGWdL9y5xz3yTTIHh2t02VSC
+	Gp15yKPScg/ntZaxVMG1DuGT0AVEb8cayxMajHUJRZJ8eEaxQ11dloPSBQNfw4YXwsKJVuy
+	fMWBV1OYiOQxfXHxeQaDl+nRxZvWxpFVtMKpYmLwsJMr+80iWynwi6tNVuHEKZsvzbll5zX
+	+V+YYZ0KDnoABnJpZ0oWQDTO/vWxWeu7htqb/p3ivA6a8O2o8Jk2PoeBP0v0KA/3Cud0459
+	RsOtrzstw3dOrvvdE1QsP40evfEEiLAElQlIrce6DAzqTU5rdNVUezxh90Q1yQcrJObcLAC
+	chNKSLRbax/E0Kln3ZuA+s09I82FpftS28x8HdJdX3JJjT8C0hedLH5sc31xWlIa6NxXG17
+	DlIIOwd/lHw8iMbZTqNHG9JM2voWsYZFqANsua6+2A7+WakrhWoboiFJ8SnXkBxO5XjRu8t
+	wHyZ6tBLmk2X9N5Q6TmCmjtpS1D0utOELOesYK/BmkopiJfZbV1mgwFMWXvR26geJovA8+N
+	rcp9HxvgDi8FzwVBXP8S/9wJdIDNJtP6owSUoXIfU0QKzMdFHs9XCggrLUSxbMQAkdwcQsZ
+	s9mvc2VM2O8PGuA8i9eXamoW4VYsV0kuGBdIcGrNJqxqAkCnyUy0KWmvD5phiPt7dC0BRTh
+	yuUsySPqhUgAxxCNZrfnffclNtHLuF4ysisU6x6QNX/FsuuIj56bqdlZbPAa0bhUSOS1HUa
+	nD/PobvLdLD3zbdHhIGZqn0cqtn9GP5B/CZMvSCkv+1NM/2zHTtEXiYkiLDhTrA4A866Lr/
+	iC8XB8YHM5arnBvZwbtX6sndFjhozSyi7JUnCUF5rtqLKXi/9wZLeQJY/ZiaBj4HXj8lFMt
+	g==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-RECHKSPAM: 0
 
-On Mon, 14 Dec 2026 at 17:43, Christian Brauner <brauner@kernel.org> wrote:
-> Commit e411d74cc5ba ("gfs2: fiemap page fault fix") disabled page faults
-> around iomap_fiemap() and faulted in the extent array by hand because a
-> page fault on the extent array could take the inode glock recursively.
->
-> The extents are copied to userspace after ->fiemap() returned now so
-> there can't be a page fault under the glock anymore. Remove it again.
->
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-> ---
->  fs/gfs2/inode.c | 16 ----------------
->  1 file changed, 16 deletions(-)
->
-> diff --git a/fs/gfs2/inode.c b/fs/gfs2/inode.c
-> index 2c2dc459c037..fccfa8d42873 100644
-> --- a/fs/gfs2/inode.c
-> +++ b/fs/gfs2/inode.c
-> @@ -2206,14 +2206,6 @@ static int gfs2_getattr(const struct mnt_idmap *idmap,
->         return 0;
->  }
->
-> -static bool fault_in_fiemap(struct fiemap_extent_info *fi)
-> -{
-> -       struct fiemap_extent __user *dest = fi->fi_extents_start;
-> -       size_t size = sizeof(*dest) * fi->fi_extents_max;
-> -
-> -       return fault_in_safe_writeable((char __user *)dest, size) == 0;
-> -}
-> -
->  static int gfs2_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
->                        u64 start, u64 len)
->  {
-> @@ -2223,22 +2215,14 @@ static int gfs2_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
->
->         inode_lock_shared(inode);
->
-> -retry:
->         ret = gfs2_glock_nq_init(gl, LM_ST_SHARED, 0, &gh);
->         if (ret)
->                 goto out;
->
-> -       pagefault_disable();
->         ret = iomap_fiemap(inode, fieinfo, start, len, &gfs2_iomap_ops);
-> -       pagefault_enable();
->
->         gfs2_glock_dq_uninit(&gh);
->
-> -       if (ret == -EFAULT && fault_in_fiemap(fieinfo)) {
-> -               fieinfo->fi_extents_mapped = 0;
-> -               goto retry;
-> -       }
-> -
->  out:
->         inode_unlock_shared(inode);
->         return ret;
->
-> --
-> 2.53.0
+From: Wang Yu <wangyu6@uniontech.com>
 
-Reviewed-by: Andreas Gruenbacher <agruenba@redhat.com>
+ocfs2_duplicate_clusters_by_page() assumes the folio it is about to CoW has
+no dirty buffers, and only writes back the page when folio_test_dirty() is
+set.  A buffer_head can remain dirty while PG_dirty is clear, because
+mark_buffer_dirty() returns early when BH_Dirty is already set without
+setting PG_dirty, while writeback may already have cleared PG_dirty in
+folio_clear_dirty_for_io().  The existing check therefore misses such dirty
+buffers and walk_page_buffers() passes them to ocfs2_clear_cow_buffer(),
+which triggers BUG_ON(buffer_dirty(bh)).
 
-Thanks,
-Andreas
+Check the buffer_heads in the [from, to) range as well, mark the folio
+dirty if needed so writeback picks it up, and bound the number of writeback
+retries per page while the caller's journal transaction handle is held,
+returning -EAGAIN if the page cannot be cleaned.
+
+This fixes the following syzbot report:
+
+kernel BUG in ocfs2_clear_cow_buffer
+
+Fixes: 6f70fa519976 ("ocfs2: Add CoW support.")
+Reported-by: syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=69c3bc471900052ecff5
+Signed-off-by: Wang Yu <wangyu6@uniontech.com>
+---
+
+Note: syzbot's "#syz test" patch testing is currently disabled
+(https://github.com/google/syzkaller/issues/8122), so this change was
+validated locally instead:
+
+  base commit: <83f1454877cc>
+  - before the patch: the syzbot C reproducer triggers
+    <kernel BUG in ocfs2_clear_cow_buffer>
+  - after the patch:  the same reproducer no longer triggers the crash
+
+ fs/ocfs2/refcounttree.c | 47 +++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 45 insertions(+), 2 deletions(-)
+
+diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+index 4f13b5a6faa7..62625154f1db 100644
+--- a/fs/ocfs2/refcounttree.c
++++ b/fs/ocfs2/refcounttree.c
+@@ -2956,6 +2956,12 @@ static int ocfs2_clear_cow_buffer(handle_t *handle, struct buffer_head *bh)
+ 	return 0;
+ }
+ 
++/*
++ * Bound the number of dirty-page writeback retries for a single page while
++ * the caller's journal transaction handle is held.
++ */
++#define OCFS2_COW_DIRTY_RETRIES	5
++
+ int ocfs2_duplicate_clusters_by_page(handle_t *handle,
+ 				     struct inode *inode,
+ 				     u32 cpos, u32 old_cluster,
+@@ -2983,6 +2989,7 @@ int ocfs2_duplicate_clusters_by_page(handle_t *handle,
+ 
+ 	while (offset < end) {
+ 		struct folio *folio;
++		int retries = 0;
+ 		page_index = offset >> PAGE_SHIFT;
+ 		map_end = ((loff_t)page_index + 1) << PAGE_SHIFT;
+ 		if (map_end > end)
+@@ -3005,15 +3012,51 @@ int ocfs2_duplicate_clusters_by_page(handle_t *handle,
+ 
+ 		/*
+ 		 * In case PAGE_SIZE <= CLUSTER_SIZE, we do not expect a dirty
+-		 * page, so write it back.
++		 * page, so write it back.  A dirty buffer_head does not
++		 * necessarily imply folio_test_dirty(): mark_buffer_dirty()
++		 * returns early when BH_Dirty is already set without setting
++		 * PG_dirty again, while writeback may already have cleared
++		 * PG_dirty in folio_clear_dirty_for_io().  Check the buffers
++		 * in [from, to) as well, matching the range walk_page_buffers()
++		 * will pass to ocfs2_clear_cow_buffer().
+ 		 */
+ 		if (PAGE_SIZE <= OCFS2_SB(sb)->s_clustersize) {
+-			if (folio_test_dirty(folio)) {
++			struct buffer_head *bh, *head = folio_buffers(folio);
++			bool dirty = folio_test_dirty(folio);
++			unsigned int block_start = 0;
++
++			if (head) {
++				bh = head;
++				do {
++					unsigned int block_end =
++						block_start + bh->b_size;
++
++					if (block_end > from && block_start < to &&
++					    buffer_dirty(bh)) {
++						dirty = true;
++						break;
++					}
++					block_start = block_end;
++					bh = bh->b_this_page;
++				} while (bh != head);
++			}
++
++			if (dirty) {
++				if (++retries > OCFS2_COW_DIRTY_RETRIES) {
++					folio_unlock(folio);
++					folio_put(folio);
++					ret = -EAGAIN;
++					break;
++				}
++				if (!folio_test_dirty(folio))
++					folio_mark_dirty(folio);
+ 				folio_unlock(folio);
+ 				folio_put(folio);
+ 
+ 				ret = filemap_write_and_wait_range(mapping,
+ 						offset, map_end - 1);
++				if (ret)
++					break;
+ 				goto retry;
+ 			}
+ 		}
+-- 
+2.50.1
+
