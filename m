@@ -1,63 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339831;
-	b=2QYt1qImSWhF1mBPAYXSa+aykNOKFkbV+CuoReMHhW3mBDaN6uFx/VCEBbT0qsTH2yKJ
-	 cXy7E8D3/uaPhcakEldy6Qh/NCCRlvqUt4a/xVSI01vD2iLgSELbx5nhERItdbK3f9JrK
-	 roFxKqm9XZkEVqJoY2IiZcmNsUJvmdTFLqud9sbGTNe0YNoSKVWO9uzbOxJCwhJnCSJGk
-	 3PcGWsNCaefYuHWOHL2nbymjkcZNWn8i3IjQ7SMGcrE2r8muVFXPAEm81m2QMMDDWcsjX
-	 icGk0Twi2UT/TTxvCUuWwKelJ7CaakMe9aBjj90y3we6h6YJV4mNJpxn43d9bUBwKCA==
+	t=1797388644;
+	b=RlvrAWPnMLcvXS/fXxFleSwg/NSSEoEa0bnCuqu9hoSgLiUmFpVbl9r2bTONfaMyKwHl
+	 u8OorZuSnOPrFLL+NBZcZokQjg13dya76n5PB90hGP269rWj4t+RLl9F2jeh6/alxm5bp
+	 o9JRhoyN91K2BYq08cjAF8VGP4Z6rRxBurJrODRP/c8EYdaoHAySZF8dmQtltRDpsMK4D
+	 X/9YsSSTWp3ZohyFPbNYcsGT7viO8NUOVVb2OtdMpXwJ12hEEHnYmEncKW9i7ybNXMCCz
+	 cGuZrEhForDzHschYwZPA2kKD4Js6L5is1fLA0CFFPQpPHsyHIPEGV2nLhAHmRKq0vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339831;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=hnkG4BYRn+BPwOe3wobK/CWJzdbITG90EyRbX1E02a0=;
-	b=q8uZKdwcNiWkIK60wb4C/F+yK5XDrpa2tK+LjEFhtYvkmAqdCPDDoHUcLoOHeRa5S1/3
-	 soSDFRBgSHo/sJweRd4SuXUXPHM5vNGgsbPoPEOWJZRar7vIHQ8EcymSPleVYKxbIdCG6
-	 sRp/sYMZoYaK5xWv3M/rXDrYWAkyrJygc8njxPww7MZ0RTTN0aaM27PRPgYANK5RVHOW8
-	 pybPIB2oxTV7Gv9Gj9hrgiz2EmgozsMYrHf57hkJ7DtfUbxrJ3/8Pgj3HlOuw1u/ew1n8
-	 IMt0I+V8RaMOUE1jENRzhr5B+/oh3WlUqVi39hVwV3aviLayXN9G5UU7rmPOdDj3mSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797388644;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=99jsctI/FcZiHmsoG3+F+Scbci/9U96cuyV9CX+E2do=;
+	b=njkUzBuqftw3YUuYK2/i/535+p4Wo0udunx9cgJ7RGj9bsKCn9S2M9nCw6sPo3RhV2po
+	 L//+PzlcymeCQi222jPYh83HHDFYGSgSLyXVX8Epy/Ab5FkJQGeTBRHs8vc1S8ujRrfud
+	 L7z9U+glfqM/gH4+b2ToPT7jNat3hB3EZ7lePuSi3Vb6ehLSuLO4aHWyeJlm9fFFyoC//
+	 8HF+OydxZExeht/jxnNmqBOxUFaQa6J0NApnQckZk2Ul4WnNLNCBIVArAVrN9f4EzpoOT
+	 XInPEqQyyHBLsP4BT3xA2u5yN/BfhY4h7+E5E5P7y35EbUB8Bhzf1XcDxUZ5f7hASLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUMwn6JD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=Ei7Q17pB;
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98878606A31D;
-	Tue, 15 Dec 2026 13:03:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90495606A32D
+	for <ocfs2-devel@lists.linux.dev>; Wed, 16 Dec 2026 02:37:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90495606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUMwn6JD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E43201F01564;
-	Tue, 15 Dec 2026 13:03:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797339831;
-	bh=hnkG4BYRn+BPwOe3wobK/CWJzdbITG90EyRbX1E02a0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UUMwn6JDyJITBofVSZvHQDsc7QscGJ/nB7R7129cc5r0DwHkT6d4P4OmbS6dd1+N+
-	 tdSM2ui+h+MZF5hX9sUIT1o2BOkjI4Ysh+4OIxHyGgpZmLxMyEiE1eJM2BmPGukcs6
-	 iYxZpDRHI0LBpShGdFDLF8C8sh3c/QHE3E4nyXVy2zl7TngcnZzjJMVvawynmJQZMl
-	 mXHhdaMO29AXLTzdpFhuiMCz0dNbqQkoUueHZ+ORqWjMsx6SkkMhD3103YmtU2t2p6
-	 btCPwtJP7Y/8RbZjzhl9Q5YYyWuelXeO/KU7SQW+Ll2PnUX81gVhK1LYvJkRlTEaGJ
-	 +o0uisFUb08wA==
-From: Christian Brauner <brauner@kernel.org>
-To: Christoph Hellwig <hch@lst.de>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	Chris Mason <mason@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	linux-btrfs@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	gfs2@lists.linux.dev,
-	ocfs2-devel@lists.linux.dev
-Subject: Re: [PATCH 5/9] fs: copy fiemap extents to userspace after ->fiemap() returned
-Date: Tue, 15 Dec 2026 14:03:42 +0100
-Message-ID: <20261215-losging-dielenboden-blumen-d3471c9c0552@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215080337.GC26944@lst.de>
-References: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org> <20261214-work-fiemap-kbuf-v1-5-f7b64765130b@kernel.org> <20261215080337.GC26944@lst.de>
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=Ei7Q17pB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1797388549;
+	bh=99jsctI/FcZiHmsoG3+F+Scbci/9U96cuyV9CX+E2do=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=Ei7Q17pBOeo2bYlYledvHNr3qlbz3bOaCw9BLSuyd1PiJbdFDhR9CgmvqAtdijsrd
+	 Ljz9zNJQe9M1IuTUJzGErdRvKmtsd5pJPw2k/lN7Y3y2vTEqso93K5yIrruX0ZPr4+
+	 1kE/0J98sZu4n/0ue0WwDs2T5Hn98F9XhSIouf0I=
+X-QQ-mid: esmtpsz18t1797388544t1ddee536
+X-QQ-Originating-IP: uT7a76Ar++QaOBnjHr/Yf+FkEdzlPK4WpLnzmApf2S8=
+Received: from PECI2040 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 16 Dec 2026 10:35:42 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 3078655979125540870
+EX-QQ-RecipientCnt: 8
+From: wangyu <wangyu6@uniontech.com>
+To: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Heming Zhao <heming.zhao@suse.com>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Wang Yu <wangyu6@uniontech.com>,
+	syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
+Subject: [PATCH v5] ocfs2: fix BUG_ON in ocfs2_clear_cow_buffer()
+Date: Wed, 16 Dec 2026 10:35:21 +0800
+Message-ID: <C075CF14CC75046C+20261216023542.532519-1-wangyu6@uniontech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -67,39 +72,242 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1668; i=brauner@kernel.org; h=from:subject:message-id; bh=Ezi4rNdVrKze0R/Mud3RKkIhlhH64tKRj2DrI9BNXJQ=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrITqwhfSpGDz7uXVuSzzFdqx/Sw3G1hFG6Ot1a Sn1WznncM+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayE6sAAKCRCOsFbVPuyx LTXvEACjUsctE3Y9F1Btft/1Jzq9LHe2sSPVMBh9uKXrB/WQsLM6Lf2gxe4dxPb+6QHR+OZKlhH qxvdXxfP5npd37bojDkB4Nqr3RHq/A3d8BtQWGM0rf6EIy1opHyJ0bD2HwXXZTW9LePUSp1IZk4 8QOPYceSoessh4vASHGQFQn1xh3WKzbLsMpD2oyZlfeCJU01y8ydF25s0DY0ciBb6GGLP+QLAmR OnPSZH5dEfaBQxgZpITLFzo+xBWgzS+gwuwPsMtRrtrrOiMF4PEEvudtRe3FB0APK1Ycxz1alQt Lvmmavs/fzrNWOJa9MFoM/DS+v0/dg3HcHHai7c3u5iYtrrSiH4gXa0PDHVCvJYzvd5AbYu9LwO DfJhbfbr1ykiqlHdDX4jAKRln9Zj9cB0J7CkmMx0RDwWBqKa7ZoVsq1yA1oa+vTEKtEWwkpi2ZR cWaN6ypQok+ymU4+i2ceinrgMOt0FTXo7cQ2d6hQWUgbCl7XANNpqaVpcs5sf/1osOEQALtOu00 ADNvIbEkqfawDwRHRaPCl10nDAsduitwVWDjCeHDHiAh20mVNQsx4DmyU/w91yEKp7urgn9igpa yRvfRMuQSlz0ne7sokE5YkdZEDTbUs0UYfdXSApunytZqjiE6QlL5eVjBdKFUMvk/Hhx9ofimqF iMnUbv4rYR
- X6KoA==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: MTC7fS3sxMO3PEHzyBYt9gjIiUCArsg6IWNy5iREHBTSt/sKZVTNcoM5
+	sgsanm0/DjVR8gWBLyX/LoMcGHMEqv814aHxJBLW3e0rsjdkPsM1aiUlJ8v0ETFLz2oJD//
+	HM6LUYCc0BW7vHZVHSdyabrDKcBcqlKVn9uRD2Q9iOYKW0st8B0MoCJESVr73nKwQjX2GcN
+	eZxqhNXOtpBNZm0CySOyUIwUNXeNqwEUECTFH4GmF3Ug+Xgx+GtGBDJDw06qB55fNnlZooH
+	hmzvAc5JMpwYKfKSh/dwMqcjFjd386CdZd6Ect+aNmmqMHGkxAtm60o3KFT7ZPQ77S6aPIo
+	RPMucmGzw3R01JMYGKUgfXG2MtTOvmNGRjOxXOwTedBmkMuDGhFeBOucwfxClvtBRLFuW/z
+	N+4R7MaaRVkgiDaXYUJ75W6HiCNuzpboeI5QxwlagHsYRjsR2ZTMxsAwXJ3VHw1zS1wj+eR
+	Rs3VWiiLNdwPthtonNeX11wEqx2UDSunnKRMSgmgP3hmx+c/zJCAWMv/o6Vpocj1gVLZG9O
+	2w9Rr7eBtNl4bC96zELOMp3+nJgtr0cNCfkI3fLYCJjUPVb4cuOImo1EWe8YPz1bf/VP7j7
+	XYgOZ2/MoUBOfZovt5t8/5Y/fvbe9JnY30Mx7fe42DSaLGETwv69/d+bG+Qd0VCdUkKIMhf
+	f/9k9CXz/YAVicfRtv9vXlvTeBSZEShOuHdUJwTvO/3869Yr2vhv4sW6EgxXZW/OrSdbpII
+	P5hhgsohcWCfI5QgH5c/3XIDSN8dfgDXb9+OXWYecbJ5Av1PVxShL11Ntf0GyHN9C4O+uk4
+	3yJ6cyBIiSb//KkWp1VO/MnE7Z9QveCY/vEHXiRePt1d4/1tB8WORNZ+yT/i3sMzhWEnqcw
+	tUfzmNUUEWLTn3YKV2uNkCXyoXbytBYmq8ma3CzcBg7C/eD1NrSoLZNT8oeEU2+QY7uwFFO
+	V47UO4un3cHxQc3ufgYSfccy4CEoJ461vOcnkuSEfLqzyAIyzQ6yzIKeGtC7A7nYlqOt9j6
+	QjBPVlqiacKtBpj79zpcCCjQ8vWJaEQB+TXhofPED611yIrDnVNpoZEs6ZpTxvqeB1hDEak
+	RJoIADl6OcBPUPbaOugfbnKGDp5TRCuFQ==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-RECHKSPAM: 0
 
-On Tue, Dec 15, 2026 at 09:03:37AM +0100, Christoph Hellwig wrote:
-> That is a fairly low limit.  And at the same time a really large
-> allocation.  File systems generally have a count of extents per inode
-> that could help with sizing - it would not be correct for range queries,
-> but for the common all file query it is very useful.
->
-> For that we'd need to keep the user copy logic inside the method, which
-> seems relatively easily doable.
+From: Wang Yu <wangyu6@uniontech.com>
 
-I don't think that works:
+ocfs2_duplicate_clusters_by_page() assumes the folio it is about to CoW has
+no dirty buffers, and only writes back the page when folio_test_dirty() is
+set.  A buffer_head can remain dirty while PG_dirty is clear, because
+mark_buffer_dirty() returns early when BH_Dirty is already set without
+setting PG_dirty, while writeback may already have cleared PG_dirty in
+folio_clear_dirty_for_io().  The existing check therefore misses such dirty
+buffers and walk_page_buffers() passes them to ocfs2_clear_cow_buffer(),
+which triggers BUG_ON(buffer_dirty(bh)).
 
-* xfs has a per-inode extent count but ext4, btrfs, f2fs, gfs2, ocfs2
-  and nilfs2 don't. So most filesystems have nothing to size the buffer
-  with.
-* Whoever can write to the file controls the count. Punch every other
-  block and you've got millions of extents. So we need a cap anyway and
-  with a cap we need to continue behind the last extent anyway.
-* Keeping the copy in ->fiemap() means every filesystem has to drop its
-  locks before copying on its own again. For iomap the filesystem takes
-  its lock around iomap_fiemap() so iomap_fiemap() can't do it for them.
-  That's how we ended up with three different workarounds in btrfs,
-  ocfs2 and gfs2.
+Check the buffer_heads in the [from, to) range as well, and mark the folio
+dirty with filemap_dirty_folio() so writeback picks it up without dirtying
+clean or non-uptodate sibling buffers of a partial folio.
 
-The page isn't large either. btrfs has allocated one for every fiemap
-call since 978b63f7464a ("btrfs: fix race when detecting delalloc
-ranges during fiemap"). And 73 extents per pass isn't slow. Mapping
-100000 extents is 6% faster on ext4 and 12% faster on xfs than mainline
-because it's one copy_to_user() per page instead of one per extent. The
-exception is btrfs on files shared with a snapshot because it sets up
-its backref cache again for every call. I'll let btrfs keep that across
-calls in v2.
+Also skip ocfs2_duplicate_clusters_by_page() for unwritten extents in
+__ocfs2_move_extent(), matching ocfs2_replace_clusters().  Unwritten
+extents have no valid data to duplicate, and ocfs2_get_block() leaves
+their buffers unmapped, so the copy would otherwise retry writeback on
+dirty buffers that can never be written out.  A racing MAP_SHARED fault
+can still leave buffers mapped to the old clusters, which are freed below,
+so unmap and truncate the cached range before replacing the extent.
+
+This fixes the following syzbot report:
+
+kernel BUG in ocfs2_clear_cow_buffer
+
+Fixes: 6f70fa519976 ("ocfs2: Add CoW support.")
+Reported-by: syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=69c3bc471900052ecff5
+Signed-off-by: Wang Yu <wangyu6@uniontech.com>
+---
+
+Changes in v5:
+- align the unmap range to page boundaries so the tail page is not missed
+  when PAGE_SIZE > s_clustersize
+- move the unmap/truncate into ocfs2_move_extent_drop_pages() called from
+  __ocfs2_move_extents_range(), outside per-extent allocator locks and
+  journal transactions
+
+Changes in v4:
+- unmap and truncate the cached range for unwritten extents before
+  replacing the extent, to handle a racing MAP_SHARED fault that can leave
+  buffers mapped to the old clusters
+
+Changes in v3:
+- skip ocfs2_duplicate_clusters_by_page() for unwritten extents in
+  __ocfs2_move_extent(), matching ocfs2_replace_clusters()
+
+Changes in v2:
+- use filemap_dirty_folio() instead of folio_mark_dirty() so clean or
+  !uptodate sibling buffers in a partial folio are not marked dirty
+- drop the retry limit and the -EAGAIN failure path, restoring the original
+  writeback/retry behaviour and avoiding new mid-operation failure points
+
+Note: syzbot's "#syz test" patch testing is currently disabled
+(https://github.com/google/syzkaller/issues/8122), so this change was
+validated locally instead:
+
+  base commit: 83f1454877cc
+  - before the patch: the syzbot C reproducer triggers
+    kernel BUG in ocfs2_clear_cow_buffer
+  - after the patch:  the same reproducer no longer triggers the crash
+
+ fs/ocfs2/move_extents.c | 50 ++++++++++++++++++++++++++++++++++++-----
+ fs/ocfs2/refcounttree.c | 47 ++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 90 insertions(+), 7 deletions(-)
+
+diff --git a/fs/ocfs2/move_extents.c b/fs/ocfs2/move_extents.c
+index 93b45531bf7d..09aa71329612 100644
+--- a/fs/ocfs2/move_extents.c
++++ b/fs/ocfs2/move_extents.c
+@@ -8,6 +8,7 @@
+ #include <linux/types.h>
+ #include <linux/mount.h>
+ #include <linux/swap.h>
++#include <linux/mm.h>
+ 
+ #include <cluster/masklog.h>
+ 
+@@ -46,6 +47,28 @@ struct ocfs2_move_extents_context {
+ 	struct ocfs2_cached_dealloc_ctxt dealloc;
+ };
+ 
++/*
++ * Drop cached pages and user mappings for an unwritten extent range before
++ * moving it.  Stale cached pages may still have buffers mapped to the old
++ * clusters that are going to be freed (e.g. left by a MAP_SHARED fault that
++ * raced with a failed O_DIRECT write), and dirty buffers on an unwritten
++ * extent cannot be written out by ocfs2_get_block().  Unmap a page-aligned
++ * range so the tail page is not missed, but only truncate the extent range
++ * itself to avoid touching neighbouring clusters sharing the page.
++ */
++static void ocfs2_move_extent_drop_pages(struct inode *inode, u32 cpos,
++					 u32 len)
++{
++	struct address_space *mapping = inode->i_mapping;
++	loff_t start = ocfs2_clusters_to_bytes(inode->i_sb, cpos);
++	loff_t end = ocfs2_clusters_to_bytes(inode->i_sb, cpos + len);
++	loff_t unmap_start = PAGE_ALIGN_DOWN(start);
++	loff_t unmap_end = PAGE_ALIGN(end);
++
++	unmap_mapping_range(mapping, unmap_start, unmap_end - unmap_start, 0);
++	truncate_inode_pages_range(mapping, start, end - 1);
++}
++
+ static int __ocfs2_move_extent(handle_t *handle,
+ 			       struct ocfs2_move_extents_context *context,
+ 			       u32 cpos, u32 len, u32 p_cpos, u32 new_p_cpos,
+@@ -60,11 +83,20 @@ static int __ocfs2_move_extent(handle_t *handle,
+ 	u64 ino = ocfs2_metadata_cache_owner(context->et.et_ci);
+ 	u64 old_blkno = ocfs2_clusters_to_blocks(inode->i_sb, p_cpos);
+ 
+-	ret = ocfs2_duplicate_clusters_by_page(handle, inode, cpos,
+-					       p_cpos, new_p_cpos, len);
+-	if (ret) {
+-		mlog_errno(ret);
+-		goto out;
++	/*
++	 * Unwritten extents contain no valid data to duplicate, and
++	 * ocfs2_get_block() leaves their buffers unmapped, so skip the page
++	 * copy to avoid retrying writeback on dirty buffers that can never be
++	 * written out.  The caller drops their cached pages before the old
++	 * clusters are released.
++	 */
++	if (!(ext_flags & OCFS2_EXT_UNWRITTEN)) {
++		ret = ocfs2_duplicate_clusters_by_page(handle, inode, cpos,
++						       p_cpos, new_p_cpos, len);
++		if (ret) {
++			mlog_errno(ret);
++			goto out;
++		}
+ 	}
+ 
+ 	memset(&replace_rec, 0, sizeof(replace_rec));
+@@ -866,9 +898,17 @@ static int __ocfs2_move_extents_range(struct buffer_head *di_bh,
+ 			     "alloc_size: %u, len_defraged: %u\n",
+ 			     cpos, phys_cpos, alloc_size, len_defraged);
+ 
++			if (flags & OCFS2_EXT_UNWRITTEN)
++				ocfs2_move_extent_drop_pages(inode, cpos,
++							     alloc_size);
++
+ 			ret = ocfs2_defrag_extent(context, cpos, phys_cpos,
+ 						  &alloc_size, flags);
+ 		} else {
++			if (flags & OCFS2_EXT_UNWRITTEN)
++				ocfs2_move_extent_drop_pages(inode, cpos,
++							     alloc_size);
++
+ 			ret = ocfs2_move_extent(context, cpos, phys_cpos,
+ 						&new_phys_cpos, alloc_size,
+ 						flags);
+diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+index 4f13b5a6faa7..7c16d1cf8334 100644
+--- a/fs/ocfs2/refcounttree.c
++++ b/fs/ocfs2/refcounttree.c
+@@ -3005,10 +3005,53 @@ int ocfs2_duplicate_clusters_by_page(handle_t *handle,
+ 
+ 		/*
+ 		 * In case PAGE_SIZE <= CLUSTER_SIZE, we do not expect a dirty
+-		 * page, so write it back.
++		 * page, so write it back.  A dirty buffer_head does not
++		 * necessarily imply folio_test_dirty(): mark_buffer_dirty()
++		 * returns early when BH_Dirty is already set without setting
++		 * PG_dirty again, while writeback may already have cleared
++		 * PG_dirty in folio_clear_dirty_for_io().  Check the buffers
++		 * in [from, to) as well, matching the range walk_page_buffers()
++		 * will pass to ocfs2_clear_cow_buffer().
++		 *
++		 * Only PAGE_SIZE <= s_clustersize is checked here: for larger
++		 * pages, CoW targets are marked dirty only after the extent is
++		 * made writable, and reflink flushes the page cache beforehand.
++		 *
++		 * The retry loop relies on callers holding exclusive inode
++		 * locks (no concurrent dirtying) and on unwritten extents being
++		 * skipped, so each writeback makes progress.
+ 		 */
+ 		if (PAGE_SIZE <= OCFS2_SB(sb)->s_clustersize) {
+-			if (folio_test_dirty(folio)) {
++			struct buffer_head *bh, *head = folio_buffers(folio);
++			bool dirty = folio_test_dirty(folio);
++			unsigned int block_start = 0;
++
++			if (head) {
++				bh = head;
++				do {
++					unsigned int block_end =
++						block_start + bh->b_size;
++
++					if (block_end > from && block_start < to &&
++					    buffer_dirty(bh)) {
++						dirty = true;
++						break;
++					}
++					block_start = block_end;
++					bh = bh->b_this_page;
++				} while (bh != head);
++			}
++
++			if (dirty) {
++				/*
++				 * Use filemap_dirty_folio() rather than
++				 * folio_mark_dirty(), which goes through
++				 * block_dirty_folio() and would dirty clean or
++				 * non-uptodate sibling buffers of a partial
++				 * folio.
++				 */
++				if (!folio_test_dirty(folio))
++					filemap_dirty_folio(mapping, folio);
+ 				folio_unlock(folio);
+ 				folio_put(folio);
+ 
+-- 
+2.50.1
+
