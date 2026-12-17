@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502425;
-	b=QM/ASRcdGY3b1Lf1/CgbQmbAtbtsrPz0SEA8M6Zo50FyMnKN6/0mNb8Mebag9JiDIYfi
-	 0fH6AMcamy8of1e7hx7QkVymoEtgnt8SYEBalnS4YlGq7bHeKfYmMFNkuNeCl++fqnkJS
-	 bIRindRvL+uF7rgEFhMWPQ19c3g2IGIJp+vtuxIJ6ctrdNxKl1NZ4aBD6qYZiUw6L++b9
-	 67FfXlCNgQzCVzSa0YsBOkEYtAo76o8DbvoCHSSXWYvbZuOLdxwOo89YGBoqiZ2UsGtYk
-	 fUqOXLnrHWFnrRLqLKJRK/s8yKWXDQ2pOdHuYCMoM/fPLoni1L2MrRvZzNbXHfnSyow==
+	t=1797502428;
+	b=fFXu2ls5vclTW3kJ1R5jxAnPYLxmIouiMVSciWYHx60VVDdX3kkD3befPl9EtX+z8Mdw
+	 bk1aeDivTeI+tQUntHBHhC0QuCa8sIDRogslNzvmtUw9T+rJXi7zmm9ie/XuRmexQQM8E
+	 L7H7/n/PP2ssH67JXWL6BeDPvKN/ul7qjOsDbH4UBIVwealFuty9Aj9WSW9SUQ28SaZFl
+	 DnD+I7VBSV9/yGqcjqfjL01MBK7C/noXmKuLmgS8Oigh7jkuKS7g0bGyfTlE0VLkozGB0
+	 sG2zHYF8YWHiO+hC4pXj7DMK21uB04bHiZEcOZqC8A+yUxLfuGiVE1rUJhC5Fa5kH5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502428;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=KVFXjsrIHNdYY/BFN3j9CnVKwaDBvDAb2/1+o8HYiYM=;
-	b=24P/gki0js5klDugozx87+yVZHzXFJ0dUufmxMmVnuaF5VhF7fsySULt5QPecbx0CcfF
-	 p2ynvSFcE9KfHPCV1WEP5nw1KwosEZnzglryB/JbtcVAbnyTiEDD1uZ+/TIeps1EhWoHu
-	 IQHxE5O8JxIWoBCY600OtPwkKefpcQ3mLVFLKjAJ69/XPAAuBFv3vGJrkBAw3MZ+qZhFB
-	 nPOJtJC5TLGqqJaobnCzS+eCe9+bss0mFQ4kt+sl5XK8rSA56FlJtymyp4NKO5CW/7Fi+
-	 PbBtUK09W3UOpZVE3ihmqtCgwxSzaARNNGHNCE+T1RF1mpfhUTQPcCbGK9tai8+U+eA==
+	bh=s/HpI7ObjP8oiVhUmvEOuNXVI/ghVb2H1uW5pFotiQI=;
+	b=l7mpgozvZZ72Ni09XbZIKIruUdVuzzFJvPJTszGyUlcHjp+gCFcJPuMnXmRMxkCERSKb
+	 Ta7vgPSs6RPJCmBeQeg9KG5BM8P4SRCRFOnWHHjhgl44hUCj7FTkeDsx2c2xrQOQjnpsr
+	 Q6A/Y1Yzxx5lQVswxqqNi7vt7t8lMcaWUUtOKj7OZti7Gcdmexhe/A/p6gh5uY/jZ7Ng9
+	 O2H2uR6PN2Ez8AuIwRdie/oCo6BV9S5Ldv/s7blcDGG8vy/893xrcuRzTEHwG0Lc04EYt
+	 ZtFEKtltWJ8nRqinXwgNHhaEUgewVSVpAdI0xkjSrAAX/0kAWZFKZKmjK39vpei08pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cP8dRkB3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqWOiPbf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1524D606A31D;
-	Thu, 17 Dec 2026 10:13:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D6D606A32F;
+	Thu, 17 Dec 2026 10:13:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cP8dRkB3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0F551F01565;
-	Thu, 17 Dec 2026 10:13:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqWOiPbf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67F7C1F00936;
+	Thu, 17 Dec 2026 10:13:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502424;
-	bh=KVFXjsrIHNdYY/BFN3j9CnVKwaDBvDAb2/1+o8HYiYM=;
+	s=k20260515; t=1797502427;
+	bh=s/HpI7ObjP8oiVhUmvEOuNXVI/ghVb2H1uW5pFotiQI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=cP8dRkB3M0bq5mhzAtxrGEQ+8pg8D274ExafVa8z0bewLL3jwtfE4Nssqj6AXx1bE
-	 US6shD6JGabDTNU3jJ4ArIUiJnrjnU84Ig2q8U1BSBgfqqwq8Zs0DTcbbejJPHlaA5
-	 1wO0SKj3sxs1AwHBT41EUiM4dUP0Fq7PBCd8SWtdPeGOP8CnnqVyXuN1LcqhQTRJPg
-	 wfwjC1lyw/12r51/4LRgvol8skX/dFkVNeWEYW+gVEygkSNp++d8fvBQy27fwV0oe9
-	 cqaQXVmya2tjgJm+OSpmUoby68hvAFaepauYaNqofP3TT6LN7OrH38IFH74GQKay7A
-	 3OcT7lcH4twSg==
+	b=DqWOiPbff7VTv4EO+LMSRnF4mQmf8X2ofIg8zrQViIRbAez2Dt41XHqgXWue+anvm
+	 92pyTClK642p9+5D3O0oF++VnwXZvQ8+ffU3fATkbSeU1lQhGMrWWUDptoWfxNBCMb
+	 jObGlrGMfXteTmQg0ksx3U4hL0tqdpFzlHfbjKspChws70TNa9yuOmKkCdAYXbMB3L
+	 phGatuQsJoXAzuIh5TEvdiWqry4MEP9PTk7timvM7Qmt/FBsDUoMANoKIQsaFPb3Ca
+	 j8GPQg+kwwr5pj3zM4T/BOj6+xjBRcyT+D59twczFMsEhbwUQunAKTg15W4WvC5N4z
+	 T+seyChjkN5GQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Thu, 17 Dec 2026 11:12:43 +0100
-Subject: [PATCH v2 09/12] fs: let ->fiemap() keep state across calls
+Date: Thu, 17 Dec 2026 11:12:44 +0100
+Subject: [PATCH v2 10/12] btrfs: keep the fiemap backref context across
+ calls
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-work-fiemap-kbuf-v2-9-2ee947d01c84@kernel.org>
+Message-Id: <20261217-work-fiemap-kbuf-v2-10-2ee947d01c84@kernel.org>
 References: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
 In-Reply-To: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
 To: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
@@ -65,133 +66,134 @@ Cc: Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
  ocfs2-devel@lists.linux.dev, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4395; i=brauner@kernel.org;
- h=from:subject:message-id; bh=ZoC13RmTF41VO/SCi8hZrFBaQo+RZk9ztQPrwVihf4U=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrI7W1Nh9KNPB5whcy8pABXOLgqCrJsGfQAFUVc
- RnBcAPaWFeJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayO1tQAKCRCOsFbVPuyx
- LQ6gEACg45sH2g02pBpKbJBYAWmY+YQzDV/GVJ2Sj3spo0eHusdeZbaUexEPkxmOYB1yz4UuWQf
- gDvan2yx7s36xlaTHGxYzdZv1O49qZCB7YUJ0jsvrwtYZW93AuS45B6kLY1Bg9Z0I5WUs+1S8oP
- jKMhxQ+OHAd8CNHap3Bn8h3XKTPhtwCUpTtAIV+ujI2uWoFpW33FtXHQ96MVkdcoeWfyGExlbUz
- rlUmh6jEFskb+LJY9UGtNxDr+n4GT/USGYHMYh6C3+Y05bjAgAokQZTx8k+gQx12lJ7h/MtV49n
- XNZEN+b8WIZJGACiR2mO4aRkkYAFAnqDeXEweTKxsFtVRLyU5LfkJm4z3nntz1JtdsshiX1NO6W
- ooRC56ymByiFIdf3jZr4ZxQGLV5JjijB/1LKEWBvek83NMVo4/yr5SAjjWUiRanX7o7CrjwRKT+
- 8IvlsfxhLimCyGpglLKRPyEklYt+3/0SIGwbvi4QT+aAW7sBCJHD4hQQuyApFbKUoLlABUWaTF3
- A1Ab1p8kaKFxhGkS/RtEnEdQ0kkBPTqqowh9mSmrL+6PpYL6mwGmdZ9+3lCL7Y676OAFCcS85uj
- 0WX+2h1uKK3dkfyUdWYYt+p15ctaVL9qrfe6CE5aIC2A+wrL6I62FzgfNKpAM2mB8VZ950D0IdU
- YmD81aCQ6FRMDSA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4172; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=0SCfO4o7QzYJghAh79EgSu3f4OC/0STAF8vpbk5SsOQ=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrI7W3Hz0xgdgeRpuUHJ7sge51BaRNMznlxutPj
+ 2UdBPgGsfuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayO1twAKCRCOsFbVPuyx
+ LdHYEACC13YtVzh6tZPYhdPJXov8xXnK5jE6NXvgOc2A1PvSElRKgt/WVdi+dN9tYRgd23cTf44
+ T2u/lEFlg/kK/KbxRLNxvkSz6AtvE2rDa/x/jKeTFbWg2SYcIL245FBsdstqlO6KcBRW1EoT6S2
+ 6KtvuZDqUu+tH/9gcBUzQdxROulwqvtuFUregGgx8R9xsH2gj14Pn2ZUMfao+SL14lpGSRF7GJy
+ qQvVqwI8sPy5/unYqavR8PDl4UB1jQ+K0053HHII71Uc36RW41GijTv4yF8wxbqCDA5/yiUXwUY
+ qOJeMztS02u/s3LOzIMgztO2ji9y1lTTZEn475fn7hDeYLdveXoPTQDfnq+Wt6fFRW2wadGpgDK
+ 5cA6nzHDsC+fzA07Rbv1hCFBJupGoYu4p2JyLKJBh5E90DZF8gF8icDUjwkfKojMCnYFe2s/HH4
+ 4IJTr7vCXPNHIxYoLNyNRat/Pc3f2wQFYLFxJLhtJLp6w0XW/MIQFtBKNvDst0C6iJ11zyBs057
+ 7RcwvgtNZo0RVgw384XLiif7h/bOgyqDct0CBEWbrxc54UUi1rUDCkRa8fQaw5YRyY+/ESQfQYc
+ mege9nuCqstURWwaJ90SUEBq/AQZznlvjwskZ5qDNVWkxapo8QpPR1xHJzSWC+lDEfpUY9ZoubJ
+ BW9oUityRWoklyw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-A request with a large extent array now calls ->fiemap() once for
-every 73 extents. So whatever a filesystem sets up in ->fiemap() is set
-up again for each call. For btrfs that's the cache it uses to figure out
-whether an extent is shared and that's expensive for a file that shares
-its extents with a snapshot.
+The VFS now calls ->fiemap() once for every 73 extents and we allocate a
+new struct btrfs_backref_share_check_ctx in each call. That context
+caches which tree blocks on the path to a leaf are shared. Without it
+the first extent of each call has to walk the backrefs up to the root
+again. Because of that mapping 100000 extents of a file that shares its
+extents with a snapshot takes 16% longer than on mainline.
 
-Add fi_private and fi_release to struct fiemap_extent_info. A filesystem
-can stash state for all calls of a request in fi_private and set
-fi_release to free it. fiemap_ioctl() calls fi_release after the last
-call. The filesystem's locks are dropped between two calls so the state
-must not rely on them.
-
-overlayfs calls into ->fiemap() of the underlying inode and after a copy
-up that can be a different inode in the next call. So release the state
-after each call there.
+Stash the context in fi_private and let the VFS free it after the last
+call. The cached tree blocks stay valid because a lookup checks them
+against the generation of the last snapshot and of the last dropped
+root. But the cached data extents don't. They're only valid as long as
+we hold the inode lock. Once that is dropped the extents can be
+reflinked, deduplicated or freed. So reset that part at the beginning of
+each call.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- Documentation/filesystems/fiemap.rst |  6 ++++++
- fs/ioctl.c                           |  2 ++
- fs/overlayfs/inode.c                 |  7 ++++++-
- include/linux/fiemap.h               | 15 +++++++++++++++
- 4 files changed, 29 insertions(+), 1 deletion(-)
+ fs/btrfs/backref.c | 10 ++++++++++
+ fs/btrfs/backref.h |  1 +
+ fs/btrfs/fiemap.c  | 31 +++++++++++++++++++++++++++++--
+ 3 files changed, 40 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/filesystems/fiemap.rst b/Documentation/filesystems/fiemap.rst
-index 77ee03ca5693..f06c9804e42d 100644
---- a/Documentation/filesystems/fiemap.rst
-+++ b/Documentation/filesystems/fiemap.rst
-@@ -228,3 +228,9 @@ error or reported an extent with FIEMAP_EXTENT_LAST, or the end of the
- last extent is outside of the requested range or at or past the maximum
- file size. FIEMAP_FLAG_SYNC and FIEMAP_FLAG_CACHE are only passed to
- the first call.
-+
-+A file system that wants to keep state across all calls of a request can
-+store it in fieinfo->fi_private and set fieinfo->fi_release.
-+fiemap_ioctl() calls fi_release with fi_private after the last call. The
-+file system's locks are dropped between two calls so the state must not
-+rely on them.
-diff --git a/fs/ioctl.c b/fs/ioctl.c
-index a374fd54326b..b4c3abd31d3f 100644
---- a/fs/ioctl.c
-+++ b/fs/ioctl.c
-@@ -314,6 +314,8 @@ int fiemap_ioctl(struct inode *inode, struct fiemap __user *ufiemap,
- 		flags &= ~(FIEMAP_FLAG_SYNC | FIEMAP_FLAG_CACHE);
- 	}
- 
-+	fiemap_release(&fieinfo);
-+
- 	if (copy_to_user(ufiemap, &fiemap, sizeof(fiemap)))
- 		error = -EFAULT;
- 
-diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-index f1c6df39d0ae..bd7ba0e25ff7 100644
---- a/fs/overlayfs/inode.c
-+++ b/fs/overlayfs/inode.c
-@@ -596,6 +596,7 @@ static int ovl_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
- 		      u64 start, u64 len)
- {
- 	struct inode *realinode = ovl_inode_realdata(inode);
-+	int ret;
- 
- 	if (!realinode)
- 		return -EIO;
-@@ -604,7 +605,11 @@ static int ovl_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
- 		return -EOPNOTSUPP;
- 
- 	with_ovl_creds(inode->i_sb)
--		return realinode->i_op->fiemap(realinode, fieinfo, start, len);
-+		ret = realinode->i_op->fiemap(realinode, fieinfo, start, len);
-+
-+	/* A copy up can change the real inode before the next call. */
-+	fiemap_release(fieinfo);
-+	return ret;
+diff --git a/fs/btrfs/backref.c b/fs/btrfs/backref.c
+index 9c93c0c0d6f5..ed2c074eaa07 100644
+--- a/fs/btrfs/backref.c
++++ b/fs/btrfs/backref.c
+@@ -1811,6 +1811,16 @@ struct btrfs_backref_share_check_ctx *btrfs_alloc_backref_share_check_ctx(void)
+ 	return ctx;
  }
  
- /*
-diff --git a/include/linux/fiemap.h b/include/linux/fiemap.h
-index b9044bd47a39..6f0004a7325c 100644
---- a/include/linux/fiemap.h
-+++ b/include/linux/fiemap.h
-@@ -11,14 +11,29 @@
-  * @fi_extents_mapped:	Number of mapped extents
-  * @fi_extents_max:	Size of fiemap_extent array
-  * @fi_extents_start:	Start of fiemap_extent array, a kernel buffer
-+ * @fi_private:		Filesystem state for all ->fiemap calls of one request,
-+ *			NULL in the first call
-+ * @fi_release:		Releases @fi_private after the last ->fiemap call of
-+ *			the request
-  */
- struct fiemap_extent_info {
- 	unsigned int fi_flags;
- 	unsigned int fi_extents_mapped;
- 	unsigned int fi_extents_max;
- 	struct fiemap_extent *fi_extents_start;
-+	void *fi_private;
-+	void (*fi_release)(void *private);
- };
- 
-+/* Release the state the filesystem stashed in @fi_private. */
-+static inline void fiemap_release(struct fiemap_extent_info *fieinfo)
++/*
++ * Forget the sharedness of the data extents checked so far. It's only valid
++ * as long as the caller holds the inode lock.
++ */
++void btrfs_reset_prev_extents_cache(struct btrfs_backref_share_check_ctx *ctx)
 +{
-+	if (fieinfo->fi_release)
-+		fieinfo->fi_release(fieinfo->fi_private);
-+	fieinfo->fi_private = NULL;
-+	fieinfo->fi_release = NULL;
++	memset(ctx->prev_extents_cache, 0, sizeof(ctx->prev_extents_cache));
++	ctx->prev_extents_cache_slot = 0;
 +}
 +
- int fiemap_prep(struct inode *inode, struct fiemap_extent_info *fieinfo,
- 		u64 start, u64 *len, u32 supported_flags);
- int fiemap_fill_next_extent(struct fiemap_extent_info *info, u64 logical,
+ void btrfs_free_backref_share_ctx(struct btrfs_backref_share_check_ctx *ctx)
+ {
+ 	if (!ctx)
+diff --git a/fs/btrfs/backref.h b/fs/btrfs/backref.h
+index 179791de6b19..4d6424bda1ee 100644
+--- a/fs/btrfs/backref.h
++++ b/fs/btrfs/backref.h
+@@ -212,6 +212,7 @@ struct btrfs_backref_share_check_ctx {
+ 
+ struct btrfs_backref_share_check_ctx *btrfs_alloc_backref_share_check_ctx(void);
+ void btrfs_free_backref_share_ctx(struct btrfs_backref_share_check_ctx *ctx);
++void btrfs_reset_prev_extents_cache(struct btrfs_backref_share_check_ctx *ctx);
+ 
+ int extent_from_logical(struct btrfs_fs_info *fs_info, u64 logical,
+ 			struct btrfs_path *path, struct btrfs_key *found_key,
+diff --git a/fs/btrfs/fiemap.c b/fs/btrfs/fiemap.c
+index e21242468ef4..476326505951 100644
+--- a/fs/btrfs/fiemap.c
++++ b/fs/btrfs/fiemap.c
+@@ -630,6 +630,34 @@ static int fiemap_find_last_extent_offset(struct btrfs_inode *inode,
+ 	return 0;
+ }
+ 
++static void btrfs_fiemap_release(void *private)
++{
++	btrfs_free_backref_share_ctx(private);
++}
++
++/*
++ * Keep the backref sharedness context across all calls of a fiemap request.
++ * The VFS frees it after the last call.
++ */
++static struct btrfs_backref_share_check_ctx *
++fiemap_backref_ctx(struct fiemap_extent_info *fieinfo)
++{
++	struct btrfs_backref_share_check_ctx *ctx = fieinfo->fi_private;
++
++	if (ctx) {
++		/* The inode lock was dropped since the last call. */
++		btrfs_reset_prev_extents_cache(ctx);
++		return ctx;
++	}
++
++	ctx = btrfs_alloc_backref_share_check_ctx();
++	if (ctx) {
++		fieinfo->fi_private = ctx;
++		fieinfo->fi_release = btrfs_fiemap_release;
++	}
++	return ctx;
++}
++
+ static int extent_fiemap(struct btrfs_inode *inode,
+ 			 struct fiemap_extent_info *fieinfo,
+ 			 u64 start, u64 len)
+@@ -651,7 +679,7 @@ static int extent_fiemap(struct btrfs_inode *inode,
+ 	cache.entries_size = PAGE_SIZE / sizeof(struct btrfs_fiemap_entry);
+ 	cache.entries = kmalloc_objs(struct btrfs_fiemap_entry,
+ 				     cache.entries_size);
+-	backref_ctx = btrfs_alloc_backref_share_check_ctx();
++	backref_ctx = fiemap_backref_ctx(fieinfo);
+ 	path = btrfs_alloc_path();
+ 	if (!cache.entries || !backref_ctx || !path) {
+ 		ret = -ENOMEM;
+@@ -885,7 +913,6 @@ static int extent_fiemap(struct btrfs_inode *inode,
+ out:
+ 	btrfs_free_extent_state(delalloc_cached_state);
+ 	kfree(cache.entries);
+-	btrfs_free_backref_share_ctx(backref_ctx);
+ 	return ret;
+ }
+ 
 
 -- 
 2.53.0
