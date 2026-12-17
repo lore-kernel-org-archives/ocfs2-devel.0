@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502406;
-	b=R05piArfq62lJBaoevydPE/tmoO3LChdRWEQiETUclUD2e7uzB5UxWs9xc/QztNMvbX9
-	 Z08o3lwQUzQZyBoUZnGXHVD6Fm0P5Hks0izhnJrtQ94eFjPCKByMi5vyJBqxzbHepL42q
-	 6s08kw3jS+VK1o6C5vIFgLx+cykFn8RlWjjcV/dryoaiRodod4DKksobwFAy0wvIwYK6Q
-	 6astC9AO3MW6JwlV//nCHt6+vO1ZkxuBin9FbK6T4zruHBaazeO2fDiaJNh4zCbePHzE7
-	 GnZoQTgDvOUhFCpy/HM7XcqnyP7L4rvhsrOaemZheEuCJkcFYhNDHeM+/Ydmuv1K8vA==
+	t=1797502408;
+	b=RhseKaFMlEpcclDdDN7cxhp4SPTwfTyXUcRlxtCZkoaHQivZW9GgmkmKnUAv4kXhc0SA
+	 RO/4JE04mC7M9tzBLC88WywXwLTOWWb0oTzgQ3Vmzw8qNaeJQOA/i1ZDjyMZ0ZaJPasmg
+	 VRps1Ac39h/miB50GfMGvYwCZSqTDD0xqNWMigl2Eu50Xuv3uX/ClPPy/GhXGH8mKlVNk
+	 jUsH4NELez0G+GOEp77EaRt9oWRA5vzL8UBdNfPtSfcCdE5HqnwFKZRhYhAjIT40y20pk
+	 YKoO2UfokbXJjpyjFrVKJK6ygSZvjCPhfE3fz4cPC6pcFkLFCBJ+b8cIcqWx5AeRNpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502408;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=l3/JgQEebCDFA7TYtKK2CLuM6TbZhpHQwscksfItbKA=;
-	b=QRt7Z54NtNaT4Q4t7Zy3Mc95pJXYuwWnR3DewuAkD02xU/GPlnN60XUxtp5v8tj2ulef
-	 ej1K/fRzZJQs/nxxLASlRCWgEgRaR1K8ftwnkHbAdtWrX3ZGLzrCgS/r0oijQQbU8ALox
-	 L/oYT+YV/9srbztmBP6PQlaiFEOtAT9yBYkIV5iVn9wk/lb1S8FzLjgXBamoS8w0FHqfx
-	 NtU1Rfq7U4uDmJ2AqKLrNwwhGAW4j/QfP+BEDJo/i56tGamD936fyEseqwQO3YpWfTned
-	 tjctescyyUpaJBYq/QexaDBdPQE2ZFsm7fKLvoGo+X/pzcjxKeReOfFKQ8vNsL77e6A==
+	bh=T7bbxI+mkMZpBN9wDVut3eeGw7tUrzKI37GpqVxK7WY=;
+	b=3DCdlNs9RVfl6y3AdzPJ8z/lBJFhEqAPmSNc7Mr6NniYhQk8xkvl71pWRA4XWogaM6tx
+	 3hz+AT8EGkfEoCyuEJ9a9d4kB42GlmbL2cRNzi5NOrmlq3d4ym3OJu+eZqQwTRXxL1Nst
+	 tXeTVk3Pgboa0Iq6w3gwRrDvTOXv2TV3HP5dGv3LecFqrjMrDrHnhwMxTLeF0s3fff8jx
+	 6cVAIoJzwU9LVQN6tVhXo/ww12LDJdLSBNwnRyNXO9nYB9/C3ZKCruaJV8PGSV8JabXZ1
+	 KMTc3I0CfbmCgQrwh+CyS0FeH6ucuOeW/n9eTjQBhEOVLCOufrgyHvFhHSDTZkU0Qhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BycAvYQW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rm1OnQ6u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52692606A32E;
-	Thu, 17 Dec 2026 10:13:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDAF2606A32E;
+	Thu, 17 Dec 2026 10:13:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BycAvYQW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDEEC1F01568;
-	Thu, 17 Dec 2026 10:13:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rm1OnQ6u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 763FC1F00936;
+	Thu, 17 Dec 2026 10:13:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502406;
-	bh=l3/JgQEebCDFA7TYtKK2CLuM6TbZhpHQwscksfItbKA=;
+	s=k20260515; t=1797502408;
+	bh=T7bbxI+mkMZpBN9wDVut3eeGw7tUrzKI37GpqVxK7WY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=BycAvYQWEaG7PJn1BxnvSw3SbTI5cSdE9K5i/DICiY/BnebAmravJW/EBYeMez+6B
-	 rCLy3SoH1jGLGTsV1+fOijLzPU5JLxcBwcDWS85knUcroWviMm9DJZ8A+gnkPAe/Ur
-	 AKRNSlMuY/oB9gvf/rKjnYV3CfGpkpSMyKajdT/tY3sQxkDA91NpjRFYcDfzKDH6WR
-	 WTwTEtIhp1k8oNMFb+dCXDyfVX3hH5IrFsGaSxgqYxBQkOvGPgZk1D5vWSiAOrsIF5
-	 88VqSocAZKS0gc6XoDKYtqtuas5pn6sf8CIj/Nncam0FEH7CCqRAdRztwn/3xbSckz
-	 MfFNmeV6a5d0Q==
+	b=Rm1OnQ6uefsVNP/eIv8ijsdLPSqPuRfPPx5kKrhj6owvgp2ruHOvpQvIh29VIFB88
+	 6Ge+dYjlEs5BzPhQvY83aWL9eikVoc+GQylBE+5ZEdGzJXHS9vmkcpkUq/VUXrAqA8
+	 UZ04Iy4FE1vm0FaM+FOREZDMENT8AYIyenApB9uHvIWH+jh1+vhW2Ru9t6SbcfcK+O
+	 JZTEey+H20IWEZALG9DvIBtcDZXQLQiB6hXb0E6bOO31ZBaSyAa3LWiDiAupZWCmm2
+	 39zfYvQmTE4uxwKZN7VsClfU5nT6UjwNKATcJTjSLeYeNeYq+WJPz9qzf2zJqDqtNQ
+	 l5bNb5GH6MkLA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Thu, 17 Dec 2026 11:12:36 +0100
-Subject: [PATCH v2 02/12] ext4: continue EXT4_IOC_GET_ES_CACHE after a gap
+Date: Thu, 17 Dec 2026 11:12:37 +0100
+Subject: [PATCH v2 03/12] f2fs: fix fiemap starting inside a compressed
+ cluster
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-work-fiemap-kbuf-v2-2-2ee947d01c84@kernel.org>
+Message-Id: <20261217-work-fiemap-kbuf-v2-3-2ee947d01c84@kernel.org>
 References: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
 In-Reply-To: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
 To: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
@@ -65,85 +66,75 @@ Cc: Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
  ocfs2-devel@lists.linux.dev, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2429; i=brauner@kernel.org;
- h=from:subject:message-id; bh=S+DPvfgQVTpzh3riYII23Mx4oa7mKlzKNiqLyd2ifr8=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrI7WpDXcE1S/mIBChORzYPlo8mODRMvLHeQDTI
- KRZDwMWTR+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayO1qQAKCRCOsFbVPuyx
- LauDEACZQvtJzh3JWJbH58UR6RVNMZWMrvPgYbasTSb+KbBJfBwBehYY/vM7URyw9nGtWQ9KAGm
- wxTco+8uCinY0bvCc36pyHM1pv7/UDuI5l+rwm8rTt4wbw1fUDWT07SAy+bDfK8IwBO133gnFU1
- T7WTxM+7dtMdDOZcswnyDiTvkAEf5OXGpkJXGqMVrNqs9J8CHEaQPmediP+pUvBy8Z6M4pPb8u9
- x088T6DxCi8jtQKxOFh/4W2itE46emVVgGTvS3xzbJbhVARcv1vGaVbOYbUhgCWz3OURuhEq7my
- 0vCqly1KWV3NLQrh8hZDV6ut+Gz7EQE2sbM0iHDuXK0c2hf3iae1U4wvO3x4i6HmXsWuJehlgQW
- qQ+PGDpFuibWgQjCf3sQLGabvx6lAD4An/kB45vZgSLE6C+uIy6MXer5o35xVJdFte5a7mHdhU9
- gvqudKMJ25WEfVUK68wkd8/kV0CHZGHGRc5gbqsgv2AyKd23SxU/hIqlA9LBEMEnLRUt2vVFAJI
- gXe4YaPcShDQcJt/PCe/8KbcG6yQuMSs+xclEUUT9/S/pHqX1WgFrWqVpfZkB7ptGGupBxRlYzo
- 6Y2fvDP+ZCQVrc5WbNB8nlRFqP0Dv+nZ/zmjjM6Rh8jg95eJPuDYchWKT5E7ZhJ+ExK6MDchDk3
- OaRHXT5J9sGYRLQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2045; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=VvnJ7XDXcfMmiMg96F+EnwcEk3jfeeJKsl18PoOLL9o=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrI7WrZh9TI3YrhCsxmf0PSrX4D3jGzxMpSCYY5
+ ueOsFgL9ISJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayO1qwAKCRCOsFbVPuyx
+ LeynEADe1NVIIlNaHw3cRpaUU9VpxDEQ/9hPQFaEfszuL6EsH3f8+p+K7JmawxYMIostD8lh+6y
+ a88aVSQJ6l+IVUCSfLw9UwrYjLUN/yW2mbdcITf8Z7SdUM83RlawNkTOm/zlRucFQaCqf0YYYZV
+ auweJIGVbQo/iVpYfwdHGr4tDhpr0kKPweksWkKKmomLxtfn58qFOeugDNDb/iVzRGlCEgA2D05
+ 2Oq0mXD/MlapXCGUCzYcWz7hAolHqb4VRWCJD1cF/CLmaCwpITAbVIEXitthJPt2WMi9wphhlB2
+ Hes+dSs3Sys3+d0Nvbs3YdWgGKWaFLP4xIZiF1ZrmfEs+uvqboKIXAelCajwvDZGYIP4FeJeHmx
+ huO68lbWkXkQBPrFT7Pv0TKXvc5XYnw5outruQWhNw8J02rJKRrg1RLardqjCvgM+eG7U5/jdfx
+ o+eY9CR8q+USrrbZpzCAt59fcb2nVT6mVGak1ckQ/2Pdthu8Qy0NyZhP8Csv5x0PIHHjGFq4m/v
+ y/wQ0bkBxrvZrAJVGfHnlmSJ41JpdtKQdDAeHHQIirTUAmxUj4EG6w4HOtZm57B4v8yLTzSPGNZ
+ 4jnoZcRCucO1n20tp2gT2JFuOp17W/Es+4KrZG9CnUohQkg7v6yQGEB/5MgePYcU4EtBYNc0bSc
+ ihm1qb9kp7DXuyA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-ext4_fill_es_cache_info() skips the gaps between cached extents but
-reports nothing if the block it starts at isn't cached. So callers such
-as filefrag -E that continue after the last extent they got never see
-anything after the first gap that follows the last extent of a call.
+f2fs_fiemap() can only map a compressed cluster from its first block. If
+the range starts inside a compressed cluster the blocks of the cluster
+are reported as regular extents without FIEMAP_EXTENT_ENCODED. Blocks
+that were already reported are reported again and the unused blocks of
+the cluster show up as unwritten extents at physical address 0. That
+can happen when the caller continues after the last extent it got like
+filefrag does.
 
-Let ext4_es_lookup_extent() also return the start of the next cached
-extent when the lookup misses and continue there. We do that under the
-same lock as the lookup so the walk can't go backwards even if the
-extent status tree changes concurrently.
+Fix this by starting at the first block of the cluster and skipping the
+extents of that cluster that end before the range. So a request that
+starts inside a compressed cluster gets the extents of the whole
+cluster. That's how btrfs and erofs report compressed extents as well.
 
-Fixes: bb5835edcdf8 ("ext4: add new ioctl EXT4_IOC_GET_ES_CACHE")
+Fixes: bf38fbad12b3 ("f2fs: support fiemap on compressed inode")
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/ext4/extents.c        | 9 +++++++--
- fs/ext4/extents_status.c | 7 +++++++
- 2 files changed, 14 insertions(+), 2 deletions(-)
+ fs/f2fs/data.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index b65b0261ee5c..5c086379c04d 100644
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -2251,8 +2251,13 @@ static int ext4_fill_es_cache_info(struct inode *inode,
- 	while (block <= end) {
- 		next = 0;
- 		flags = 0;
--		if (!ext4_es_lookup_extent(inode, block, &next, &es, NULL))
--			break;
-+		if (!ext4_es_lookup_extent(inode, block, &next, &es, NULL)) {
-+			/* Not cached so continue at the next cached extent. */
-+			if (!next)
-+				break;
-+			block = next;
-+			continue;
-+		}
- 		if (ext4_es_is_unwritten(&es))
- 			flags |= FIEMAP_EXTENT_UNWRITTEN;
- 		if (ext4_es_is_delayed(&es))
-diff --git a/fs/ext4/extents_status.c b/fs/ext4/extents_status.c
-index b7fb8502f9d4..0a5c0a806949 100644
---- a/fs/ext4/extents_status.c
-+++ b/fs/ext4/extents_status.c
-@@ -1087,6 +1087,9 @@ void ext4_es_cache_extent(struct inode *inode, ext4_lblk_t lblk,
-  *
-  * ext4_es_lookup_extent is called by ext4_map_blocks/ext4_da_map_blocks.
-  *
-+ * If @next_lblk isn't NULL it is set to the start of the first extent that
-+ * starts after @lblk or to 0 if there's none.
-+ *
-  * Return: 1 on found, 0 on not
-  */
- int ext4_es_lookup_extent(struct inode *inode, ext4_lblk_t lblk,
-@@ -1157,6 +1160,10 @@ int ext4_es_lookup_extent(struct inode *inode, ext4_lblk_t lblk,
- 			*pseq = EXT4_I(inode)->i_es_seq;
- 	} else {
- 		percpu_counter_inc(&stats->es_stats_cache_misses);
-+		if (next_lblk) {
-+			es1 = __es_tree_search(&tree->root, lblk);
-+			*next_lblk = es1 ? es1->es_lblk : 0;
-+		}
+diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+index 7c5aa95b7da8..b901dcbd59c7 100644
+--- a/fs/f2fs/data.c
++++ b/fs/f2fs/data.c
+@@ -2321,6 +2321,17 @@ int f2fs_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+ 
+ 	start_blk = F2FS_BYTES_TO_BLK(sbi, start);
+ 	last_blk = F2FS_BYTES_TO_BLK(sbi, start + len - 1);
++
++	/* A compressed cluster can only be mapped from its first block. */
++	if (f2fs_compressed_file(inode) &&
++	    !IS_ALIGNED(start_blk, cluster_size)) {
++		ret = f2fs_is_compressed_cluster(inode, start_blk);
++		if (ret < 0)
++			goto out;
++		if (ret)
++			start_blk = round_down(start_blk, cluster_size);
++	}
++
+ 	blk_len = last_blk - start_blk + 1;
+ 	max_len = F2FS_BYTES_TO_BLK(sbi, maxbytes) - start_blk;
+ 
+@@ -2369,6 +2380,10 @@ int f2fs_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+ 		goto skip_fill;
  	}
  
- 	read_unlock(&EXT4_I(inode)->i_es_lock);
++	/* Skip extents of the first cluster that end before the range. */
++	if (size && logical + size <= start)
++		size = 0;
++
+ 	if (size) {
+ 		flags |= FIEMAP_EXTENT_MERGED;
+ 		if (IS_ENCRYPTED(inode))
 
 -- 
 2.53.0
