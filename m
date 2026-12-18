@@ -1,56 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584137;
-	b=5kpePeQkoUovzYiIGg3tVKk6jGTrCAExsNjDLk5yLn6ti4XowazBa1U3bs6e2wUTXaat
-	 0wz3eq33DjpCvJTAd0T1viYhICKOsUQbHHAagsY8xNZW317qftGRD+gjSfV3HDGwOTQAs
-	 7d5fdxtFBvT9W5SiN8l/QC/1ZXz37XC+dI82LwDeVMpuidhmb6K18zOSP5aHt2enDV95V
-	 ooTwhjvjd+am8G8a/8yxVKgZ7P3edmwQR1FrBtWGyQpZ91yedtBiJYC/8BKzeLcfI405N
-	 ho+2CDFpN0YSz2knKer20/73A4Y3n5FL83wajjheVTTz0vaNlAoTwmAze3Tee8iYUUQ==
+	t=1797587800;
+	b=SgzK+Q7RDIPNI2OPdFy0XexU/DlPHFHdeCczur8YqBFomx87iegy77JHKNvqzHFagPMS
+	 jqMQFvttK9sk1ToldDIG1kMPyDSaE1LI7/hpCNgSvIKtV3ZMItiRZ8+QLmZYXLRfWWolc
+	 CIfHuPOdPKe+12TNj47Fq36eu3S9xNCjBk9uiv9zJqXY5PK0Qj+7gitZK4FCdWzTJdP14
+	 TyiIIzX2FP/7BMMbZKulyL+pcHZxl4yYPV8kc4J78Bz9n/pEM0UYX3Jz5EIyOm35xfwhG
+	 /vTeXDd9E49fVYCnYJbcP+jdzUudU+98/+HvWdTBSt9MZMOKvUw/YuIWsrco3tCZkJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584137;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uYbYWMDdeI0v3lTc2PH9dMAvpd2YJAO/cL/Jp1JUFPY=;
-	b=wu03lXRxsDF1fZdgRm+SxATI0ssko/FVeu5AhWJ1uRdDelc0nagy3ZjLsG9Ni5JiWadR
-	 Vod7/e6E1chYXMYHA5WOxu2nROsV+eWell/JQj91MxuAns3rLpv0LrD6Z8gP9lc5TCHQG
-	 RCnfl4ogXMtgZe4rVJ3js1VlsGcduhDZ+z7PKKib9RAJI+Xto+qFOrKph16ihL5s7zyRg
-	 8LoX2R78emJTKHrE+r4TisJqjI0O5g4S9BmcK9vS2gu4PpBHUnkw7B38Wj5EQr2ooJ/yw
-	 9xEzO6fwZCPnaH/IErHsIm79AjPzMWH0IvjqvZHwE4NNXKQke8ISkDrD/gv4B26pmjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587800;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=2mwCRHHwJawJCDlRzr5oqX6x1hZ5UTvopVtXnTLM1n4=;
+	b=inIEyoUPV/4wH2jywtOjaf3+LQa8tXfWtEGLoYeYtLjIdSw/qP49Ta5bZcNQhv15S5FH
+	 DsVq9gx1ai8wKxKlOQqKJM2zMYPzMJkt13xuJoNv+T9EaKfwd+qKTfrvqscmyxR2TtCqB
+	 CqW8wzO0u+PGA8kLD2uJbmXJRvJLcO7fCxs90PGss8YLg1350iaO0lYZX/WuE7d0oi862
+	 XaPulkTkZwAbrSG0yHczSZV+neN0jc+S0e5zSoijvxknG9QHYGEcIbN/fUoPE6IeBXvn2
+	 XFVsCYE4EGSg0UOxyQ81QjumpAMt3DLO7oXWuxSpLiZrh5Bgg7DABA5sXyTcBxQ3jww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5ripZy+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=KYKmBraZ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6u0jP5+X;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=KYKmBraZ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6u0jP5+X;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD5F1606A32E
-	for <ocfs2-devel@lists.linux.dev>; Fri, 18 Dec 2026 08:55:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6737606A334;
+	Fri, 18 Dec 2026 09:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6737606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5ripZy+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AC5F1F000E4;
-	Fri, 18 Dec 2026 08:55:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584137;
-	bh=uYbYWMDdeI0v3lTc2PH9dMAvpd2YJAO/cL/Jp1JUFPY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z5ripZy+1YrVDqCTo7LxPMzgedqu6gpdCJH8GpPCM4JsxkJpQKEcDehBlnd1yHeMk
-	 ZCDd24Tm6cbmkuTtq1lE7dwY3q+xlTihBGIiemdQXQ5Uhugu/LYh0+J3fRltqIA3Q6
-	 ClE4jjjorEhKv97CRHFbwh9ZiAxhwk9m+nYXUNtG4qKPmbrkUSd5k3OC5Wi4TsnrHR
-	 k9ZKS2s+aW4+9MiFNynsxVSCq4PqdKg+/MX5ELp3aMvLWkrD7ZX4VXAbm5RpEiSqGw
-	 eqwEC9/mavU2FIHyDU9RLqBc56CnD4ZSk16eoNGnK0NSmoowr4PBwNMBJJB/AG92cT
-	 X3rhTOLCD7CGA==
-Message-ID: <sashiko-outbox-277069@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 00/12] Sashiko inspired OCFS2 fixes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Siddh Raman Pant" <siddh.raman.pant@oracle.com>
-Cc: ocfs2-devel@lists.linux.dev, "Mark Fasheh" <mark@fasheh.com>, "Joel
- Becker" <jlbec@evilplan.org>, "Joseph Qi" <joseph.qi@linux.alibaba.com>
-In-Reply-To: <cover.1797582668.git.siddh.raman.pant@oracle.com>
-References: <cover.1797582668.git.siddh.raman.pant@oracle.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=KYKmBraZ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6u0jP5+X;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=KYKmBraZ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6u0jP5+X
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 8E8861F460;
+	Fri, 18 Dec 2026 09:56:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797587796; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2mwCRHHwJawJCDlRzr5oqX6x1hZ5UTvopVtXnTLM1n4=;
+	b=KYKmBraZ35+4WAqiF6iqtnYPEdt+6QUAehgNqG+oCQ+/UO19ZvDn+TKP22N+/i2tW12ZTD
+	jAGTojg9eZ4swDLtCO46jlz8fDWOkTW1Cw8reSET/Ya9Xpw83sdqqj538d0mfHKU2XTsuf
+	ieYiTAIzksdUgR1+n9woW9wkyLJlEYE=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797587796;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2mwCRHHwJawJCDlRzr5oqX6x1hZ5UTvopVtXnTLM1n4=;
+	b=6u0jP5+XINgO3zcVh6RARTjHqBW6XxCkA/q7PUUX6gJBmEatcjPwv5jERf0ZO4j5er2O8b
+	83B4dkFPa7HLcUDw==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=KYKmBraZ;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=6u0jP5+X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797587796; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2mwCRHHwJawJCDlRzr5oqX6x1hZ5UTvopVtXnTLM1n4=;
+	b=KYKmBraZ35+4WAqiF6iqtnYPEdt+6QUAehgNqG+oCQ+/UO19ZvDn+TKP22N+/i2tW12ZTD
+	jAGTojg9eZ4swDLtCO46jlz8fDWOkTW1Cw8reSET/Ya9Xpw83sdqqj538d0mfHKU2XTsuf
+	ieYiTAIzksdUgR1+n9woW9wkyLJlEYE=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797587796;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2mwCRHHwJawJCDlRzr5oqX6x1hZ5UTvopVtXnTLM1n4=;
+	b=6u0jP5+XINgO3zcVh6RARTjHqBW6XxCkA/q7PUUX6gJBmEatcjPwv5jERf0ZO4j5er2O8b
+	83B4dkFPa7HLcUDw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 84FC11348F;
+	Fri, 18 Dec 2026 09:56:36 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id W1IxH1QDJWsHbAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 09:56:36 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 1A4821921FD; Fri, 18 Dec 2026 10:56:36 +0100 (CET)
+Date: Fri, 18 Dec 2026 10:56:36 +0100
+From: Jan Kara <jack@suse.cz>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
+	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, 
+	Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, ocfs2-devel@lists.linux.dev
+Subject: Re: [PATCH v2 02/12] ext4: continue EXT4_IOC_GET_ES_CACHE after a gap
+Message-ID: <ujkyclojmvbzm5ywxjclix5av7ufceixvxzb4mb2pk6xeoed7o@lt5qp2tpuava>
+References: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
+ <20261217-work-fiemap-kbuf-v2-2-2ee947d01c84@kernel.org>
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -60,10 +114,76 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 08:55:36 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-work-fiemap-kbuf-v2-2-2ee947d01c84@kernel.org>
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.cz:dkim,suse.com:email];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_TLS_LAST(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[11];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.cz:dkim]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 8E8861F460
+X-Spam-Flag: NO
 
-Sashiko has reviewed this 12-patch series and found no issues.
+On Thu 17-12-26 11:12:36, Christian Brauner wrote:
+> ext4_fill_es_cache_info() skips the gaps between cached extents but
+> reports nothing if the block it starts at isn't cached. So callers such
+> as filefrag -E that continue after the last extent they got never see
+> anything after the first gap that follows the last extent of a call.
+> 
+> Let ext4_es_lookup_extent() also return the start of the next cached
+> extent when the lookup misses and continue there. We do that under the
+> same lock as the lookup so the walk can't go backwards even if the
+> extent status tree changes concurrently.
+> 
+> Fixes: bb5835edcdf8 ("ext4: add new ioctl EXT4_IOC_GET_ES_CACHE")
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797582668.gi=
-t.siddh.raman.pant@oracle.com
+...
+
+> @@ -1157,6 +1160,10 @@ int ext4_es_lookup_extent(struct inode *inode, ext4_lblk_t lblk,
+>  			*pseq = EXT4_I(inode)->i_es_seq;
+>  	} else {
+>  		percpu_counter_inc(&stats->es_stats_cache_misses);
+> +		if (next_lblk) {
+> +			es1 = __es_tree_search(&tree->root, lblk);
+> +			*next_lblk = es1 ? es1->es_lblk : 0;
+> +		}
+>  	}
+
+This will end up walking the tree twice if the block isn't found in the
+tree. I'd just use __es_tree_search() for the lookup in
+ext4_es_lookup_extent() (which nicely deduplicates the code) and then you
+don't have to lookup for the second time just to fill in next_lblk...
+
+								Honza
+
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
