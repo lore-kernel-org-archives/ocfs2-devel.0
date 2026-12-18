@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797578345;
-	b=rS1KhMZMWJcyG/a1K26/jOfiYjXMB1gkhXxmvDmF3N90CumAGHKjEbbyqH+blecoaAp0
-	 YWs4b9VgFtK00V7X8uozPdRUUg11VSGY2UzT5FWMnWKpgwm7oIl6nLEx3J7zcvXlRhYoq
-	 XK0k0+YzOaZdQ52lnQ8ncn5MGNjfaO1R1G1XEXuLv0IvbyANHLjgXEz9IeXdQyOxI90l5
-	 8ywqMlrY+OljrSOviICIji5wXo8/QLYfe4DXeOpoKr9XErxCJVmRWJLPJfhc16TuTZKMT
-	 yNrb29r5F0KQWGQO4jvwQ8t2KBnfhy+fHwxfrXOWca4OL2DCT/dPkXAao2QBqeaeU8g==
+	t=1797578351;
+	b=B7h0EOcIj3yyKmPo87JLFs3SHuJ31JJGOsUwaSZyKEQLRFyA8N6kwBSnf0ZDgONRes7F
+	 iHx8qTZ3VQoQU8t5+E8Xfh9hL/aErFS0cvXiB6EKHzM6wiqYkVvA7zmqJ702iTu2BBtgq
+	 4jBrTND4lX4jCAUAacfsX7jo88RvMxL8QGJY1e7b6K92vkzDAQLD3zy/IRxHDph80tdDn
+	 iH/0H0J2ik7t9HpFPRJGM4GwjO35TXzRvnsZuIa8TmVXmY3Ov6sIxefVgj92cQkMY7dS6
+	 FHVT9/1NNcl1n4MOty7Y1J8pzueVCQwaYSzuLiTr5mWTWMknuUR/+gv7cgN63Pk+59Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578351;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
@@ -29,97 +29,96 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID;
-	bh=EJ2Rol9eND8dftXWf2ZegRyabSTdIXRxzbAjLA5QEh0=;
-	b=jwz4jGjAjA9eoY/cqmV24ipJpU0quhKY2yhvScgmqAzKD+SZdg4Ecr/cmmH4XOtS8pVZ
-	 pHj25ZUlVk54HzEepTvj80DVvRnhAmF88gSmmd5TgD+7otLv5sH9LY2fth5wDPUPKdqMo
-	 PnskZ+/My/mQy1lN1m0/tPve5ZrU2eewdJHq5cc1jFKEm2bZsTC3rMUH54g0nx6LXCdD7
-	 ZYDx9Q81hVRBRNpYGRlerU3bcu5hSoV6pNXtf1n03dtRYVlc4ky3nrA0GsUe/zh8vXvm+
-	 K/G/UPuQNoVuKkQcUe99DYXr/2chMAjKb23rsUXwS+o6jCxUBuZwSDXaWb+lPuruzVA==
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis;
+	bh=6uwHYcBadIYCitk5TrAtRViXwcZVywQxExa6Fc+R3XU=;
+	b=qCtz+F0c2XkVFBnPDPv/LDcMQMbjFirU5T5buhPzqcn/dupAEo4ZciTrMU3xMxCN5Ecu
+	 W6WFTbr51EyXAdkfwTFKp7rvy2LRmj2NAXwmzKLaXGteVMMYFUoJloARec0/yimVrQILx
+	 wcGSlHknCznq32aGPZ0uw/xVNJvgOSlMqzcK4i7YQ5LHnmBHBwskOzWtERz2/uWIsvbq6
+	 MQIfnE1Qg8Wgd75RYe9XnpcATsox3ZQdG0Jmj2N7kNjiIvS2STl/iVWzN84K/4TC/UFkh
+	 YZEECNua3i/rcUXa/PZ/JZBom3fzB2rburorRBCckp/AM1nyYoqgBWdCD6sFjvPWLYQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oracle.com;
 	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=SaD1L9Ze;
-	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=X2k7IO6I;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=h2arEHJh;
+	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=iu9n0cTN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
 Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE054606A32E
-	for <ocfs2-devel@lists.linux.dev>; Fri, 18 Dec 2026 07:19:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE054606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A99EC606A32D
+	for <ocfs2-devel@lists.linux.dev>; Fri, 18 Dec 2026 07:19:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A99EC606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=SaD1L9Ze;
-	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=X2k7IO6I
-Received: from pps.filterd (m0246631.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHKdXcL2207348;
-	Fri, 18 Dec 2026 07:18:56 GMT
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=h2arEHJh;
+	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=iu9n0cTN
+Received: from pps.filterd (m0333520.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHKW8lL1467965;
+	Fri, 18 Dec 2026 07:19:01 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	corp-2026-11-19; bh=EJ2Rol9eND8dftXWf2ZegRyabSTdIXRxzbAjLA5QEh0=; b=
-	SaD1L9ZezzkngKg1/KJR8urpjMhSr9dUg07s6H1H+5pXNsEyxXA4laLsDMj3nvBv
-	8iys+q7HJDf4MlvtEEZmtXZpaFSryTNdKHudsqc3dr5NxG1bGCXSL+J+ncqZI1L8
-	TgGV7fsUEUxFdNmTnV2nHABYr1hoELq4xtxP9IuN4rtMIFYV9ovFvLdohQuo9Viw
-	vmxvftMHhclieKY7cCl47odCdcqe9ZCSrDXoHmwTGb8Piv0cMBP1fYZlYFvVSo3J
-	g/idBeQYUd+osN/EMnnIpC9b0TepuCDwteV+TzcqAFj6q1bGAbiqGZrr0S++Zly4
-	Ls/pwailY3brV68dPzJYfg==
-Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jgyhask52-1
+	corp-2026-11-19; bh=6uwHYcBadIYCitk5TrAtRViXwcZVywQxExa6Fc+R3XU=; b=
+	h2arEHJh5nt4dubdNgpf41w0KWL+S2CXewQg2AEjU6aTzTi3WCdIUCNLAIlSp6fc
+	0q+iJTKL6/8dU+eTsbwLgE6ev5u7mHfDAF7kiO+JOPGkj96bL9Z/hUS7KzM3Az3A
+	szkxFgpKE840yfIUg7xV0gHYeEt3c72Jcp/KJJEcJNrvm8UtIb6YXeIPirIC+GJZ
+	stW4zvawaTcE8rdsdtC8xXmDU6ltnlEBYiQ7/F0ZCfWzJRqruQ0ad84Vi/rwQdx+
+	TPvAFITeS3PWKO8X4kfnbEriaskmkQB5QbO7ElAHGiAwDYdS6c0IczYOXJHXhBzJ
+	qKRfF9CicjKvc5OdHEW8gw==
+Received: from iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (iadpaimrmta03.appoci.oracle.com [130.35.103.27])
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jgyeuhq6j-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 07:18:55 +0000 (GMT)
-Received: from pps.filterd (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
-	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI6waio662202;
-	Fri, 18 Dec 2026 07:18:55 GMT
-Received: from ph0pr06cu001.outbound.protection.outlook.com (mail-westus3azon11011026.outbound.protection.outlook.com [40.107.208.26])
-	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4jn01kgke8-1
+	Fri, 18 Dec 2026 07:19:01 +0000 (GMT)
+Received: from pps.filterd (iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+	by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI5jAR62552845;
+	Fri, 18 Dec 2026 07:19:00 GMT
+Received: from sa9pr02cu001.outbound.protection.outlook.com (mail-southcentralusazon11013041.outbound.protection.outlook.com [40.93.196.41])
+	by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id 4jmxy72h0s-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
-	Fri, 18 Dec 2026 07:18:55 +0000 (GMT)
+	Fri, 18 Dec 2026 07:19:00 +0000 (GMT)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=F/acfr1R0xfKb0NEOAHq3F85f5GrfzjlyyiJ0JlNZUpAXZBneneEfrjoQhY+iYcOTp16RB5WUqH9KtN51/LMs52+icV6B+hDgrTh+o+hRiNAc9DenL3SOYgprZQ9lGoVXnMKWC3I81UfALrPK0SripyZgO9KzBH/IW0/H32VM6Vzydx0H3z93X28/Fqx5sBVPLwqkRRY4+NgU+31QPD70ELwjAt2A4P4bkhrXQG6BShPvo2nyfAFFySs55Umct+WdjJ8RKvCTmH3Wmspu3EnCzR9qQdcaSW1x7juHSQEj7smEDlkBO+H492VC0+4EX7SY2y3KgDHmphOFrqcua5peg==
+ b=FDDqzXavGh7Q9euPDRTmwRWV7KXFfM1PtvExuQJ6P3506+MP7wRG90HGNdSR3ecceQOF4BIcKXsnBVzTj6PBUKuAEI6TtlJdmSCEpK+xHP2RGzr3dBS1VBbZmLSlSqiN6ai8nTfk0lsA89bhZhX4Qu1S58nA1MnMWzM/GTMke5QQZ72lAbx5Q9z/6tEywBJTdLLB04on4+AkED9gmhG1p5hSrjIx4shl9TEi6x52cbYFfeb1BpCTCpbpqi3a9ajG57Y6zDe5yyWLt3hJkCVfYza/JvN2rlQPqFZPQEXohIYhqm9WuAlcp1dO9VCRPsivM26DOucmeJ30Pne7TbW0Hg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EJ2Rol9eND8dftXWf2ZegRyabSTdIXRxzbAjLA5QEh0=;
- b=pqB6U9uYoui2ouZngrwsmHohECEQ/jD5alOYru9N+9nuQ8rRfmxRlDALRm4KN3hOABIIf+GCDDaeA4HWXYK9HCOa6EVJipyWEhdqiJm2UZg2B/MvZwV//hLk8x9K1hxtg2aAbe9DYye3TyRHIKNo3YXb7OFzUF9BdJABfxFM4SrH/GTgbj8jNfBb+m7BpcgQKES5wF0buwNK+/rSx3KPl1CTfjKvY30Xxm9uyuT+xroCqt3kYVJKpQ4S7jnKYxbvMpi9rQetGISpkpC5M+8nSiBBZTg21iwCUhj56Z6Jdx8GIb8H0KCp/Xu9MfsroB1L9NxLet+v5NhZD+mkVwbwKg==
+ bh=6uwHYcBadIYCitk5TrAtRViXwcZVywQxExa6Fc+R3XU=;
+ b=KvTyfjLGaohySP8Yr2wKQVXkJ43VG+WLKkmJUYP4lfhsbsAS/6DrgJX07iMwYH2Txn5C7cboj9dgO3idatzscj33kKuIUsqmzR4c34AWj02Du5RJi4/8EinxmMp7VqLYhxp7yZyXOkJPHtxtWOr9VQsDTQ0kDKgCFLRfFXRcElmURe6vVivNQtwXgvzmZ9c5iXSfUu7XdquirwWaw7xtE7n6ayDsCo9nXjmfuG+0ZkA574zSQZ/H76AgvpMJWQHUZGC5SYLGdo9bD3yKmQNk/IsCocWqfK7svGxleU5m1A9ry+Vx/NxBqqRgZY7n4J6PD/GkvB9olioXL4iDfn1RoA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=EJ2Rol9eND8dftXWf2ZegRyabSTdIXRxzbAjLA5QEh0=;
- b=X2k7IO6IPD5TngR4mzzaYv+mfqxihbMPH5WLo0LRVub2LT8723Wx4hTC52P9ee9T0vorr+/RvluS+Bd4WOjmbEfmnxH/pY6obaDxUITx2GgFUsTqdqnoCTpQTX43V2uiOsAdq55v1Z/KBPEUA1ZHYUMOVYMc/jYHHX1tSGeG+6Y=
+ bh=6uwHYcBadIYCitk5TrAtRViXwcZVywQxExa6Fc+R3XU=;
+ b=iu9n0cTN6SP2WDbLzqQudjoM+ffG6+PGWwO4TMGTNLMNnymTbAeffBBdKTEALOxX+b78Z1Q3vz/6skwj63mTvzLKkGsGkRYtTB327frgHXaRAHe946HEc94FVq/tavNmJSwwtBWFmXczqcK3j8LBVdfqjXkmVyU5UER71Cza5bU=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oracle.com;
 Received: from DM4PR10MB7505.namprd10.prod.outlook.com (2603:10b6:8:18a::7) by
- LV3PR10MB8156.namprd10.prod.outlook.com (2603:10b6:408:285::9) with Microsoft
+ CO1PR10MB4483.namprd10.prod.outlook.com (2603:10b6:303:98::13) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.18; Fri, 18 Dec 2026 07:18:52 +0000
+ 15.21.731.9; Fri, 18 Dec 2026 07:18:58 +0000
 Received: from DM4PR10MB7505.namprd10.prod.outlook.com
  ([fe80::f14:5389:d117:967c]) by DM4PR10MB7505.namprd10.prod.outlook.com
  ([fe80::f14:5389:d117:967c%6]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 07:18:52 +0000
+ 07:18:57 +0000
 From: Siddh Raman Pant <siddh.raman.pant@oracle.com>
 To: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
         Joseph Qi <joseph.qi@linux.alibaba.com>,
         Heming Zhao <heming.zhao@suse.com>
 Cc: ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: [PATCH v7 11/12] ocfs2: exclude holes from the xattr bucket's name/value length
-Date: Fri, 18 Dec 2026 12:47:31 +0530
-Message-ID: <77982d93b44c37e06a027664a0c5d21e2578b1d2.1797578129.git.siddh.raman.pant@oracle.com>
+Subject: [PATCH v7 12/12] ocfs2: use the bucket accessor when restoring xattr search
+Date: Fri, 18 Dec 2026 12:47:32 +0530
+Message-ID: <e53b2626c63a6a00b1d56cc3aba8af42b7fb0303.1797578129.git.siddh.raman.pant@oracle.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797578129.git.siddh.raman.pant@oracle.com>
 References: <cover.1797578129.git.siddh.raman.pant@oracle.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SI2PR02CA0033.apcprd02.prod.outlook.com
- (2603:1096:4:195::20) To DM4PR10MB7505.namprd10.prod.outlook.com
+X-ClientProxiedBy: SI2PR02CA0035.apcprd02.prod.outlook.com
+ (2603:1096:4:195::22) To DM4PR10MB7505.namprd10.prod.outlook.com
  (2603:10b6:8:18a::7)
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
@@ -131,159 +130,163 @@ List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR10MB7505:EE_|LV3PR10MB8156:EE_
-X-MS-Office365-Filtering-Correlation-Id: de94ae58-b8ad-466c-7276-08df5cd72b72
+X-MS-TrafficTypeDiagnostic: DM4PR10MB7505:EE_|CO1PR10MB4483:EE_
+X-MS-Office365-Filtering-Correlation-Id: 519176b8-9652-4d80-dab9-08df5cd72df6
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|23010399003|366016|1800799024|376014|56012099006|18002099003|22082099003|261026135527099003|261028144727099003|261026140227099003|261009223027099003|261022075727099003|261021130227099003|261021135927099003|261022113327099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261021133027099003|261026121527099003|261022115727099003|261026130827099003|10067099003;
+	BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|10070799003|56012099006|22082099003|18002099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003|261102123227099003|261026140227099003|261026121527099003|261009223027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	K84OkP44Z548FA1KghaSWLfDIiwE1OgmMmvvMGp6VjTUMliZgivpSiiIll0kDaQNzQ0PI7qbdbq5QQgNcf3p5OitTCUd4mIZQ+fDDlq41hv2+CIVkHqeIC2TmVLsgRgPvi+NX+XJB1Wsoto49ZS4s9GkaFGQU5qMoxKBE8qIrFGTw4y2dWsbos2J4OPGjo2Pd9kzAdGMxrPYr6Iv/ANi1flScUG5YEGDHCCDkYCgFJCFQhLP4njiNes65GfwQ2ZC9Rljz6IXmMJXtlKroqLyY6QLyPlsLeWMetkQnro/o5iykbuzDyrmPPbZeaij8wpuuaaj3HuU4tlVtGrQNMLO6PRnyjsTG7GkwLWlKFWaN2FvNPmmWuhwnfKI2REOgYjk6qrPYP6SouEgO2tGQmgVMC/xxNC+3A06xmgtVCyq4t4paQddXl2yt6SXfz6HIR2V4rAKVJlWqPJMccDln6bCNcXSJxKCgRovNFJX0ed8ddqqN0KOlgRy1sVw93ng9pLzKSos9YIIQUo2x1ftHF2n3HFjxUtVfl6Q3ls03IXfcqls8ZiaFQGpl4Vf+dRkeeo4/2Q8NXT9AjSTNWiQB6U3aXgfLL9pr7oeJZyNeiv0tumkW6fknMzQKRDq2MuYeM6A0TJXYzqF9ffTpSRuDJVNqetaIEeo0uRoJ1nr7zAwndQ=
+	3dt5e/S94VOhSg7blVmXu92tNvecEwgkkiijaMT66rvImGpr2pPt7xwIut7msGpa+8RZVzOpojcB6tiELQQZFby5HmkJu0MnFqSdfEv8vfIODW4Nrpuc98c1KFjubsK93FyTIegds0i+Is/Yimxh8Inl1OzdHXsnsiDriT98H/s91Zwhwm9QYyeYXClR/FXRtiZyeQZgaBNZV4dLdR15kmtHP5ALQ3dtzLSZv1Y1h9o7+YNDHw67iQyafvXHvq/33GYYt9JnOJDlZkfNazE7qdWEvBNsdbbx1X3s6xn4AbRWr/o/4i3sG9haLwK1sm6J1Nsy3+iYWFou2JWVP/cm++6FNdmTCYeJ2uICOyha2lz4BeEYmehHFLiHYEHGygQOtxIyZ7lzbuI92OafF3R7rkEl3ncOw/+esE8qlaH5TyhX/hi/9KMjc+9hjmpfQF8Z6W2tGrvHR5OGTM7zz3I830Bh5IK0dDhUMYxIlgHduOtedg+jf39s81VS6rQWc44pptvMPBW2TZcLBv0jGjoUscPyau6Wvj7dqmttPrb/leZiJqSj04FKEv6V78jOmcUbDgU1nTVLLkqgdeP+DxF0JOuxgiMDQ+N8H7XbX2HD8M+OYmBe+LWxH1C1tbEHRo+dRs3TePz3cazaSecaM36Dp09xdv2hZHlHU9/LOtnYkvM=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR10MB7505.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(366016)(1800799024)(376014)(56012099006)(18002099003)(22082099003)(261026135527099003)(261028144727099003)(261026140227099003)(261009223027099003)(261022075727099003)(261021130227099003)(261021135927099003)(261022113327099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261021133027099003)(261026121527099003)(261022115727099003)(261026130827099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR10MB7505.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(10070799003)(56012099006)(22082099003)(18002099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261026140227099003)(261026121527099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?kdFBI10eY23rbJSjqXRSk4nGH+Do8QaVOg712Psa4Id3FPZOb6lgZJ3CkLRv?=
- =?us-ascii?Q?pTkvEwJHWtQNOWmRWUue/hoQX6hUsDFEMw3R5rk08kCLflJaiRPq7tGK2eUK?=
- =?us-ascii?Q?jkTv5KkV0xT84lcZC8MLM+F325nc5DR9eFEjfHJc0VqNlUwmLwJrL0q1/ek5?=
- =?us-ascii?Q?jY/gKDCOr37f2Bleor/ECSpR7YwRn+MvF6HpxHbX/jQ+e7spYJRGqeaiBvYw?=
- =?us-ascii?Q?hgWKYdtEHGHXB5iKmMVCG5Ca8KORnKiYq28KyM0PkvXUC2OE/lzHXPx03GGU?=
- =?us-ascii?Q?IgZfbKvF3YNShoSZA0w7krDSJLAwGLxDURTN2b2ti0EXni5cIcYmfKrHi5Lv?=
- =?us-ascii?Q?gFDpJr8OXw1GcFWj07c40erS3ItQgbDOdN54EmTx/7JvLbmsEoPreVLtRcvk?=
- =?us-ascii?Q?mPhvsnkThAajdBJR0teQ4NTtRUD46uCPP/gCV9jYaMGIEgwQ/qMXnXrK/cU0?=
- =?us-ascii?Q?BBxD4tGQX274gRMMJ6R3Zt1tXI955Hg/IUqW0GzfHRq6xMryosZ+7b/4h0Uw?=
- =?us-ascii?Q?o25xfNcWTLmKcg0Nf7JxQDIRUC0WsVhUt/vE+QDrhWJLanZWor5BLuItvEjD?=
- =?us-ascii?Q?c9RIFyh7jDcikB3EGH5W+nhAH1F2L/pPLhmGPmaWhpKLKsoVNz46drOfotDr?=
- =?us-ascii?Q?KDG+JjsBNgVttdHUyVMzD31nfnKZmm2KEgvT6b2ijFCy+YM1wYXY3fCp375o?=
- =?us-ascii?Q?jG3O3JvgVLQVhKM0PCIg7ajtRfvos99Ww8Vg9HdFxNNnVltP3dnSKiRob+GW?=
- =?us-ascii?Q?XXc9wKoKZB2Pp52t8NYb45r8pNJLlwsy2BbP+Bz7KxFQPnO1fBKQIIeOX/ch?=
- =?us-ascii?Q?B9oZ/i3n3o/cLL5a6dDRTMTiAYTZ6r4QgkA7WavCK6nuf9fZUI5yCvHidWdD?=
- =?us-ascii?Q?fr0bm1YiItY31gqyPLBQXgUlY0GuFnqD/f3a4MeStFxQxN+W+SLx+H0elxpX?=
- =?us-ascii?Q?qyGL44fjAaY6OLpI9c2USbrwNoObb2f7hE2lVqQt2UI4l/jCUodIvBf5qyu+?=
- =?us-ascii?Q?Bo6PTCWscbwllyp87WSh+MJqzBb7X81bouXQaWKIaPUjr9K6Lu5sdE8gHyXj?=
- =?us-ascii?Q?EE5Hez3boKa/FuOLCCtsCzMVlXZm4asXC9C9/mG9oDsAlFA24+xAZOOQmNzL?=
- =?us-ascii?Q?ZUhXOim6ISGGS7CyKE/nqlxKSnXlmuYO8V85aCLHa/mF+5b5LWD3Gwy/2aXv?=
- =?us-ascii?Q?i9jnB7zrhi8onT+uBduTrytkCif8+qgQ7SG3EjVrJBy7thdiN2Hl/hdNGWjt?=
- =?us-ascii?Q?sBzFVuBwz1F+qRsfkLaWtkPA+IWO95xb54iz30cfhMBwYmwQ6+gbequjzc3z?=
- =?us-ascii?Q?Yk2BOUFVEY2oTwJAJLRs0Wp4zfG87TpcX7rHmMrY/qqQNLwaW584OMyC5gMY?=
- =?us-ascii?Q?1DiCqQ9MqSx8FYdy+pecnypWEJ9cQWy2ebhkWKZmxM0USflb9eE8gMxOR2kS?=
- =?us-ascii?Q?eH5bsw3JqHrPSw9tnmIVcIfPhyDHjfhrsoehg1VJ6CPyfMXDlHOnJTcwhR3R?=
- =?us-ascii?Q?9sSyECiVeI4ByghgsY4cnL5gbvmraslbbUcMZSMkxTySeaWI9ztbzOscI328?=
- =?us-ascii?Q?nUGS4/vd1rF+zqrsmzrdw0kqk4rVAV5pH+7wvy6fb1YS6FxTWI9AWRifXEXm?=
- =?us-ascii?Q?Iciy1MseMVT3oNMMtQvmlM8CDq6mQ/IQQWgG1+KLyPzN6ZP8NT6GaiF7tnKc?=
- =?us-ascii?Q?Z4pkTKjUEBxGqN/exjvUjBV6aX+iu0GjSbjXAJZYH+UlCgnj2Snsvfu6F1JW?=
- =?us-ascii?Q?h35LU0fBSV2/L2Ispxa87WOOkLunT6YgfUhYPOPd/QUJjsvle90jjG7qyhr6?=
-X-MS-Exchange-AntiSpam-MessageData-1: S1mOdB1jR1yOMd7CfEvrfpGDSRjGUqC1ppc=
+	=?us-ascii?Q?w8T1XRWu/AnG+Mg8zRcecd0i2lQls6ViZS1uoppHcG8JTRw4bCkaR8l2f/bP?=
+ =?us-ascii?Q?qCEASvBOZAyFoLuLmXXr+sd8yKCIx0RUyYRF5ckcInbbX6NMXgsvFM6pMhOO?=
+ =?us-ascii?Q?q6xSK5EXzuIJmyLgAtA5b2NcDqC1mAKEBI6qHm8Bb0+6AEgqFVqSMszURStR?=
+ =?us-ascii?Q?pb63a8mcscZBv3XZg5dLQa0Bo6UNk8YwAGJB++RCSetfvJI3cpfvAXKEZtaN?=
+ =?us-ascii?Q?8Zro1M/6fYk7ekenPbIs7Dp18Rk+EYsJk28kh1dlimfLj+B77+Ek5MV9WVNx?=
+ =?us-ascii?Q?Wy6g7sXPSgyNBmz+sJgLn6tV96l6fcVIk4oLSlQ6jZN1Lj9e1COQAVTaQxxc?=
+ =?us-ascii?Q?gR5Pv/Zogq/jRW2Bs8vrP/kLCgASdOuQrO6ez7KAzR5yC2s1VTjF8XU7EUVA?=
+ =?us-ascii?Q?3I+eo3/35+KHRe/d/1Lh6fbhfteamNY3D7r7MNHyM9trm24I2I48jXNUj2Kz?=
+ =?us-ascii?Q?fuJ8zQhEYH2BK+SILaP1roBKuldxhr0IH7fCdVd4FePrSTeCzsZIOk+UUCnT?=
+ =?us-ascii?Q?Xy3YuU0nOKhlvKgFtb+fOoDdNL1F57qHwQ2YL0WTMQa0H2IRd9mWAocXjiqA?=
+ =?us-ascii?Q?ZkhIOYZ4zDda9RZvba79Xm/wfwgnryY1hj5e70k1qvxYLCsW6eNs17duVdzu?=
+ =?us-ascii?Q?LZkXFsDK7GLZrFczOIR6AcJOew9aa4SY8/DJGMZLHtBrwOHRcsgMUG0qLV99?=
+ =?us-ascii?Q?qN77iXnxfyz/NkZlImu6GKYQVTBXaBE4w0O9ymGR19cb72sc+P+rsX8rE9pU?=
+ =?us-ascii?Q?hA96MkV/JyyadD7Pj3UugeeIhIApU9b0rw0Y5aye6oIrKfp5T9ZqIaboNwSA?=
+ =?us-ascii?Q?CPLqWR/qJOgT5uMcGW7X+oAC9fXX1/c5/GeY7UHDzH38Sv4aMD0sPjQcXYM/?=
+ =?us-ascii?Q?eMK2yuiDza19CF9FZ5FW6vpLHP2HstOp50JfoY1HvpRHdWkONAH6TAZXoP8M?=
+ =?us-ascii?Q?Uwkeu1e06EGU7xlJqVLVaa/gDlIyC3ij8D8E799WGlHq1foBUrgrk8Z5uhd7?=
+ =?us-ascii?Q?KBFs3xjQKeVb8qoUPxxEIxTUwt3vJqMcxvRtpJ2Q+S5S4oQqDoaFaUgJnGwP?=
+ =?us-ascii?Q?5a7ogoJKOuCZlqFwHTnB4NJN5mozrdqT/xc7oCrTY1X8HeU2BSd/9jRjkcUg?=
+ =?us-ascii?Q?SVYDDC5AYxhG+t6bsHpDsj/Sn7pEYtvZMgI0X2jkPbmjuFaA40Yv2vTvTD3E?=
+ =?us-ascii?Q?1KtuzH5q6Mc0WvBIkXp9CyyyJWX+p4QV+qG85WFKFmlK4xc1fDA+rdHBxZru?=
+ =?us-ascii?Q?CiJYKbD/TZPFdY7Oz2SzcIAdKcB8ktbo/C6DgFzYB7dWwUX7Z89zVsTNSVMV?=
+ =?us-ascii?Q?cvQFpkmCBzl2KDzk6uV1xfffQbeWhiyI+DuFz3C0iageJU2+o9+93JMLR+Yt?=
+ =?us-ascii?Q?hGJTN+qokl/51UGLPwAinxsk6V9q70ctxtfAHIivSivj4RFylGJsau3Ok/2p?=
+ =?us-ascii?Q?jSznl1rj0yXbdZkAc2M4M43H5wZtS8UtvkKxeOv5bEZnshu5uyIZRB8Oi7lo?=
+ =?us-ascii?Q?SzJ5aK67GK8GDCvbRlTFdBnZE6AAokAM8/E4vTVZhgIjKj4p/ux77zPS3Cdk?=
+ =?us-ascii?Q?84+LlQxmrlMFV0FeIemhB2Ip/XU1nU5j1lJyalaXkQuQLGbJU/n86HjPNHzB?=
+ =?us-ascii?Q?YKKmkmntwYuhxESPQrEioFfT/gtoWW6y9EeJlCyPRkgXso/t33MnBgqGAZDt?=
+ =?us-ascii?Q?ImJhcbfBBrzghnM7c71ks5XIkRBwnMxY4pSlueQhz5HRlfRjBfw0IPqlRMr9?=
+ =?us-ascii?Q?69wB/y+vkIR0UsV1MSbSwPFW1yoU0N9aL5DHkXDeny2w+kwarZ9eFUfEXpUX?=
+X-MS-Exchange-AntiSpam-MessageData-1: akkFk8E6yBQ8HPKsIDEJn+CP0OFXDjPou6g=
 X-Exchange-RoutingPolicyChecked:
-	f6S1/M1GHtxepG8zQFA0zQk0qI7muUBM+2hhGM8xUWfBUCu07riLjysQfKGYnPtUBMUNQVphyejIcUJzHZdRcceYXoOWkuKIbGv2V5D6zWR8far25bRRkUVoC0EwVzNfRPcC1B8DbCE/RkEvRK5bL5yw3McZAUAJ++VamIB4iFOMSMDOxXdNIesgBCzYkELrpPe1KEoJqyQbP3t9J9bBgTZR8JQBdnVWIa+hzRDyvO3c8SPxAtLlZ7+U2mi6I6/psnZh9kDDReernSWP0VrWD/b8JurbMBOaJOwb2IA7B66FHsN/QRRTpqsovF+xJ+3iSCobpjExbq1W9NiAXPdXYA==
+	ZjPT7CfsrLmmYVmQbn4YjdVaAHB2IohXVLzbKyB3PIP3BjozM1wrU9qBcyjeSeTr8oGq9lvSnM6Wnh883rZVv5+Rjo2RUwBFs8ARY0Z4lpgmr/ln5w4IzuWqbV7xGSMzWP73c7QB3qhOn3cKGjX354reCbi7T97kM5+zsoJOmdV3eIFCpE+ZiT68nfHB/yRv/gRSubnUPp3isIVqmEeBTqFH7/aIo3wAS9KqNg24PhTpfXonWTaLHfT+SUgBK67oz+iBKBJ9stJtbVyrT7QmO4IIy/e8kv2x8jNIKPLGs3SqWOq/jEjwG6zPsjjR/Mxanuw+FErb+rxD99TJjw+l3w==
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	XpY5HthgZXMHCOdrPkJpvn5vF5hdqi1UUwddVhxN+kkBwb6rTg7LpbUBmlWMGeX2F6IprIgDIUviuc+9id3AId0Yoy8uhdQgDP9sZa7qRv7cAGD4uHdDbayXq0FmfbEJ+6HmlcX1gB7KWR6QscKKRt/eyKPWOwqDKpB8T9ABsyqwkha1nvF6AU01lZovjgrHREfjIO5rpQYWUkdh+k3ySW/PntvJB8GajQ8aDqzp/mwRdhQyGC2nK8iPOwUv0j6SWaluFsliGZb1eFcRzCNcYbPbNwTkODyIyQ1DJy+ydVvjOngrk+HdA5cZrzouHTX1Rj/sNHHXefgEKUmjkwucMfRSK3BIoZ0777QDqgA+TDD/JcaPzlY0LiaYJuySa0U7nPTfYU3KhcXVcr1n9hb2H0WYBG37wG7HbajgeQu+yPKrRHSZet/+ashWzHRuY5PtOQ/Tjg071KdBadM1OxAhson6ejIkZE/PSvXDyz6851v5PBm/L4aADMOt58ounXAFSU2t6eI0OlL2un8T6ESDvgzk5GMYzM4iZRVsAPzGGg3h7JitLCdRvmiYf2VIrkYsDmVS8geSLrdQtumdoULHOSGc9KS2GoGcd8+0kWQWibQ=
+	sVuRPtriUnlfM8Yp1dQrzCOyRkNBwByCWbCDipHhAx+KGRfTFQOt9gE0X3iqu082gm8GQF8uEU5CUmYO6b5cr9J1qJrKWHHk+vxpdRPcLgiGktmg5KFzzNdiA1cHkPcKy75B2aIks1DFUgY2iZ+MIYKiMH31TXlY24/X8JuCkX8kLrQrVHH/oo24GP21dw6zfKnl0IiO/4eMOEDEOH1WRukV777JUMQTVdEexS65zWhpKPRcgbbXfhgFB6dLkX9fDGY7BrdTr6zmdg+7Ifrg4izmvHTNerr8MB8p8O9M2acBPt4noH1vnR7dgLcPYXA68tZRQWF6FlXA2yedh7u2gZJIr6zt2gBZIm6yTsLBQxs5gNcSZI37yZ2yWD3DGyDe26tO6G4+GB2d7vHNLWxEHSaUbLB2XH0W3H2jvuhlO6CKxYykk5e9oUe84Jpeku1ppMrxYGCzmEKP0S/MY0QVgXsu30wossPd4MfAdeTsGL6OytksAOHF+uR8+Vs89RbPT0NxbrIIHKHusO3Pc/QOH4E5CO7jHKpfnPWvUaYIKZ1ww00XzDQ2APVho8JudUr3dUuvlTS4/dz1RudnNdng7SENdIf/EU2tn1+eGCFZ7ng=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: de94ae58-b8ad-466c-7276-08df5cd72b72
+X-MS-Exchange-CrossTenant-Network-Message-Id: 519176b8-9652-4d80-dab9-08df5cd72df6
 X-MS-Exchange-CrossTenant-AuthSource: DM4PR10MB7505.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:18:52.7624
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:18:57.0600
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: NmS9PLyhMoT5R53cEaPhDKi6gkOIfv5dicNUQx/R7zG40FS97Fmj6jHgIk8pOjZHHZWZpKFKLNfZNZyjG5kja/A4P1kk6wk5Ip+lt2SKW9w=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR10MB8156
+X-MS-Exchange-CrossTenant-UserPrincipalName: ww5KXNSh8UkFvCaxvQFZJs2/nIDIAHCEHXR3oraNHMmd2SjQMyKgnYEV+5wzbhWvN6lch9a5st+XCRZ/lZ/QH34EFgWwnifmn/sc++JbEBY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR10MB4483
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
- adultscore=0 phishscore=0 spamscore=0 suspectscore=0 mlxlogscore=999
- malwarescore=0 mlxscore=0 lowpriorityscore=0 classifier=spam adjust=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
+ lowpriorityscore=0 mlxscore=0 adultscore=0 bulkscore=0 spamscore=0
+ suspectscore=0 phishscore=0 malwarescore=0 classifier=spam adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180028
-X-Authority-Analysis: v=2.4 cv=cZtHPXDM c=1 sm=1 tr=0 ts=6b24de60 b=1 cx=c_pps
- a=WeWmnZmh0fydH62SvGsd2A==:117 a=WeWmnZmh0fydH62SvGsd2A==:17
+X-Proofpoint-GUID: ZOCKo1KBqMDAJ7txtXxAWa8rONcYRz-r
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyOCBTYWx0ZWRfXyC9oKFx3AbtK
+ nw62ApdbhROGJV94YMFFldoo/PukV+y/fx109cXLvigh1bfcS8sZPiu+JSL1EfkaxOeMs++Merx
+ 7GKURyOxExQWqrecVg1uELje1Kb6WuuhSKhCTmJoCj2TDfJN9Evo
+X-Proofpoint-ORIG-GUID: ZOCKo1KBqMDAJ7txtXxAWa8rONcYRz-r
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyOCBTYWx0ZWRfX6G6Ajai2X+aJ
+ VVi98HMkmDqyMOKi6hCfOkYpMxlAvsORwkez7U7iGW1LKpZR+iy7Mg4gBV+gAav55twYePExDsP
+ aksFESfn6HbJ6p4frvhK/PftcWf9VK0sl0L+yZOJjpZjo7Uw4Q2SXj3qdRuYdeYVi7LR1f2uaRs
+ tyv42F9AmjoJ0uRI7cUxuClszcVbAK5TDt21xkafX5bXzFyBWq1VO95cPDMNFGBYhmT8gElcEYa
+ AxZZMFpnBsUrKxdBVmS1bS+uFSicpSMf2LAw4RheWdYvi/u6a2EAcPqUpHgZLRsh4JRS6dN/vFV
+ Flg1Jm+Ikm3/Ek2LLFtjGf9otKwoKxv3abpG7Xx1cxC8YcuFVxryUK0keS3RlufapzZ3B2+T9JN
+ V6JdhlC9jKmc3i099Q+jUCg41AwirVLWz38wZhP6UyJKchK07ccEyanSGBQSRm9LVoXq4IBvql1
+ Hy3fGA4oDT31wFg+I1id7VLAHIoWfs0TwXKvX1+M=
+X-Authority-Analysis: v=2.4 cv=MqTHeGae c=1 sm=1 tr=0 ts=6b24de65 b=1 cx=c_pps
+ a=qoll8+KPOyaMroiJ2sR5sw==:117 a=qoll8+KPOyaMroiJ2sR5sw==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
  a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
  a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
- a=o5oIOnhZENCTenyL_yNV:22 a=yPCof4ZbAAAA:8 a=PVQuu1JMX3QSB-OXObEA:9
- a=WmVTiCyuxqgg3mnwYu6p:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyOCBTYWx0ZWRfX2iL1OeDfgrd0
- zgTheC0V0up47S67OI9FRACK/sMqA/6rwh2XZ7Ho5nv1V0VleT7aY0H1X0MrAwKWW8CSxqQ2+cQ
- +GlaHwTQIWhVSDvNWkXmLCFYCy+8XvNWjWPDEOk/JeiQcagFntg2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyOCBTYWx0ZWRfX5jesmfGjmSxj
- WdfKGYlq20uKiHPPYnRXy4Ra6BUBQjQ8b/TsZiyqAyMCBXAFxqjdgTAcXdezGchDlWw6tjiirpS
- p5NIvxP03CJ4J1VpsPY7WTyKzLrWCAuovNfrvjGf9HoUbT8PJmElguX5Mr9CmOtIbb1kO9ruGCI
- 3tRnOZihr+LF0sM6uF8c0wHvcuTWFh/hZ/bPbatcA07tLXjZEPFK481MNt1YELWJtWy71rQ4Xq9
- Rzo5809Qzuqojx3smWXm9F68lV6khFB+ErNYGhgzg+Zexu4gBMhzfDcBZCVevmEq2Xe4MIi+0bV
- CxfLxPvtVddA6ktXMYWDA3hp+rU3AM2PbzD+XWUJrGfwP2xxBiITh/1n9tNFmajFutxoWtHs9DK
- IXoE91XN2M8JNxMKUh8LHfBGGzkIctkYvfZPlkkhq/Wu/oGgoo2gYVnrlyDAUTpOIP2bWB0PKRz
- x6HgsaQXSqyGXaqqoYA==
-X-Proofpoint-GUID: mTMKgg8VFqmJEZ-K0fLFHD5gEOyLKSK8
-X-Proofpoint-ORIG-GUID: mTMKgg8VFqmJEZ-K0fLFHD5gEOyLKSK8
+ a=BqU2WV_vvsyTyxaotp0D:22 a=SRrdq9N9AAAA:8 a=yPCof4ZbAAAA:8
+ a=hFZ8nodPW6Hbl2LkvtAA:9 a=5yU3S35YU4bGjq-dph-N:22 a=Bho9c0fBagfJEIQBS7DQ:22
+ cc=ntf awl=host:12092
 
-A reflink made without preserving security attributes copies the flat
-xattr block and drops the entries for ACLs and security xattrs. Their
-payloads can leave holes between a surviving name/value pair and the
-end of the block.
+ocfs2_xattr_update_xattr_search() compares candidate names using a
+bucket-relative offset from the first buffer. Cluster alignment keeps
+the whole bucket in one page, so valid names are already reached
+correctly.
 
-On conversion to an indexed bucket, the span copied from the lowest
-name offset includes those holes. Using that span for xh_name_value_len
-causes fsck.ocfs2 to report XATTR_VALUE_LEN_INVALID on an otherwise
-readable bucket. On a 512-byte block filesystem, dropping a five-entry
-ACL and converting the clone produced a length of 536 instead of 496.
+ocfs2_validate_xattr_bucket() already documents that the entry array
+is contiguous across the bucket's buffer heads and that cluster
+alignment keeps the whole bucket in one page. It rejects an unaligned
+bucket block number before accessing the entry array. Here,
+ocfs2_xattr_create_index_block() places the bucket at the start of a
+newly allocated cluster. The conversion adjusts each xe_name_offset
+to be relative to the whole bucket.
 
-Keep the span for the copy and xh_free_start. Sum each entry's occupied
-space while rebasing its offset and store that sum in xh_name_value_len.
+Let's resolve the offset with ocfs2_xattr_bucket_get_name_value() and
+select the corresponding buffer, matching the other lookup paths, so
+that we avoid inlined cross-buffer pointer arithmetic past xs->end
+(which can also trick less intelligent AI models into a false OOB).
 
-Fixes: 0fe9b66c65f3 ("ocfs2: Add preserve to reflink.")
+When both names are empty and the namespaces match, skip the buffer
+lookup. The old memcmp() read zero bytes even when an empty pair
+pointed just past the last buffer.
+
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
 ---
- fs/ocfs2/xattr.c | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ fs/ocfs2/xattr.c | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
 diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
-index 31cedb97887f..176a552aa65a 100644
+index 176a552aa65a..37c3129a13a2 100644
 --- a/fs/ocfs2/xattr.c
 +++ b/fs/ocfs2/xattr.c
-@@ -4805,7 +4805,7 @@ static void ocfs2_cp_xattr_block_to_bucket(struct inode *inode,
- {
- 	int i, blocksize = inode->i_sb->s_blocksize;
- 	int blks = ocfs2_blocks_per_xattr_bucket(inode->i_sb);
--	u16 offset, size, off_change;
-+	u16 offset, size, off_change, name_value_len = 0;
- 	struct ocfs2_xattr_block *xb =
- 				(struct ocfs2_xattr_block *)xb_bh->b_data;
- 	struct ocfs2_xattr_header *xb_xh = &xb->xb_attrs.xb_header;
-@@ -4848,7 +4848,6 @@ static void ocfs2_cp_xattr_block_to_bucket(struct inode *inode,
- 	/* Init new header now. */
- 	xh->xh_count = xb_xh->xh_count;
- 	xh->xh_num_buckets = cpu_to_le16(1);
--	xh->xh_name_value_len = cpu_to_le16(size);
- 	xh->xh_free_start = cpu_to_le16(OCFS2_XATTR_BUCKET_SIZE - size);
+@@ -4916,16 +4916,32 @@ static void ocfs2_xattr_update_xattr_search(struct inode *inode,
+ 	count = le16_to_cpu(xs->header->xh_count);
+ 	for (i = 0; i < count; i++) {
+ 		struct ocfs2_xattr_entry *xe = &xs->header->xh_entries[i];
++		int block_off, name_off;
  
- 	/* copy all the entries. */
-@@ -4857,11 +4856,21 @@ static void ocfs2_cp_xattr_block_to_bucket(struct inode *inode,
- 	size = count * sizeof(struct ocfs2_xattr_entry);
- 	memcpy(target + offset, (char *)xb_xh + offset, size);
- 
--	/* Change the xe offset for all the xe because of the move. */
-+	/*
-+	 * Rebase the offsets and count each pair. Dropping ACLs or security
-+	 * xattrs during a reflink can leave holes in the copied region.
-+	 */
- 	off_change = OCFS2_XATTR_BUCKET_SIZE - blocksize +
- 		 offsetof(struct ocfs2_xattr_block, xb_attrs.xb_header);
--	for (i = 0; i < count; i++)
--		le16_add_cpu(&xh->xh_entries[i].xe_name_offset, off_change);
+ 		if (ocfs2_xattr_get_type(xe) != xi->xi_name_index)
+ 			continue;
 +
-+	for (i = 0; i < count; i++) {
-+		struct ocfs2_xattr_entry *xe = &xh->xh_entries[i];
+ 		if (xe->xe_name_len != xi->xi_name_len)
+ 			continue;
+-		if (!memcmp(xs->base + le16_to_cpu(xe->xe_name_offset),
+-			    xi->xi_name, xi->xi_name_len)) {
+-			xs->here = xe;
+-			return;
 +
-+		le16_add_cpu(&xe->xe_name_offset, off_change);
-+		name_value_len += namevalue_size_xe(xe);
-+	}
++		/* Empty names already match; no buffer access is needed. */
++		if (xi->xi_name_len) {
++			const char *name;
 +
-+	xh->xh_name_value_len = cpu_to_le16(name_value_len);
++			if (ocfs2_xattr_bucket_get_name_value(inode->i_sb,
++							      xs->header, i,
++							      &block_off,
++							      &name_off))
++				continue;
++
++			name = bucket_block(xs->bucket, block_off) + name_off;
++
++			if (memcmp(name, xi->xi_name, xi->xi_name_len))
++				continue;
+ 		}
++
++		xs->here = xe;
++		return;
+ 	}
  
- 	trace_ocfs2_cp_xattr_block_to_bucket_end(offset, size, off_change);
- 
+ 	/*
 -- 
 2.53.0
 
