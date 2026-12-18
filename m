@@ -1,95 +1,188 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580185;
-	b=tXKOIhY1N8FZcV+ZeYLQl40iQp1Q18UZ+fBXQ4CHxto1H/cUFDQHT0G4rFYA6hCA07CV
-	 h8PBLgSC1Y8kGylxCprYTXhaADGU8CB6UCOW2XD32HBHg3O6s4bliMl+K9lNV2DqGyxei
-	 2TGpgUR1FJxTV8MRRBrcWCGH88tTFzHC92DXmJy4gn0ug0DYzjL+8zuonsHMgt0bO4cZZ
-	 sZFr8jdr9+EiN0cJXeJl8CaQb/J6ihZ+tfOBawJ7iNF6X/7KPV01KDfdIM4dG57a5rgk0
-	 W/Rh92cgr7O075DMGGhYEOxktAlzBqsf6sRLdqgcu+sAuatXTxcm54TLw/WZspTzS6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580185;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=pG0NLKkmc7j9Gi7v5WGFErtSiWqUv626jZXP+eIzqSE=;
-	b=PUb0UIWPCGsl3oWqdRDXu9T+JFjiYrjYIQ2zIHmgWrqMCyG7hzsHeFfo7L0qmBiwkYmW
-	 Flo5ITfBIXKGHATeMY/o6YJOuPsnnmEMQzL2baUsjzx1YKe24g6GEHA5q0bapdT3sVM1l
-	 zR92UAIYFCx+gnITNEJQuJcRM0vY7psXLHLYOUBu2celtK+bwbK54nDuXZOCiv0KnoNGC
-	 EvriXqxJWBKDBOvK9BK4jrGQE/7hS5fh5ZOvMdV5OmaY6GL6qyQlsax3avXZUGvB4j2qU
-	 p3CINmEcjZ36YiNwBo8x0RPi/rfoT477pKlbTbX7u2Wy/RTA7wClVxEqEQ+sW5q6nbw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bC6s06gi;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797582541;
+	b=POfuJmscmB0WuBpnHPkMV84UA/r7SE98664DLg+Sx5k6QTS85aImv9SSUzvx5XVv741c
+	 PNNuni27rjVk/xb7cFdl56WAbQw1zqh94TsYuV2JQ86jFACuYxnRzG2bzYmIT47TBIYtc
+	 H0IspfS6FV9lgdHOg1m+qxMYQCpXmOSPS85fbYkEqpCe6PaplhXXwGbJi2xOQkgXjNi3L
+	 x4PMh0biKV0iWIB5CJyU39OEOJxMx0Xq6zd8V9C+OpgABXii0m3PBefriXCqWhjXY5XAr
+	 PBUjktB/Tx3T34ho8cHUDIjp39TjIGLKWFFjwChehbnLMDX/o+8REFXPtoHS/KYGk5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582541;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:
+	 x-ms-exchange-antispam-messagedata-1:Content-Type:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID;
+	bh=qkPczg2lmCKpQw2+TI3rcA/gcRxchBp4lOObzx4+jZw=;
+	b=eukwCGSkUUHSLVNSo260ANZgD6zicKJBgR2hJKxsQxPVUlBJT0Ga+ZvM9QxIkUFKW5/L
+	 naHXQmjhp+4YlCEwtzAmpT4+5sKxEaMlAfpEzc6BgZ9klwWIbTCnvbogjWSfKZdfr4lba
+	 UbLwmIN09uu1bRt0m1onXqi/B8U0nKTqpo743sVtsocZPxdG/e1QLQe0PRqTcMVY49QJf
+	 Jw75eT9vTn/8hpmzn28HVYs2I2pD/5fZZqm93SNEkrd/vMVsmiD7B+2/srx5EhZ57L2Vh
+	 QjOQYd4/Qb0pfzTNnL6g3UQVCXw6wLdiG/xhp7fas12cnxA4pbwB0Jh5mJMzs3ccMEw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oracle.com;
+	spf=pass smtp.mailfrom=oracle.com;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=od3tvCPc;
+	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=WMJnl3c+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
+Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DCD606A32E
-	for <ocfs2-devel@lists.linux.dev>; Fri, 18 Dec 2026 07:49:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98DCD606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7272606A32D;
+	Fri, 18 Dec 2026 08:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7272606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bC6s06gi
-Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3b40283c001so432415a91.0
-        for <ocfs2-devel@lists.linux.dev>; Thu, 17 Dec 2026 23:49:44 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=od3tvCPc;
+	dkim=pass (1024-bit key, unprotected) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=WMJnl3c+
+Received: from pps.filterd (m0333521.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI5sSrj3623022;
+	Fri, 18 Dec 2026 08:28:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=corp-2026-11-19; bh=qkPczg2lmCKpQw2+TI
+	3rcA/gcRxchBp4lOObzx4+jZw=; b=od3tvCPcZQOSiZ6+W2DGV1sbB8Hk+2JMVI
+	CFRaeok+02+EVsXAI6fH+UFmP101YczY7D8Taqqr5BOwU3ECiAWWNxiEh/yFqBMO
+	5SY9b+xLvEtv8XuKFQhDf0Sy/lmv9YC2cw9kBYKTmFPRXzJjdnQVAspjiwAVp7F0
+	ooQ+bTZA0fCDlyJsNtfOsF74QOzFBUF+lqIhTlXgHGshSUPoE04N+fCiby28SuuC
+	YvQkaIpVwcJZ3hUl5Vex3Sw+pFXI4amSvSUdkVo24KbUL0hoRjviSeJy8YvQoz3Z
+	MAj4nRgbpq3DVw/6BiqJP8q8gkzc+mN5Gw/Xi60DcN9ex/SIf5Ag==
+Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta02.appoci.oracle.com [147.154.114.232])
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jgypu9v1w-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
+	Fri, 18 Dec 2026 08:28:49 +0000 (GMT)
+Received: from pps.filterd (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+	by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7OBcc613478;
+	Fri, 18 Dec 2026 08:28:49 GMT
+Received: from sn4pr2101cu001.outbound.protection.outlook.com (mail-southcentralusazon11012069.outbound.protection.outlook.com [40.93.195.69])
+	by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4jn011aey7-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
+	Fri, 18 Dec 2026 08:28:48 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vGsbDc64yr2DtULbdr0yhrZGEVFB1XgX20YgPhVnreFy5N6uDPula1Sw6iMWYBWwBrNxTlQORSZ6FN1w3dZaYZ5nZo/srDwdA7kCF/PiTukh+Y4p9gZ6YTuX+jyslTQd8+Od2o0sQ252ZP1LEFGZpTbOW9chFYbxfO7e/L+QE41A2WHR2mGsYwbPsEAOKEZ1nJOBzcM3XUrA6MkSWucPBI0DtkkxA6oPu3SfgvCN40SD+6o9+Bfn5XejpIY+MW3taBsLJIWEu6XT30oyYx38YiD/c20Al4kgwAohwibWbhYOpri9h2zENzMsHnNDXMyiCkw3RY4iD+IG8jSqxTpZTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qkPczg2lmCKpQw2+TI3rcA/gcRxchBp4lOObzx4+jZw=;
+ b=XBNak+Dqz4Nbg1W6mutyzh/+pch58m7oPHj+JRWn42Qc+LgH9L04QGygYjzfkCb+kDpaXZ7+GI7eJb0ccLbzA7iwU2gL6ClTgBol8zqifU+h9TxGPjQQN1cYPIU/PA/bFFP4O7A22IPBgbcVvcYku1/83QsuuS70iS3ZW0tR8X21w7N155AXfAfySgb0fUX55jgqlzl0eTDERIcYNiYFA5kzBzHF7n9i1pcHjP1j1nqQK3AldkktKo0fdHD+qRYbWXgW2KWyAuW0K1al58Tkd5C7AZfJXR+HU/Jj2qPRtBjL5sO2SKVYLwB4HAK2CgG7UJSLhssaMtNljSNpYEg3pg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797580184; x=1798184984; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pG0NLKkmc7j9Gi7v5WGFErtSiWqUv626jZXP+eIzqSE=;
-        b=bC6s06giVRNW/vcQxYSNw+5/THv4It5hKZYQbsioa2CS17glhrEr+Ki52ckV/68H9F
-         K7Skbbj9d8bosOHlpoNNcR0LiDKcUjlm8pqsAdXiCRU9FWd0CCedD7PhuOK7Bn/t3Vs2
-         235En1C4FZdCT7u3w04YCdU6LtVik+V4v4Mp6JvYoLBXxBtcUP3QhKoqzVqnAX0+aSB6
-         m2gl/1Bn/SvVybJNzXWWqWnL+vJw//dVNnQe9gwE+x7tmVJg2oNWfgEd6oPobN3Bjo11
-         so1jru61uHKVXrsAf26LlJ4jBE5phbhJtlGwP8iYAdnu80F40RiZmVWy0CEbBpQ0Fkvt
-         F01A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797580184; x=1798184984;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pG0NLKkmc7j9Gi7v5WGFErtSiWqUv626jZXP+eIzqSE=;
-        b=eclERURA2vQoYs2ZYYKAWXRvnrV1kiDLYmIttfua2wL9Y3ef/uh3fk+HMQBXRgmA+y
-         vLjNwpFmw26EABH79Y/CqnK/K9IYy+biLDis8rqXl/+b8paXPE5cIoPY8O1v1ey4in9I
-         2mUc9b0CBzqE+ss/Qh6XRNQcJ8fABfEdySiKiOvqIJmcjO/L5X75fOxb5a+oenZXVG2L
-         8XqK2TQ197KD20GMwTPKRQCIhrItXbjZMx1kDO3r1R00yVEBThdwuYybAW0CeCnreDG0
-         MsspouGabaVp9opzETKz5sqUCYdgsAmLWaFTJExCtmLI8XwxGfP8x+8DD37iJIOAKup0
-         HZ0g==
-X-Gm-Message-State: AB4q+uF3xvlGl6bYnJMuDi9VwX0/XIX3OymausGsSLt8dN5Gi/RmwpZ5
-	YDro2LrutBAaBNQPvtfRhYUr9vRr8gbTIuzzaqYz4hKUT5a4+RtAYfrl
-X-Gm-Gg: AZFdTZcaLZ2JzVyU1z21qFgOrU9IHdwLWwT8ua46SblBy4+2B696tyTYzurNJNQiFv9
-	OGrj2SxGRtaRkhLTJZICffrmMDXsWM9WE5+xrSs/CnLmKN4Bj3qMoHwg3IIs6PyCTeY9hd+BzAW
-	00S+bc5KH9XfEImti9Z5PY/s2vDsLhRwg0ZThZ6C7XHw6ZahW1JA9kuT5ewuHeppB0XZb7iqQ6S
-	E1ZFPHZxv6mzoKc1ZyKi2Jc6Z+dWH3Zsf+hy1vf8bsHGBkUN9zy6HESlFdQNbVJ0uv8xjSLB5Mp
-	qFGSTeKAttdH4RCSLzxxb+epZA/o7h8B/ApcazREiWRxW3cIiIhBJG3TQ37xx5qWiz1xx9fp+fY
-	Wj9rHQZj0OFukYV2yE5RMtFJBpcbqc5W2SmnDSgYRl87631GGlctUKqnSUDl8RN2RnwVIX+YQ9N
-	WK2u5xJdyQUHxnNwdFA88sbhieKJL3pjbVXWZgdr/4SOdel7q6x1QY6h1EL+QdEWe+k5OuwBa7E
-	LU3KtLApKhkGqdavxZnOQ7FIt+jS65uvDGzc3LYVVkWunFovHafZJe8F2Ms5l+IB2c6z56V5Rbb
-	4t/SMGR4UYiHX61eRbn8GI4y2tWqQAh0BOMTNs3/bMovDpbSrdYZUTS1eJsvAXI5azzRyL9VSPG
-	tDT9SeTYqqTSsU4d+/LZ++F4NicUs7UmpP2D0enbrl8RFs+71GNswAt4nOwepOiIZUwkV5k9t9i
-	2XJGyd/w==
-X-Received: by 2002:a17:90b:4fd0:b0:3a8:7096:9b48 with SMTP id 98e67ed59e1d1-3b96fad120emr3726849a91.1.1797580183190;
-        Thu, 17 Dec 2026 23:49:43 -0800 (PST)
-Received: from r2fuzz.b903.lab ([75.127.12.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c52b78fsm1468070a91.4.2026.12.17.23.49.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 23:49:42 -0800 (PST)
-From: Yifan Deng <cucdylandeng@gmail.com>
-To: Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Heming Zhao <heming.zhao@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: ocfs2-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	aisec@cuc.edu.cn
-Subject: [BUG] ocfs2: kernel BUG in ocfs2_set_new_buffer_uptodate() on ocfs2_extend_local_quota_file() error path
-Date: Fri, 18 Dec 2026 15:49:37 +0800
-Message-Id: <20261218074937.3364500-1-cucdylandeng@gmail.com>
-X-Mailer: git-send-email 2.34.1
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qkPczg2lmCKpQw2+TI3rcA/gcRxchBp4lOObzx4+jZw=;
+ b=WMJnl3c+d27ISNYZIHFRP+w6roaeMKlwrAoXt/ExpEtrfzUcPeFVzu+utLORHvPEuigibIOn7H/WzSgKxSG60B5nelVu+spOLVmq7N+xEjrz53F8KJrRLVz78SJdOKTDTwlLOhx1H+asc14qAU9JcRn+rpvfWosatkiR/sQRPJE=
+Received: from DM4PR10MB7505.namprd10.prod.outlook.com (2603:10b6:8:18a::7) by
+ SA1PR10MB7595.namprd10.prod.outlook.com (2603:10b6:806:388::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 18 Dec
+ 2026 08:28:45 +0000
+Received: from DM4PR10MB7505.namprd10.prod.outlook.com
+ ([fe80::f14:5389:d117:967c]) by DM4PR10MB7505.namprd10.prod.outlook.com
+ ([fe80::f14:5389:d117:967c%6]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
+ 08:28:44 +0000
+From: Siddh Raman Pant <siddh.raman.pant@oracle.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+CC: "mark@fasheh.com" <mark@fasheh.com>,
+        "ocfs2-devel@lists.linux.dev"
+	<ocfs2-devel@lists.linux.dev>,
+        "jlbec@evilplan.org" <jlbec@evilplan.org>,
+        "joseph.qi@linux.alibaba.com" <joseph.qi@linux.alibaba.com>
+Subject: Re: [PATCH v7 04/12] ocfs2: check the layout of cached xattr blocks
+Thread-Topic: [PATCH v7 04/12] ocfs2: check the layout of cached xattr blocks
+Thread-Index: AQHdjsnL+nydE3AuKkSpMW9pzEMXjw==
+Date: Fri, 18 Dec 2026 08:28:44 +0000
+Message-ID: <76baed3fdf5919535994fb8f5c30757221738f28.camel@oracle.com>
+References: <cover.1797578129.git.siddh.raman.pant@oracle.com>
+		 <f6c0fc8697d51e9a8c91b130b8b23362a9f6b201.1797578129.git.siddh.raman.pant@oracle.com>
+		 <sashiko-outbox-276917@kernel.org>
+In-Reply-To: <sashiko-outbox-276917@kernel.org>
+Accept-Language: en-US, en-IN
+Content-Language: en-US
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oracle.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM4PR10MB7505:EE_|SA1PR10MB7595:EE_
+x-ms-office365-filtering-correlation-id: 5ab47746-da41-4e51-89ac-08df5ce0ee2c
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|6049299003|366016|23010399003|376014|10070799003|1800799024|18002099003|22082099003|10067099003|38070700021|261028144727099003|56012099006|261026140227099003|261026121527099003|261022105027099003|261009223027099003|4143699003|4053099003;
+x-microsoft-antispam-message-info:
+ 9bBsygqDeDOHhcpTop70HuFf7RA/5HgHDE+g6QK0/0F7QgqXWz/2MGr3eHu8zhctuIDE47/C6BlrCrP9IPqba5tVzKMa9F3h6Tg/QGJwGLVdaa3o5TAGeytjq9/vq+OxpRmmJ9Wk8v7U/LZkjj4PHGUTh44+TZT26Gi2Hfj4gEZFnLI2T9rvvt9w6B+OZpdk8FUl1FMuyALrb++Lnsv1KeZFRqirdiKtV7Syk7izd0DsPqPsLNv4LyGV4kLGHtPUPKbieohHAvKTPNxff8Iz2gWIp1KfdDa9qGIlacIGoCHm/0nIylgIBE0G+KyrHkvwxn0UlsD4/z/flgYf6Vk+xbhqMf3zq0k1izt3u9IvoastE2dQE08DlC0unr/9D82J4H7whmM8grmBqEWIr3rksxoGviV4ciYx9CmVxmZGQTjLoh35nKsX7CF0aW9xWr+HRF5zPkYVCIUehci3p2bkWurQwR2u1JfUdg+e1e8xj1xJizKUtrHxAgETwkEmDiSVHl/v7FX6ToFNHm+YBwRVaZ/PduzqM+Tqjg5e+8lYL+Nk0GWmmYcVv0k8c3VfMKlAp6HMwC4CSEHA7zqMzWzuFyWzr8vamO3UnsJt/vOCE+OgpxgBjK8klwsycIf5SPCqYpucCgrqnoXjTiLF9RpuDjTA0xB9GliqBafX59Z/imZjoDJlXOpVBey9IMBnAkE8iMEpFB/8wcT6BZp1mpVJtL5r2SKtUcm2R0i2qUfkZSE=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR10MB7505.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(6049299003)(366016)(23010399003)(376014)(10070799003)(1800799024)(18002099003)(22082099003)(10067099003)(38070700021)(261028144727099003)(56012099006)(261026140227099003)(261026121527099003)(261022105027099003)(261009223027099003)(4143699003)(4053099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?K3paZTFMMmZUSlF0SmFydW9sbTVJdE5zcEowRlU2L3FCcTl4WEdoMmltSkRC?=
+ =?utf-8?B?RnBOMVkvWjFhWVRGMWRnSUkwSEJDczRnKzJXR0NpUWQwa29uVDVuK2tuNnRu?=
+ =?utf-8?B?SlhaeEZ6cWdobHJkNk5wSVRmd0ZzT29sdTZJVlFlTjJvWXJBMHNvQ1krVy9Y?=
+ =?utf-8?B?eDFueUtTd3BlK3BoWnRLMGhHZ0Z5djI2VUg0VG80SGFNZkxUYmVhYlVvN3Iw?=
+ =?utf-8?B?SER3OVlzbjBmNHlaZDVjc3preEZPblI0WXE5eXlFaUpWRDlRNzUrajZGRE9a?=
+ =?utf-8?B?cUE4Z0tlTWxrKzRUMjNzcmhXbDltYVJBSHBZTUNDRll0RVk1YjB4K2FjcUhS?=
+ =?utf-8?B?bDdoQWZpd0NQdk50cmxsUUlENEdpTzBZTjdCYVByQ3ptZnJUMFM2S0lDUVM0?=
+ =?utf-8?B?eHMwL0RtOUVqR2ZFMXVLUWxGWDRDcEpjbWp6TVB6K09qdnBFTE9oTHJ0emVz?=
+ =?utf-8?B?MVVESkc3UmNmMG50QnR0L3ZjMklNR29OM3lFRkx5bG5HN0pHSlRwNFVMalVX?=
+ =?utf-8?B?VDRTdUtLSUUydHczVVFCWkpRNHVZUk9BdWJ4UGtvV1lqWm5iY0xWQXpKSXpS?=
+ =?utf-8?B?ZWpCTUlnelpVemMrckRISlllSHRLeTZHazJGaG5yT2VXTTNFbnRZSGp4NGE3?=
+ =?utf-8?B?bVQ2Mmp3dU9OWVNxaDZ0bU1zUFhwemJSZ3YxZXpCczF5ekE2Sld6Q2hVTjFI?=
+ =?utf-8?B?OXpCbHhLUjRnTnI5U3grVW9vd09rN1BKTXB5RmRyTW1adi93S1Q3V3NFMVpO?=
+ =?utf-8?B?enJ6S3EvOEM5U2RWVnpuZUhCTTBtK1Fxd3JFdlFZeFhGQm5SN2RhNUExRmkv?=
+ =?utf-8?B?OFFUTG1nZkhHRW1yeWhSSFJUbXcrTEZUWHpNMGdVR2drUG8yRGtQWlIyTkwr?=
+ =?utf-8?B?ekZGSVZJNlBaMzU1akJSbENudTVIUWxvcm9xLy9WZVBFVFRJbzN6SGhzWFIx?=
+ =?utf-8?B?ZTEzSC9hRVdGdS8ydVBjN0tHN3Iwc0FnNzVyK0lFZXJNY0oxRk9WU3ZBMjlW?=
+ =?utf-8?B?ZWQ1ZlZBVGZ5ajZaV3NDMk9wckExMTlreEJkRUlTUEEyeWg4aUM4WEZYbEhI?=
+ =?utf-8?B?dkRwQURST2wvOXM1K2ovbVJ4UWNObWVPa3J2aExuV3duVzJNM0lMcWsvdVJL?=
+ =?utf-8?B?UGNaaXozL2NKNGVuYTNyL3B1ZS9xKzZ3Z0lQYnNHWFMwelFSdkNkMmVmRll2?=
+ =?utf-8?B?OVVnbk9Ubmw1S2svNzRDUTFwUktSRGpDS1NLeHV6M2lTVEVxT1lZcE85U2d1?=
+ =?utf-8?B?U1R2MGFZdVRGcmtSRjF3d2pRUUxjaEFoaWdFZzFoZ3F0UzU4YVNpUGt3TjQ3?=
+ =?utf-8?B?OXpqekIweHR4dHpaa3BjMzV4aGZmRklqb0dNbGdYcmhrQjBITjcxNU4zZm1P?=
+ =?utf-8?B?MTRId3RYeEFySFhiOHloOWoyeDl2aUYwMUdGL1JXay9FUyt2dmkrNjFjQUov?=
+ =?utf-8?B?aUordEVwVktkelJVMmpVdjNDMkFNamZsTWxHK0JnWjFxc082dWphSHR4SlVo?=
+ =?utf-8?B?d0JZL0FTNURwV1lPU2hob2FlRzVVV3V1ckpBeDQ0dEVVNVJlMUdScE1RM0Vk?=
+ =?utf-8?B?U0JKRWRqTDFVN3B1MXBCblF2Um5Xb1k0V01zTVB5ZHN0N05SYW1XTGx3Y29y?=
+ =?utf-8?B?dVA4SzQ3TkkwVy9WQUpOZFNwTkpWV09RUSs1emRKZDR1dmQrOGpRdnNZODZ3?=
+ =?utf-8?B?N0JEdkRTZmdmUjVJS0dMajRTSjZKaUkvNThoNXRNQWdETXpFRkdtTkhEcXF0?=
+ =?utf-8?B?cHJyWldhUlpnQzNoeFN0ciszbk9EanVUWmp5YXRRUEh6dmlvaHJyL3Y1ZlVD?=
+ =?utf-8?B?MldieXdpZk02UlVqb1ZnbFROMzR4QkVVU1RrcVZabUcwb2JPZnFQZnYwckpD?=
+ =?utf-8?B?dFBxZjBHYmdyVjB4aVB6cDlXNE12d0xYM2tMM0NDWGhjMnVXSk5QL3d5d042?=
+ =?utf-8?B?eFpvSXN4cUo3YWJwalJDaEwxc3QxUXJHTWxudStLU29UbTRidGw5MDYxaTRk?=
+ =?utf-8?B?aGZ1a0pZMTB2NXpZODdJTGNuMVMxaWJudTVoQlJIR0hnN0F0N01iRVBrNGM2?=
+ =?utf-8?B?bUNjb2JHYzVaanRKdWx0aDliMXNMREFZNVJsaVhxK1ptY3I5Q1dJdDhPMkV3?=
+ =?utf-8?B?VlVuRFE2c3Z5U2hxOC9Bd2QxK0M2dmJIblViRlh2K0J1ZklkUUxIZTRtVTJo?=
+ =?utf-8?B?WlJoVE5jVzdVYWRmTFRaWEFjUmxWeC93Vi9TV21kVkdybFJBWEZIdG1DRk16?=
+ =?utf-8?B?bDVPZDk1dUhZL1hnQm8rajVrZExrTWw4ZGJJdlJtT2ttR2d4TGdTcTZlZk5B?=
+ =?utf-8?B?N1BFSEV3ZFI1RFdtcU9MaHdtZVlWRkNZOXdBSGdnR0RLWHQ3eFBDUlJRV0tQ?=
+ =?utf-8?Q?euE7XUuABFlzlrXA8kc0csu1TvzbIB/eXFfzwtOPFQG02?=
+x-ms-exchange-antispam-messagedata-1: qokcu6ws2Bjx/ZDwYIh51bE1JdZ/quB7SYQ=
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="=-G3k8BCSb/kxpF355YT/i"
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -99,458 +192,106 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked:
+	IRMKCTrblMtAJS8T/Yqcv5747AUAy9r8HeDVODjOIfgQmx8qN2GaZz8tV1dbTQl/WfL0d2Sx+2jhdlTYNOZ/63yNiwiPdGTjC3oQO4DqRDj28/JGeu83bVmnEB82SAA3VXMb5Wqeph07msqtMxyTIvtzStio2x5YWT0KmHKpQLkb3wHHoPN6Fyw4ObMdU5Jq60CtNfvoqaRCDqE7YGMvjdDQmcnF2sd5EvfebxsL+r/HVLaAKMGS/NLzRT6NxzLSveIK7ICPSMgY11+COu65ygadzNR5dFhK1KqPvauoEigYGkVv5rTiYS27C0rmbPSbw/CngjthDsSYmVZsyIFfPA==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	TSzvl7yHSOd3d124eUNbS/34AXK8AS8nYJWdSyJ8SHgEIZ5BSPcThbwte+lciU76lWjKxu/UPKMk4AGzQostJtSABNFj9UwjhemIz+6+OWS0YD0viyr7ESrdwDbY49AWXIz/2E0ARVBgcE9sBnqr3MZc3dBOxOt54F4BOmU7KPiep9Hm3B9cZ39x19H0MamoYzaLn8glVfGSY0DDCuAC+ZUUKdwdFpyFRA3/+i2ALgg5ARUiPBx5bw60hFVd6znXeXPmkj/Ov9PTKTAtVfktcCZd1Qi+luZfgS0+Z3TmLl+TgBQAfpwsXWLB7dbW8rKkmfkgczxOg0Leg248T2stUH2L5MRAxbTtTGULPaLuKLNrVphNJGxqVTUsqmisEKoV9XoE57s8cHLhnLFOOkLlNq0n0ymVtzXj/t3n3B95E91xNXOzgfdVkr+AYH+lMKNeYzJqVpWW9e/7FKCRndB/1N7WbgCnhUUY8kOsgQKAKtAJGDly8dDnkBR1RPnGuAoJpt1QfkKgHD1ypfMCZ9zIl+qpGkY8x2FpgR7Jnu7tkdeBXGmFtzJXB6l1jHWqZVmNkK4N6rEq8PHcHBdhhg8wF0gxPhvP22rxMkOswNI+ciM=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR10MB7505.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5ab47746-da41-4e51-89ac-08df5ce0ee2c
+X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 08:28:44.7318
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: CrODCj1jEjqkJ5hHvf0eI6+Ma5O1n2r7VdHQvnCe2mjpmM9aPbNQo9ZOnietTOXmbOktIiNM/uKSunYWmgKd6A+uGu6PMPNhPlhicPaLc8Y=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR10MB7595
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=884
+ spamscore=0 lowpriorityscore=0 bulkscore=0 suspectscore=0 phishscore=0
+ mlxscore=0 malwarescore=0 adultscore=0 classifier=spam adjust=0 reason=mlx
+ scancount=1 engine=8.22.0-2612040000 definitions=main-2612180033
+X-Proofpoint-ORIG-GUID: O2eXLUwGu5-sJk4s2DBMuaYziT2Dplia
+X-Authority-Analysis: v=2.4 cv=I5fw19gg c=1 sm=1 tr=0 ts=6b24eec1 cx=c_pps
+ a=OOZaFjgC48PWsiFpTAqLcw==:117 a=OOZaFjgC48PWsiFpTAqLcw==:17
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=GoEa3M9JfhUA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22 a=x0eKOSpe3m1H3M0S9YoZ:22
+ a=VwQbUJbxAAAA:8 a=LC4IVGwnloEH-uNZcS4A:9 a=QEXdDO2ut3YA:10
+ a=DD-tg2uh3X4pKF66SeAA:9 a=FfaGCDsud1wA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfX2uVDWGPnctL9
+ irx5DrREyXWshBdxB3UXkcp+9PoPa9FeJxjYyKBvLco58MZzuVYZX6HOQTTygLJJdb4BvhRiSq7
+ c+GaxhFsJyezW9waGUfBa+Zjmn8cY9Z8o7i3aSBFHjjr7yveneODSPOhX+nqMfqflB0+mEXTZjo
+ EBrEFYmt1u7bAIeMaldEtn9hwFf7ZE3IJr2mn+3gI0BHnMVWtGQYWnaZeW9u/j7oAr2SjuVMJ4j
+ 5aLWD/I2jTKSuV6IhYrOgp4DodDbwH8Lu/Iz9r0jZfJRi82jVW115seJb3YjhwnZggWvYvhv2KS
+ 72/NpK4X0G1zHDkMngwRsJNuuT0NCB9VHMIlUHBhmEfKoedJ3b/sCnOnJSDjMRFig20ck7yWCjQ
+ pn/r65JHe/crsNSlpOJ00iN4jrO76AS6Cb+wo8UcTKXXpg55TRbO5UOvkn0WnW25qGkwqdVbB8R
+ kEzYxb9GzEkZM24CFnA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfX6x3IbqCtG0ZH
+ Qj+Uq7an6FA5ti88I5JJEK8JB4K7Z4c1k/rkUh4bJMcGt2EJSXGuDCF4naIsDsb49umwyRro5mJ
+ 1Qpli9ob09qN38pXJsZ2DCe4HT2koyqLbA3r+YQStBS+Toq6DudJ
+X-Proofpoint-GUID: O2eXLUwGu5-sJk4s2DBMuaYziT2Dplia
 
-Hi Mark, Joel, Joseph, Heming, Andrew, and ocfs2 developers,
+--=-G3k8BCSb/kxpF355YT/i
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-We found a reproducible kernel BUG at fs/ocfs2/uptodate.c:509
-(BUG_ON(ocfs2_buffer_cached(ci, bh)) in ocfs2_set_new_buffer_uptodate())
-triggered on a clean mkfs.ocfs2 filesystem when
-ocfs2_extend_local_quota_file() fails after caching the newly mapped
-quota block buffer_head (for example, when ocfs2_start_trans() returns
--ENOMEM). The next normal quota allocation maps the same logical block
-oinfo->dqi_blocks and crashes immediately.
+On Fri, Dec 18 2026 at 13:03:41 +0530, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] ocfs2: rejected xattr block left cached in
+>   ocfs2_read_xattr_block()
+> --
+>=20
+> [...]
+>=20
+> Does this error path leave a rejected block cached in INODE_CACHE(inode)?
+>=20
+> When xb_blkno points to a journaled or dirty buffer (for example, another
+> inode's active metadata block), ocfs2_read_blocks() skips disk I/O and th=
+e
+> validate callback when buffer_jbd(bh) or buffer_dirty(bh) is set, then ad=
+ds
+> the block to INODE_CACHE(inode) via ocfs2_set_buffer_uptodate().
+>=20
+> If ocfs2_check_xattr_block_layout() then rejects it, brelse(tmp) leaves t=
+he
+> stale entry in the cache.  Under errors=3Dcontinue, if that block is late=
+r
+> freed and allocated to this inode via ocfs2_create_new_meta_bhs(),
+> ocfs2_set_new_buffer_uptodate() hits BUG_ON(ocfs2_buffer_cached(ci, bh)).
+>=20
+> Calling ocfs2_remove_from_cache(INODE_CACHE(inode), tmp) on error before
+> releasing tmp would clear the stale cache entry.
 
-Note on commit b10ef5d2c208 (CVE-2026-139389):
-Commit b10ef5d2c208 ("ocfs2: validate chunk and block counts of the local
-quota file") previously closed syzbot report 03aaa576f1daa1c1f2f0 (which
-had no reproducer) by adding mount-time validation in
-ocfs2_check_local_quota_info() against malformed on-disk quota headers.
-However, this crash still triggers 100% deterministically on unmodified
-mainline 7.4.0-rc6-g07aa4b02beee (with b10ef5d2c208 present, Not tainted)
-on a freshly formatted, valid mkfs.ocfs2 image with zero on-disk
-corruption.
+Ugh, sending a v8... I wish I could send a bump just for one patch.
 
-========================================================================
-1. Affected Versions
-========================================================================
+Thanks,
+Siddh
 
-- Verified deterministically on unmodified torvalds/linux mainline:
-  7.4.0-rc6-g07aa4b02beee (Not tainted, with commit b10ef5d2c208 present).
-- Also observed during fuzzing on linux-next 7.4.0-rc6-next-20261211
-  (commit b9e6e52465c9).
-- Historical origin: 9e33d69f553a ("ocfs2: Implementation of local and
-  global quota file handling").
+--=-G3k8BCSb/kxpF355YT/i
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
 
-========================================================================
-2. Root Cause Analysis (Mainline 7.4.0-rc6-g07aa4b02beee)
-========================================================================
+-----BEGIN PGP SIGNATURE-----
 
-1. A freshly formatted local-quota OCFS2 volume (mkfs.ocfs2 --fs-features=
-   local,usrquota) initializes aquota.user:0000 with dqi_chunks = 1,
-   dqi_blocks = 2 (block 0: local quota info; block 1: chunk 0 header
-   with dqc_free = 0). At mount time, ocfs2_check_local_quota_info()
-   succeeds normally.
+iQIzBAABCgAdFiEEQ4+7hHLv3y1dvdaRBwq/MEwk8ioFAmsk7rQACgkQBwq/MEwk
+8ir/Ww//bSa5h4S5ftCErbHDKWlda/XFsZmwoKhDJuL6+Fa2tsM0BKAOEpZRxCiN
+1G7kKZ5ApX/iHYVLboABkK+Tfae54JLLUeiG4cei5yaRV5L+YpkUsYR7fJHMazKu
+9qa7YOo29iBlHvkCkfK9uJDakgneLdZMEkZ3bP7gTViL51vFvXDsrpbehoGQIwv+
+vXy85dR0XXvGAoOImip1dYpie6W72TZ/kW/XrlJEb/6+agewOb7A/4rcLvRHjQMq
+ENwT1rrgN47vdT6DheS1p3KAXFR1Krq2dCfNFKfnonwyjFxYqfkVeIqGLdRAwvab
+q3fBsRd7LcanmGjaCqZY8DYyFQQHQF2yLl/wuToYkCnf+Hv0xu+K9133Ep7Oepe3
+DMNgAkN+Xge9MRXqyJMwvZkc5RP13g7rI1ai8vJYb9NTjv82dU8XmZ8D/UqpQogM
+7pc3BiZDrdbmQt3tQyGBPN6SAUde9wfW3A5Ywz7VlH/tCQqKsIhBvu/c3WfsdvSF
+GmEGUsC2DPNmS/3W0pqPiK63TMdDy44aBIImgZBUl17xwTfllhopZBhpImx+NIrb
+83MjDtouMR10vKTuOBkJHwJVtOQGWOmUWSK0tXw2q/Y/90KotaDpPvxmlSVM0/P3
+OSTtGL//iIyJglx08WgPMg6NJbmziCRTrv0PoPdE07V5GbyhZXU=
+=GC4k
+-----END PGP SIGNATURE-----
 
-2. On the first inode creation (e.g. mkdir()), __dquot_initialize() ->
-   dqget() -> ocfs2_acquire_dquot() -> ocfs2_create_local_dquot() finds
-   no free entry in chunk 0 and calls ocfs2_extend_local_quota_file()
-   (fs/ocfs2/quota_local.c:1126-1238):
-
-   - Lines 1154-1166: ocfs2_extend_no_holes() and
-     ocfs2_simple_size_update() extend lqinode on disk by sb->s_blocksize.
-   - Lines 1169-1180: ocfs2_extent_map_get_blocks(lqinode,
-     oinfo->dqi_blocks, &p_blkno, ...) maps logical block 2 to p_blkno,
-     and sb_getblk(sb, p_blkno) obtains bh.
-   - Line 1181: ocfs2_set_new_buffer_uptodate(INODE_CACHE(lqinode), bh)
-     inserts bh->b_blocknr (p_blkno) into lqinode's metadata cache.
-
-3. Immediately afterward (before oinfo->dqi_blocks++ at line 1220):
-
-       ocfs2_set_new_buffer_uptodate(INODE_CACHE(lqinode), bh);
-
-       /* Local quota info, chunk header and the new block we initialize */
-       handle = ocfs2_start_trans(OCFS2_SB(sb), ...);
-       if (IS_ERR(handle)) {
-           status = PTR_ERR(handle);
-           mlog_errno(status);
-           goto out;
-       }
-       status = ocfs2_journal_access_dq(handle, INODE_CACHE(lqinode), bh,
-                    OCFS2_JOURNAL_ACCESS_CREATE);
-       if (status < 0) {
-           mlog_errno(status);
-           goto out_trans;
-       }
-
-   When ocfs2_start_trans() at line 1184 (or ocfs2_journal_access_dq() at
-   lines 1193 / 1205) fails (e.g. -ENOMEM), execution jumps to out: /
-   out_trans: and returns ERR_PTR(status):
-   - oinfo->dqi_blocks is still 2 (unincremented),
-   - p_blkno remains cached in INODE_CACHE(lqinode) because
-     ocfs2_remove_from_cache(INODE_CACHE(lqinode), bh) is never called on
-     the error path (compare commit 737f34137844, "ocfs2: uncache inode
-     which has failed entering the group").
-
-4. On the very next normal mkdir() (with zero fault injection),
-   ocfs2_extend_local_quota_file() runs again with oinfo->dqi_blocks == 2,
-   maps the exact same p_blkno, obtains bh via sb_getblk(), and calls
-   ocfs2_set_new_buffer_uptodate(INODE_CACHE(lqinode), bh) at line 1181,
-   hitting:
-
-       BUG_ON(ocfs2_buffer_cached(ci, bh));   /* fs/ocfs2/uptodate.c:509 */
-
-Additional defects noticed in the same code paths (fs/ocfs2/quota_local.c):
-
-- Missing brelse(bh) in ocfs2_extend_local_quota_file():
-  bh = sb_getblk(sb, p_blkno) at line 1175 is never released via
-  brelse(bh) on either the normal return path (line 1233) or the error
-  paths (lines 1234-1237), leaking a buffer_head reference on every
-  extension attempt.
-- Sibling bug in ocfs2_local_quota_add_chunk() (lines 1006-1123):
-  ocfs2_set_new_buffer_uptodate() is called for bh at line 1052 and for
-  dbh at line 1080. If lines 1053, 1068, 1074, or 1081 fail before
-  oinfo->dqi_blocks += 2 (line 1093), out_trans: calls brelse(bh) and
-  brelse(dbh) without calling ocfs2_remove_from_cache(), leaving bh/dbh
-  cached for the unincremented oinfo->dqi_blocks and triggering the same
-  BUG_ON() on the next quota allocation.
-- Premature in-memory count mutation & repeated i_size growth on error:
-  In both ocfs2_local_quota_add_chunk() (lines 1093-1104) and
-  ocfs2_extend_local_quota_file() (lines 1220-1231), oinfo->dqi_blocks
-  (and oinfo->dqi_chunks) are incremented before ocfs2_local_write_info()
-  and ocfs2_commit_trans() succeed, without rolling back on error. Also,
-  lines 1014-1026 and 1154-1166 unconditionally grow i_size_read(lqinode)
-  even if a prior failed call already extended lqinode past
-  oinfo->dqi_blocks.
-
-========================================================================
-3. Decoded Mainline 7.4.0-rc6 (07aa4b02beee, Not tainted) Log
-========================================================================
-
-[    8.903923] JBD2: Ignoring recovery information on journal
-[    8.904560] ocfs2: Mounting device (7,0) on (node local, slot 0) with ordered data mode.
-[    8.904945] FAULT_INJECTION: forcing a failure.
-name failslab, interval 1, probability 0, space 0, times 0
-[    8.904950] CPU: 1 UID: 0 PID: 359 Comm: repro_ocfs2_cas Not tainted 7.4.0-rc6-g07aa4b02beee #1 PREEMPT(full)
-...
-[    8.905024] (repro_ocfs2_cas,359,1):ocfs2_start_trans:386 ERROR: status = -12
-[    8.905028] (repro_ocfs2_cas,359,1):ocfs2_extend_local_quota_file:1189 ERROR: status = -12
-[    8.905030] (repro_ocfs2_cas,359,1):ocfs2_acquire_dquot:904 ERROR: status = -12
-[    8.905044] (repro_ocfs2_cas,359,1):ocfs2_mknod:318 ERROR: status = -12
-[    8.905048] (repro_ocfs2_cas,359,1):ocfs2_mknod:507 ERROR: status = -12
-[    8.905050] (repro_ocfs2_cas,359,1):ocfs2_mkdir:663 ERROR: status = -12
-[    8.905278] ------------[ cut here ]------------
-[    8.905280] kernel BUG at fs/ocfs2/uptodate.c:509!
-[    8.905287] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-[    8.906158] CPU: 1 UID: 0 PID: 359 Comm: repro_ocfs2_cas Not tainted 7.4.0-rc6-g07aa4b02beee #1 PREEMPT(full)
-[    8.906158] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-[    8.906158] RIP: 0010:ocfs2_set_new_buffer_uptodate (fs/ocfs2/uptodate.c:509 (discriminator 1))
-...
-[    8.906158] Call Trace:
-[    8.906158]  <TASK>
-[    8.906158]  ocfs2_extend_local_quota_file (fs/ocfs2/quota_local.c:1181)
-[    8.906158]  ocfs2_create_local_dquot (fs/ocfs2/quota_local.c:1267)
-[    8.906158]  ocfs2_acquire_dquot (fs/ocfs2/quota_global.c:897)
-[    8.906158]  dqget (fs/quota/dquot.c:1018)
-[    8.906158]  __dquot_initialize (fs/quota/dquot.c:1478)
-[    8.906158]  ocfs2_get_init_inode (fs/ocfs2/namei.c:206)
-[    8.906158]  ocfs2_mknod (fs/ocfs2/namei.c:314)
-[    8.906158]  ocfs2_mkdir (fs/ocfs2/namei.c:661)
-[    8.906158]  vfs_mkdir (fs/namei.c:5428)
-[    8.906158]  filename_mkdirat (fs/namei.c:5461)
-[    8.906158]  __x64_sys_mkdir (fs/namei.c:5488 fs/namei.c:5485 fs/namei.c:5485)
-[    8.906158]  do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
-[    8.906158]  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-[    8.906158]  </TASK>
-
-========================================================================
-4. Standalone C Reproducer (Clean mkfs.ocfs2 + failslab)
-========================================================================
-
-Requires CONFIG_OCFS2_FS, CONFIG_QUOTA, CONFIG_FAULT_INJECTION,
-CONFIG_FAILSLAB, and CONFIG_FAULT_INJECTION_DEBUG_FS.
-
-Build and run on a freshly formatted 16 MiB OCFS2 image:
-
-  gcc -O2 -Wall -Wextra -o repro_ocfs2_case26 \
-    repro_ocfs2_quota_extend_uptodate_bug.c
-  truncate -s 16M clean.raw
-  mkfs.ocfs2 -F -b 1024 -C 4K -N 1 -J size=4M -M local \
-    --fs-features=local,usrquota clean.raw
-  cp clean.raw work.raw
-  DEV=$(losetup -f --show work.raw)
-  ./repro_ocfs2_case26 "$DEV" /mnt/ocfs2_test clean.raw work.raw
-
-Source (repro_ocfs2_quota_extend_uptodate_bug.c):
-
-// SPDX-License-Identifier: GPL-2.0
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <signal.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/ioctl.h>
-#include <sys/mount.h>
-#include <sys/stat.h>
-#include <sys/types.h>
-#include <sys/wait.h>
-#include <unistd.h>
-
-#ifndef BLKFLSBUF
-#define BLKFLSBUF _IO(0x12, 97)
-#endif
-
-static int write_str_file(const char *path, const char *val)
-{
-	int fd = open(path, O_WRONLY | O_CLOEXEC);
-	ssize_t len, n;
-	int saved;
-
-	if (fd < 0)
-		return -errno;
-	len = (ssize_t)strlen(val);
-	n = write(fd, val, (size_t)len);
-	saved = errno;
-	close(fd);
-	return (n == len) ? 0 : -(saved ? saved : EIO);
-}
-
-static void setup_failslab_debugfs(void)
-{
-	if (mount("debugfs", "/sys/kernel/debug", "debugfs", 0, NULL) < 0 &&
-	    errno != EBUSY)
-		perror("mount debugfs");
-
-	(void)write_str_file("/sys/kernel/debug/failslab/ignore-gfp-wait", "N");
-	(void)write_str_file("/sys/kernel/debug/failslab/task-filter", "N");
-}
-
-static void restore_failslab_debugfs(void)
-{
-	(void)write_str_file("/sys/kernel/debug/failslab/ignore-gfp-wait", "Y");
-}
-
-static int write_fail_nth(int fd, int nth)
-{
-	char buf[32];
-	int len, i;
-
-	if (fd < 0)
-		return -1;
-	len = snprintf(buf, sizeof(buf), "%d\n", nth);
-	if (len <= 0)
-		return -1;
-
-	for (i = 0; i < 16; i++) {
-		ssize_t n;
-
-		if (lseek(fd, 0, SEEK_SET) < 0 && errno != ESPIPE)
-			return -1;
-		n = write(fd, buf, (size_t)len);
-		if (n == len)
-			return 0;
-		if (errno != EFAULT && errno != ENOMEM)
-			return -1;
-	}
-	return -1;
-}
-
-static int copy_image_file(const char *src, const char *dst)
-{
-	static unsigned char buf[1 << 20];
-	int sfd, dfd;
-
-	sfd = open(src, O_RDONLY | O_CLOEXEC);
-	if (sfd < 0) {
-		perror("open clean_img");
-		return -1;
-	}
-	dfd = open(dst, O_WRONLY | O_CLOEXEC);
-	if (dfd < 0) {
-		perror("open work_img");
-		close(sfd);
-		return -1;
-	}
-	for (;;) {
-		ssize_t r = read(sfd, buf, sizeof(buf));
-		ssize_t off = 0;
-
-		if (r < 0) {
-			perror("read clean_img");
-			close(sfd);
-			close(dfd);
-			return -1;
-		}
-		if (r == 0)
-			break;
-		while (off < r) {
-			ssize_t w = write(dfd, buf + off, (size_t)(r - off));
-
-			if (w <= 0) {
-				perror("write work_img");
-				close(sfd);
-				close(dfd);
-				return -1;
-			}
-			off += w;
-		}
-	}
-	fsync(dfd);
-	close(dfd);
-	close(sfd);
-	return 0;
-}
-
-static void run_single_attempt(const char *dev, const char *mnt, int nth)
-{
-	char d1[512], d2[512];
-	int fail_fd, ret, err;
-
-	fail_fd = open("/proc/self/fail-nth", O_WRONLY | O_CLOEXEC);
-	if (fail_fd < 0) {
-		perror("open /proc/self/fail-nth");
-		_exit(2);
-	}
-
-	if (mount(dev, mnt, "ocfs2", 0, "heartbeat=none,usrquota") < 0) {
-		perror("mount ocfs2");
-		close(fail_fd);
-		_exit(2);
-	}
-
-	snprintf(d1, sizeof(d1), "%s/d1", mnt);
-	snprintf(d2, sizeof(d2), "%s/d2", mnt);
-
-	/*
-	 * Step 1: First mkdir() on a fresh mkfs.ocfs2 image (dqi_chunks=1,
-	 * dqi_blocks=2, dqc_free=0) initializes uid 0's local dquot and calls
-	 * ocfs2_extend_local_quota_file(). Inject -ENOMEM at 'nth'.
-	 */
-	if (write_fail_nth(fail_fd, nth) < 0) {
-		perror("arm fail-nth");
-		_exit(2);
-	}
-	ret = mkdir(d1, 0755);
-	err = errno;
-	(void)write_fail_nth(fail_fd, 0);
-	close(fail_fd);
-
-	if (ret < 0) {
-		printf("[nth=%d] first mkdir failed: %s (%d); "
-		       "calling second mkdir with fail-nth=0...\n",
-		       nth, strerror(err), err);
-		fflush(stdout);
-
-		/*
-		 * Step 2: Normal mkdir() with zero fault injection. When Step 1
-		 * failed at ocfs2_start_trans() right after
-		 * ocfs2_set_new_buffer_uptodate(), oinfo->dqi_blocks is still 2
-		 * while the block's buffer_head is already cached in
-		 * INODE_CACHE(lqinode), triggering BUG_ON(ocfs2_buffer_cached())
-		 * at fs/ocfs2/uptodate.c:509!
-		 */
-		(void)mkdir(d2, 0755);
-	}
-
-	if (umount(mnt) < 0)
-		umount2(mnt, MNT_DETACH);
-	_exit(0);
-}
-
-int main(int argc, char **argv)
-{
-	const char *dev, *mnt;
-	const char *clean_img = NULL, *work_img = NULL;
-	int start_nth = 15, end_nth = 55;
-	int nth;
-
-	if (argc == 4) {
-		dev = argv[1];
-		mnt = argv[2];
-		start_nth = atoi(argv[3]);
-		end_nth = start_nth;
-	} else if (argc >= 5) {
-		dev = argv[1];
-		mnt = argv[2];
-		clean_img = argv[3];
-		work_img = argv[4];
-		if (argc >= 6)
-			start_nth = atoi(argv[5]);
-		if (argc >= 7)
-			end_nth = atoi(argv[6]);
-	} else {
-		fprintf(stderr,
-			"Usage:\n"
-			"  %s <loop_dev> <mountpoint> <clean_img> <work_img> [start_nth [end_nth]]\n"
-			"  %s <loop_dev> <mountpoint> <exact_nth>\n",
-			argv[0], argv[0]);
-		return 2;
-	}
-
-	mkdir(mnt, 0755);
-	setup_failslab_debugfs();
-
-	for (nth = start_nth; nth <= end_nth; nth++) {
-		pid_t pid;
-		int st = 0;
-
-		if (clean_img && work_img) {
-			int bfd;
-
-			if (copy_image_file(clean_img, work_img) < 0) {
-				restore_failslab_debugfs();
-				return 1;
-			}
-			bfd = open(dev, O_RDONLY | O_CLOEXEC);
-			if (bfd >= 0) {
-				(void)ioctl(bfd, BLKFLSBUF, 0);
-				close(bfd);
-			}
-		}
-
-		pid = fork();
-		if (pid < 0) {
-			perror("fork");
-			restore_failslab_debugfs();
-			return 1;
-		}
-		if (pid == 0)
-			run_single_attempt(dev, mnt, nth);
-
-		if (waitpid(pid, &st, 0) < 0) {
-			perror("waitpid");
-			restore_failslab_debugfs();
-			return 1;
-		}
-		if (WIFSIGNALED(st)) {
-			printf("[nth=%d] Triggered kernel BUG (child killed by signal %d)!\n",
-			       nth, WTERMSIG(st));
-			restore_failslab_debugfs();
-			return 0;
-		}
-	}
-
-	restore_failslab_debugfs();
-	printf("Completed sweep [%d..%d] without hitting kernel BUG.\n",
-	       start_nth, end_nth);
-	return 1;
-}
-
-========================================================================
-5. Fix Discussion
-========================================================================
-
-In both ocfs2_extend_local_quota_file() and ocfs2_local_quota_add_chunk()
-(fs/ocfs2/quota_local.c):
-
-1. Start the journal transaction (ocfs2_start_trans()) before calling
-   ocfs2_set_new_buffer_uptodate(), and if any step fails after
-   ocfs2_set_new_buffer_uptodate() (before oinfo->dqi_blocks is committed),
-   uncache bh (and dbh in ocfs2_local_quota_add_chunk()) via
-   ocfs2_remove_from_cache(INODE_CACHE(lqinode), ...), matching commit
-   737f34137844 ("ocfs2: uncache inode which has failed entering the
-   group").
-2. Initialize bh = NULL in ocfs2_extend_local_quota_file() and call
-   brelse(bh) on both the success and error paths so bh is not leaked.
-3. Only extend lqinode when the required new end offset
-   ((u64)(oinfo->dqi_blocks + new_blocks) << sb->s_blocksize_bits) exceeds
-   i_size_read(lqinode), and avoid leaving oinfo->dqi_blocks /
-   oinfo->dqi_chunks incremented if ocfs2_local_write_info() fails.
-
-Best regards,
-Yifan Deng <cucdylandeng@gmail.com>
-Research Center for AISecurity, CUC (CyberUniCorn Team)
-School of Computer and Cyber Sciences, Communication University of China
+--=-G3k8BCSb/kxpF355YT/i--
