@@ -1,62 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593124;
-	b=MWgrtr31SS4EAuo3KH5bisAuR/FILcFLGTrxmfOpXAXi+msd71IMAfVAfnZ0C74NKt7l
-	 NwjPRY8+dhebxwUEl8AccD7vyHpAlfi70pVEnn829HoRL8NkkgyQTVTGMfe0NDsLTXphN
-	 CfpY3hleONYibYexasiCx6yvPFpyK7rprUnTiV34Rc7YPuaxoPDCccP7SfQy4DpF5c2Mj
-	 MXyFMFyMr6REwrK1T46V+kefME191Pp4C5AQ3RQ69TI1U0Y17bdEXXyM9DM5G936p9IKB
-	 tqlXq9rfAHTdSbK7u7w8//Pg01hIIhuYKYXKDTbiHrIRUW2T38RlXokzUxNSiXNyoEQ==
+	t=1797593882;
+	b=2HyjZbXHULPXWgocY4he3zQ5mFlrfdfsk6zAAqMjhzObRwqWqR07AH2c/qmfxgX8Gzu6
+	 AsK1GzKPTqXQSQzedp/vGIeV2ZPDgA1f24fvIssVCVdcBI12VWj76zV12dGWnd9Tgn/ni
+	 Cy/AcmLYcwv5OlOd07MbC1xDjGHnAaV+DE3KOe7Rh932ZJCPwxn0+qc4GbgSjxY25k0Ze
+	 kKA1XT61zkpTWKUxF0WxIe6LQtSes3lDrO7mtnHSV3xwX7/KKOji/AxyqB722UR+J9ckB
+	 xEi8rnm/pQvnqOxn+fz2uoDDIA35piikQsbbVQBomRE2iPeDnjOaBlu59IGln+Wfnww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593124;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=soXeugL/SUrj7cFCOQBMLRJcSOr8SC3iOLPuFNEiB6c=;
-	b=5e/P9YaHpMuTLX0XTDABesDTCaHLzGGnXXAESIoKQ0Z0tIcOQ5CV+wYa1iYV19byPbL+
-	 I3/AGVMMaPpW7108Ew9YmIoSwYGXVAiIYff+4d6ve2xfFEf6b7RjQdSJgwRtuIvhJRiWN
-	 bcmVkUQQwA8y6xFcdHC43gIwj3xgTAbS7kSl0jsZsq6len2G6U3NCcoK9SB8DAP+C4OEq
-	 bwA39otxSbM66lGmQKUf1nmcvV7Sl4yw9Y0zwQ6ZMl+bxYirZfM64HSs7r6SQ+OaS9Rq2
-	 hMPUmZbYrMbzGtgl8Dww9Dlh0f279wGEttXgAqkmJfqbS71H9wfJELNOiR/1r00qxww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593882;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=8kEOBTbecBXtJjwxx7h3zMFmjgZYATeyjZUxYhAX6EE=;
+	b=wr4BzRJZD/2E51e9lvmIscnZb5QTeusST8raK87m1FdJkcJ4U4KLysLfkP9B/DfoJpoP
+	 R2K0T+Qsw+FxBydQIPIhIedby9ZtBQgHtiNjNl9hKFyec5piPyGsBIFB2bcu1pPiA9/5+
+	 FG7tgSk7n8WZaD4QwLuY8/y+Zc79MkD+5+ChIuZfN9VVOYS3flgT9DveSqs4vcIp05KwW
+	 37+0L+SIFKjDdiejqQsEsaAds4dzBNDqUo1XWb++0FCe2KkseUjEFOW1cwB5/3Y+0q7sR
+	 NE+aBDrcc01xGNyEekPa5AJIn8vLASKhsqquSmgARgi4TmlUw71dsdl6riwGZPpCYCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pegaprox.com;
-	spf=pass smtp.mailfrom=pegaprox.com;
-	dkim=pass header.d=pegaprox.com header.i=@pegaprox.com header.a=rsa-sha256 header.s=protonmail header.b=ZFLJaPLK;
-	arc=none smtp.remote-ip=185.70.43.170
-Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSTEUCTa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A1C606A32D
-	for <ocfs2-devel@lists.linux.dev>; Fri, 18 Dec 2026 11:25:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12A1C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pegaprox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pegaprox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A934606A32D
+	for <ocfs2-devel@lists.linux.dev>; Fri, 18 Dec 2026 11:38:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pegaprox.com header.i=@pegaprox.com header.a=rsa-sha256 header.s=protonmail header.b=ZFLJaPLK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pegaprox.com;
-	s=protonmail; t=1797593121; x=1797852321;
-	bh=soXeugL/SUrj7cFCOQBMLRJcSOr8SC3iOLPuFNEiB6c=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=ZFLJaPLK5QqhZdNOiaw2NuHexcqq4BD2tnvgFtEbmF5Q7eyupzmsPvKsEU+SQmjBi
-	 atukDNBGBTzKVGPOMRdXMKURpENugJx3vL+F1r3B0bscdorSfuu/rbmH3y2N/Rl0fl
-	 7jdt/idXrrAS2gSUkRebFkK6TtRNDJTKYqVJzd1sP7vsAmbLo97arMwr97E+/RDtg3
-	 ZyBcBpMdqUWshej8xiHFYXzS38wTZbW2cmE8JQKxaIH0VN1MqP4u/uyS+1ex2NcfBo
-	 4+WLkWZ9nFWGNn4PCbWhiMucHxhGIWyY58hKLFfwnMmPZZgfrVkgA99PG5xAqoo7/y
-	 zpQXuTxiFDXCA==
-X-Pm-Submission-Id: 4jrQLJ6BwRz1DDqv
-From: Nico Schmidt <nico.schmidt@pegaprox.com>
-To: mark@fasheh.com,
-	jlbec@evilplan.org,
-	joseph.qi@linux.alibaba.com
-Cc: heming.zhao@suse.com,
-	ocfs2-devel@lists.linux.dev
-Subject: [PATCH 1/2] ocfs2: make fsync wait for the extent conversion of a direct write
-Date: Fri, 18 Dec 2026 12:23:44 +0100
-Message-ID: <20261218112310.901334-1-nico.schmidt@pegaprox.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218112309.901334-0-nico.schmidt@pegaprox.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSTEUCTa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCC0A1F000D9;
+	Fri, 18 Dec 2026 11:38:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797593882;
+	bh=8kEOBTbecBXtJjwxx7h3zMFmjgZYATeyjZUxYhAX6EE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TSTEUCTa7QeJIkAHPFxZ11G9pFtLhNO6hdPHwmyRQJIEbqySiS8oHIcmTZ5zgWNji
+	 EqxApNWGYKmNRiYRfu0PxOvv6Wh802trzQaYSsTgc4k/YNfN2DLE5OLpLtMI7rBx7s
+	 TEbK7Q2IvXIFGVZUrYeBCC0GHSTrgf4AyasZ8EDoulfzx7C61QWGB0/lc79ioonDIc
+	 kc4Ey2NYx5W6Ff2ppiy0G+ck8BMOrdQ8dd4/qp9oWsUweiGxwZee9ga2U0UwJI0xie
+	 0zvJLaGMESKc8EFYGytnJbglyH3ZF3jUl+Fw+vLd3ulPjxOkAtLuibMmrgPa7Y4cWB
+	 enNVFBO+ON4sg==
+Message-ID: <sashiko-outbox-277463@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] ocfs2: sync O_DSYNC and O_SYNC direct writes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nico Schmidt" <nico.schmidt@pegaprox.com>
+Cc: ocfs2-devel@lists.linux.dev, "Mark Fasheh" <mark@fasheh.com>, "Joel
+ Becker" <jlbec@evilplan.org>, "Joseph Qi" <joseph.qi@linux.alibaba.com>
+In-Reply-To: <20261218112310.901334-2-nico.schmidt@pegaprox.com>
 References: <20261218112309.901334-0-nico.schmidt@pegaprox.com>
+ <20261218112310.901334-2-nico.schmidt@pegaprox.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -66,64 +61,75 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 11:38:01 +0000
 
-An O_DIRECT write into a hole or into an unwritten extent inside i_size
-allocates the cluster as unwritten in ocfs2_dio_wr_get_block() and
-clears the unwritten flag in ocfs2_dio_end_io_write() once the data is
-on disk, each in a transaction of its own.  Neither transaction is
-recorded in the inode's fsync tids: ocfs2_write_end_nolock() skips
-ocfs2_update_inode_fsync_trans() for direct writes, and
-ocfs2_dio_end_io_write() only reaches it through ocfs2_set_inode_size()
-when the write extends i_size.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ocfs2: IS_SYNC(inode) bypasses generic_write_sync() for
+  direct writes
+- [Medium] ocfs2: generic_write_sync() called under inode_lock and
+  ocfs2_rw_lock
+--
 
-ocfs2_sync_file() waits for nothing but i_datasync_tid (i_sync_tid for
-fsync), so fdatasync(), fsync() and the generic_write_sync() of an
-O_DSYNC write completed by aio return as soon as the data is on disk,
-without committing the transaction that makes it reachable.  If the
-node crashes before the next journal commit, the journal replay leaves
-the range a hole or unwritten, and data the application was told is
-stable reads back as zeroes.  The window is the commit interval (5 s by
-default) unless something else forces a commit.  Overwrites of written
-blocks and writes that extend i_size are not affected.
+commit 1f3a6748fd035bf4a372c4ee95063f0023c92c41
+Author: Nico Schmidt <nico.schmidt@pegaprox.com>
 
-Record the conversion transaction in ocfs2_dio_end_io_write(), as the
-other extent tree changes do.  The allocation in ocfs2_dio_wr_get_block()
-is always followed by this conversion, in the same or a later
-transaction, so waiting for the conversion covers the allocation too.
+ocfs2: sync O_DSYNC and O_SYNC direct writes
 
-Reproduced on v7.4-rc5 in a QEMU guest (local mode volume, 1M
-clusters) with 64 KiB O_DIRECT writes into a sparse and into a
-fallocated file, each followed by fdatasync() or fsync() and then
-acknowledged to the host, and a hard reset of the guest: after the
-journal replay, every write acknowledged in the last 4.7 s read back as
-zeroes (47 or 48 of 85 per file; with commit=1, those of the last
-0.9 s).  xfstests generic/311 fails on "test 6 direct, nolockfs" for the
-same reason.  With this change no acknowledged write was lost, and
-generic/311 passes.
+This commit calls generic_write_sync() in ocfs2_file_write_iter() for
+direct writes that complete synchronously in the submitter, so that
+O_DSYNC, O_SYNC, RWF_DSYNC, and RWF_SYNC direct writes are flushed
+through ocfs2_sync_file().
 
-The analysis, the reproduction and this patch were prepared with the
-help of an AI coding assistant (Claude Code).
+> diff --git a/fs/ocfs2/file.c b/fs/ocfs2/file.c
+> index 82c88fa8e98fb..d7579ba380834 100644
+> --- a/fs/ocfs2/file.c
+> +++ b/fs/ocfs2/file.c
+> @@ -2547,6 +2547,13 @@ static ssize_t ocfs2_file_write_iter(struct kiocb =
+*iocb,
+>  			ret =3D filemap_fdatawait_range(file->f_mapping,
+>  						      iocb->ki_pos - written,
+>  						      iocb->ki_pos - 1);
+> +	} else if (direct_io) {
 
-Fixes: c15471f79506 ("ocfs2: fix sparse file & data ordering issue in direct io")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nico Schmidt <nico.schmidt@pegaprox.com>
----
- fs/ocfs2/aops.c | 1 +
- 1 file changed, 1 insertion(+)
+[Severity: Medium]
+Can a direct write on an IS_SYNC(inode) file (e.g. an -o sync mount or
+chattr +S) bypass this else-if branch?
 
-diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
-index 4acdbb708..fb2245349 100644
---- a/fs/ocfs2/aops.c
-+++ b/fs/ocfs2/aops.c
-@@ -2344,6 +2344,7 @@ static int ocfs2_dio_end_io_write(struct inode *inode,
- 			mlog_errno(ret);
- 			goto commit;
- 		}
-+		ocfs2_update_inode_fsync_trans(handle, inode, 1);
- 
- 		if (++batch == OCFS2_DIO_MARK_EXTENT_BATCH) {
- 			ocfs2_commit_trans(osb, handle);
--- 
-2.43.0
+The preceding if condition does not qualify IS_SYNC(inode) with
+!direct_io.  On a fast-path direct overwrite within i_size, no journal
+transaction is started, so jbd2_journal_force_commit() returns 0 without
+flushing the block device write cache.
 
+generic_write_sync() already handles IS_SYNC(inode) via iocb_is_dsync()
+and calls ocfs2_sync_file(), which issues blkdev_issue_flush() when no
+journal barrier covers the write.  Qualifying IS_SYNC(inode) with
+!direct_io (or handling direct_io first) would cover these writes too.
+
+> +		/*
+> +		 * Neither __generic_file_write_iter() nor the direct I/O code
+> +		 * syncs a direct write that completed here; only the
+> +		 * completion of an async one does.
+> +		 */
+> +		written =3D generic_write_sync(iocb, written);
+>  	}
+> =20
+>  out:
+
+[Severity: Medium]
+Does calling generic_write_sync() here hold inode_lock(inode) across the
+journal commit and device flush?
+
+inode_lock(inode) is not released until out_mutex:, so blocking in
+ocfs2_sync_file() serializes concurrent synchronous direct writers to
+the same file, defeats jbd2 group commit batching, and causes concurrent
+IOCB_NOWAIT writers to fail with -EAGAIN.
+
+On buffered fallback (such as inline data), ocfs2_dio_end_io() never
+runs, leaving cluster-wide ocfs2_rw_lock() held across the sync as well.
+Moving generic_write_sync() after inode_unlock(inode), as
+generic_file_write_iter() does, would avoid holding either lock.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218112309.9013=
+34-0-nico.schmidt@pegaprox.com?part=3D2
