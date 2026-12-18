@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797579222;
-	b=ccHvKqGwybQulfUeme8aVvjc9PRAPWP92wlhXixRgqHYRuFCVYg4XGTe7zGedAYGG4Ut
-	 r77kCdLl673OLuSubJ/9tS2y3DV/jIDBvW1PkVvxiexefhNOw5ZrhEeRsmM0N+i3dK27S
-	 9h7rtbXm0Pd5D185PCMxtkR5HJyhpSRb8Q6A/2x61jEDNBO0KWWLsBw27Op3LE6TO3b3u
-	 2k7G+d2dC0boBm9774ysthJONYL8M6Xn9inL06opBjyhl+jY+rFhx3z38b5cL6suXrZXe
-	 kY2y2NdJ/XhjogLjNMqbqIQuyEUuPlG84oBx2mWKJB/dGAL3Gd+mmZhEsy364gHx0jQ==
+	t=1797579764;
+	b=c8I3iycMNWhwMLVZ/jtf2Tsi1+R3BvZSehORAZinMpql74MrUZKe6W9IC+FZdmgTygO3
+	 MfOLE9nIbcNpNnY1IqIQkyisfqKDmiYWJcO6BIg/U9KIKhslwYAE2tRTqFzJn6Abj6f3p
+	 tkZjAibnP79zCuStZkV6Lccta8Ix/ey89N8Z/YslAaDxonvcY9sRjqfQM0VR64/0sDQ3n
+	 53izyR5dgWnyw1qIN+kMuZ8eymPcdmUxFaa158onyOXOnM9cPcf11ZNK5ehAStYtrbkU2
+	 EYPbllrPhr2333QNFvzMcW0P5FIohja2tkGvDanyhxGSCTdqcr6xW+sSvjzqSMPhmuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579764;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=chYwpMcD/94RB0oTjLISuhCitKi6q/zlOETrfZKW0ys=;
-	b=Xq29DU6esMqyKJiF4lRV6aLobcL+qREssA4BZBJD52dY+wInO1xBmiqkstdzN4wrDglb
-	 Cnw1GNO/gDR0/MXDljZVG0kiJ/t7maFw1O4VTp+men3nSfnHICCuScyw6LMQr/Po7HXE1
-	 DiWinSva2EUyJQQ8m6OUaotEPhVth0CoNLBeAvd5Rlh6U415zH7APsyS50Z7X/zfO7uaV
-	 VK/nhopxB/JVaT7F+vYcqAsv/Zt9LqhAjqkeq6pU7nK2tz6wABDMlnsI9Jmzi9SCuo2vc
-	 tklCQS1BeSipLW2KnsmwVTTwd+7CY7qo4H00FFWm+AjmG68PbuRmJ0rhaVvC2THd+Wg==
+	bh=y4q+bfbRx+K2tQm0/zLQshyvvjB6z0l4++qAm6iJy9M=;
+	b=N9y+QuPw9TypffwbjVOH4PramDH3G4jRsfT1RZ/rgcRDByHbebqWlQtfy39pVl6xewQW
+	 /pJwukhiInWfzEXg0bXBxeQj3olnGWf7VR9+r8y+T8TNys44N6e16Ri4XBLTZeCTL21Ib
+	 XCmYZpMsIksdR+Xw/IcXZ2VEjKTVDDhrsxorZTP9l05AsxrvRN/kKmrYo53BlxCgsYI7y
+	 95SWasPxQzrJL9O3sB5LTEDAlPlq6fSx4uBL4BLf2N4SNe3T0HYUMiBDGT1GdM8YQ42fi
+	 HrE4JhAaiqHdIGwrp8Kw4rWq5jAGd9ZERBul9j3auQHvoQdTpYcZqfF6oXWfMJzJ7+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNhqGMCQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiI45Fih;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C98E6606A32D
-	for <ocfs2-devel@lists.linux.dev>; Fri, 18 Dec 2026 07:33:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 464AA606A338
+	for <ocfs2-devel@lists.linux.dev>; Fri, 18 Dec 2026 07:42:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNhqGMCQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3706C1F000D9;
-	Fri, 18 Dec 2026 07:33:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiI45Fih
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99E431F000DA;
+	Fri, 18 Dec 2026 07:42:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797579222;
-	bh=chYwpMcD/94RB0oTjLISuhCitKi6q/zlOETrfZKW0ys=;
+	s=k20260515; t=1797579763;
+	bh=y4q+bfbRx+K2tQm0/zLQshyvvjB6z0l4++qAm6iJy9M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JNhqGMCQSkKoxsiflhmAxjMVSuvSKn880+GtSCRyp5HHTcaBRzhw3yfYJ+zE/wWGr
-	 a71A1LmmCmir/NmhKIXWQpAgz3bChecHyo7y3a/ttFm0jyjQy5eU0JduMN/rbIlEKW
-	 G/8FObS0ZZ0XVkqhX7xulNxqR740saS62HtRvlDa87v8weKafz6vIzVQDo2LpXnbSL
-	 nM5ymlsu23Wi8ZgW5RECz01maob4oMmAbEOYVFnLLRVn6HbQSVyJZJmpCwsTptPZH0
-	 9w4fC4c3w0JOhTrtMiVdAHNN/is9tH+WjiNJozR44MG4XSrbvyzCr0BdI7oULcjNtn
-	 +Gy68lkzMPH0Q==
-Message-ID: <sashiko-outbox-276917@kernel.org>
+	b=CiI45FihoyHBzpfl1yKFPkOvVu9WTHZAyZE3g/nJ6XrrucOC04X0iyIjPUl0OOaKV
+	 bzxaYdQwD7QiXPWJQ5LoLzdzyGGiABhGPg4HUxkH+Mn2e5qPiYKxWOb31vHG5CgvLA
+	 cpYVzGrlc7+CUioilBhJWv3BQquAP00ZHJXyZRGqpl/ulVLrfqcMJ8S2yq+LmkQ0pj
+	 qATp0kVsgJu2DDsjJ/3MBuiY2tT6oXeSJFh17BKqsqBudzi0MjEocBvrCrq0+eUgUO
+	 QBWfdRAeyTdkPIy+xz4BHpAeDLMri8JpSEvDqWo/1mYC853udYbhnAjvWlhMEt/xwJ
+	 cwOdPH27w948w==
+Message-ID: <sashiko-outbox-276939@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 04/12] ocfs2: check the layout of cached xattr blocks
+Subject: Re: [PATCH v7 00/12] Sashiko inspired OCFS2 fixes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Siddh Raman Pant" <siddh.raman.pant@oracle.com>
 Cc: ocfs2-devel@lists.linux.dev, "Mark Fasheh" <mark@fasheh.com>, "Joel
  Becker" <jlbec@evilplan.org>, "Joseph Qi" <joseph.qi@linux.alibaba.com>
-In-Reply-To: <f6c0fc8697d51e9a8c91b130b8b23362a9f6b201.1797578129.git.siddh.raman.pant@oracle.com>
+In-Reply-To: <cover.1797578129.git.siddh.raman.pant@oracle.com>
 References: <cover.1797578129.git.siddh.raman.pant@oracle.com>
- <f6c0fc8697d51e9a8c91b130b8b23362a9f6b201.1797578129.git.siddh.raman.pant@oracle.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ocfs2-devel@lists.linux.dev
@@ -61,86 +60,16 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 07:33:41 +0000
+Date: Fri, 18 Dec 2026 07:42:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ocfs2: rejected xattr block left cached in
-  ocfs2_read_xattr_block()
---
+Sashiko has finished reviewing this 12-patch series:
 
-commit fc0151c3db12c6fedef8d54b1ca0fe2ea0325d32
-Author: Siddh Raman Pant <siddh.raman.pant@oracle.com>
+- Patches 1-3 and 5-12: no issues found.
+- Patch 4 ("ocfs2: check the layout of cached xattr blocks"): 1
+  potential issue (1 Medium)
 
-ocfs2: check the layout of cached xattr blocks
-
-This commit rejects an inode pointing to itself as its xattr block and
-splits layout checks into ocfs2_check_xattr_block_layout() so
-ocfs2_read_xattr_block() validates cached reads as well as disk reads.
-
-Link: https://sashiko.dev/#/patchset/cover.1796465362.git.siddh.raman.pant@=
-oracle.com?part=3D3
-Link: https://sashiko.dev/#/patchset/cover.1796629656.git.siddh.raman.pant@=
-oracle.com?part=3D7
-
-> diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
-> index b113286f80dc0..9e9b3c59c5b69 100644
-> --- a/fs/ocfs2/xattr.c
-> +++ b/fs/ocfs2/xattr.c
-
-[ ... ]
-
-> @@ -613,12 +620,29 @@ static int ocfs2_read_xattr_block(struct inode *ino=
-de, u64 xb_blkno,
->  	int rc;
->  	struct buffer_head *tmp =3D *bh;
-> =20
-> +	if (xb_blkno =3D=3D OCFS2_I(inode)->ip_blkno)
-> +		return ocfs2_error(inode->i_sb,
-> +				   "Inode %llu points to itself as its xattr block\n",
-> +				   (unsigned long long)xb_blkno);
-> +
->  	rc =3D ocfs2_read_block(INODE_CACHE(inode), xb_blkno, &tmp,
->  			      ocfs2_validate_xattr_block);
-> +	if (rc)
-> +		return rc;
-> =20
-> -	/* If ocfs2_read_block() got us a new bh, pass it up. */
-> -	if (!rc && !*bh)
-> -		*bh =3D tmp;
-> +	/*
-> +	 * A cache hit can return a block previously read as external value
-> +	 * data. Check its layout before interpreting it as xattr metadata.
-> +	 * Only verify ECC on disk reads because the journal updates the
-> +	 * checksum when it freezes the buffer for writing.
-> +	 */
-> +	rc =3D ocfs2_check_xattr_block_layout(inode->i_sb, tmp);
-> +	if (!*bh) {
-> +		if (rc)
-> +			brelse(tmp);
-> +		else
-> +			*bh =3D tmp;
-> +	}
-> =20
->  	return rc;
->  }
-
-[Severity: Medium]
-Does this error path leave a rejected block cached in INODE_CACHE(inode)?
-
-When xb_blkno points to a journaled or dirty buffer (for example, another
-inode's active metadata block), ocfs2_read_blocks() skips disk I/O and the
-validate callback when buffer_jbd(bh) or buffer_dirty(bh) is set, then adds
-the block to INODE_CACHE(inode) via ocfs2_set_buffer_uptodate().
-
-If ocfs2_check_xattr_block_layout() then rejects it, brelse(tmp) leaves the
-stale entry in the cache.  Under errors=3Dcontinue, if that block is later
-freed and allocated to this inode via ocfs2_create_new_meta_bhs(),
-ocfs2_set_new_buffer_uptodate() hits BUG_ON(ocfs2_buffer_cached(ci, bh)).
-
-Calling ocfs2_remove_from_cache(INODE_CACHE(inode), tmp) on error before
-releasing tmp would clear the stale cache entry.
+A detailed review has been sent as a separate reply to patch 4.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797578129.gi=
-t.siddh.raman.pant@oracle.com?part=3D4
+t.siddh.raman.pant@oracle.com
