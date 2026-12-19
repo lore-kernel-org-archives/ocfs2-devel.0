@@ -1,57 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797688260;
-	b=0hIQYZK4Z2uvlZLYF/wYuQkv6h8TDiZ8wBEUyGtXEieNB2uM1n+wA4K45Ab9lmiYHv0D
-	 rgPr9VHSH76OC5E01HGLAKIHhXaUAWSK/DZ0SZMNqDwqyyCNomH/0ky3T34BvC/5qilUx
-	 pOByqnBwqZ6Y2pjsbB5lI7C9TXInkYEadokpWHyJ79vqgnk4TSpJ17ZBbTl+7NWoquWAA
-	 pZzuj8FTrgMTJtBCeSRF1p8BG/7AeyfTwkERQPgk9951ywMUPlA2wczq24bSKBT9gWh7/
-	 +k5rqj7g3won3Xfy3BzYEhpBjcCRhS1IaaBRAeA0vPv50GIRd22nd95jT1ZzBlfx6OA==
+	t=1797688448;
+	b=TVYsYozY951G27uGYcxcMWe2XLpL5c7V1973QA5/00pmwRR9g1UDu0Kx8hrUaMGSEkOf
+	 Xr69PmSojDRg3j/1jdpRAT90hhk1ywvx4h/FTI1MmhQWxzC8yjZWZyam45HjtfAZvdG9g
+	 848NfO+0px2UUWqm35PzGm+DkIuBBqWP7JGxhCxFxriTKjjHf+5Q+OZPT1tmb5K3AB8CN
+	 eZCR+VDTdmQGgcQh6UAxruGxvOmSWZ/+gWA+dpFF3QQPOVRID7iXurrfVEcOLg23S6k17
+	 Fw5RQwCUZSX292yq9Epy2G7/DnQLjaS1KyGgJnaRY3l5lVXisIUA75udJ1irembdk8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688260;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=VF0A4daq89B7EJ2m54Y0DKnlKE0CU6S1qO+F94n5Q7Q=;
-	b=YBpH005Ovr6CdHlTeQe8lmNTUEBx4DotHY5rTWgVVjL450uXck0fR14DyPq/uO6DCkO3
-	 5mP5XPmNdOKnNN68D9yTEXsN/VmuIQxy/R3srhL0W15SX9r63Bj/OZiH9JJ9blp7AoUrE
-	 lFkutv0oGbUYFnmA8cnPHYXkaVu8Xx42cKa+qBMAcUCfQ/5pfJ1Lrp/fqbLgF+bl/Uk46
-	 kpChw3Dsepu1G1a/lRU8Q8VDv4fG/GCxLZbS4lO/7uYVXaV5p0BT5knw8eTy0Z4Qej4Do
-	 Bhz/cgiw/uDVphW72gfft76d2Ad26WcnlZK2/14cOw/3vgSioOadZXOOp1w3YJmpi8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797688448;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=JbdJjlw9KqZTQm0QhUO/OExMt6D14f2kvdqr8arX3og=;
+	b=15OHvsrKIRwLVSwKAFBOB49e5IqN+aM/P4LbY6097mUCnqa6KlSDGPQP4l5yxFz6SK7o
+	 awov2cfkUAJF9l0BYQur5QXIo9a0O4ht63QMwUvdM8u/c3fD6iIcU+0qdXT+SSnrzPSF4
+	 78muGIrSMsW+3jufhcIltf9luvxBWbfd7SrpJdWphoXqv+lDThZuDF0cdyX9kAtZzn7sb
+	 KyeeO2PH1wxGWl1yx8YcSq3qILM0V4sNJ8IHSGIUPua28k4kBluyDJXrxV7iJqN42LH1X
+	 o+l8HYg1hi638Ub9BnvqLjKexlAnUDtTJXAIsk41HuAskx7xJDkNIOV9nKnj0WgvVqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INwn06Xo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yPadxo43;
+	arc=none smtp.remote-ip=115.124.30.101
+Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F3F606A32F
-	for <ocfs2-devel@lists.linux.dev>; Sat, 19 Dec 2026 13:50:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A220606A32F;
+	Sat, 19 Dec 2026 13:54:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A220606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INwn06Xo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 944681F000DA;
-	Sat, 19 Dec 2026 13:50:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797688259;
-	bh=VF0A4daq89B7EJ2m54Y0DKnlKE0CU6S1qO+F94n5Q7Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=INwn06Xoc5Eq2GHbVxRvjy/hcwawdobd4IGudlygnbWv8uzx8AZtz89zMJf1XM+VP
-	 z/KJ9jpzesl6YNKMrDKBPt+eIKuTlq53qHGeKOVCIwLp1nzaHneqDT90QnNv396k4Z
-	 FMPHPXrwshGAk/7M5/jhRBH+yDE+jxM2zPaFlg4igoh/6bXWyntebwED+kc2n+3Oxx
-	 77s1ReLZ5JjkoCopUWkyTRE2smEvdxtwqIUSN+0R/eZXg86pcELU+EMQGo6fhPdZMq
-	 WsJScN8RB6f5khvVYEQ8GntPmtfTzjA9QGcNqC8htuA2q7nAgc6huKGJfbcaUlkGMM
-	 Teg51n2Y8fDdg==
-Message-ID: <sashiko-outbox-279507@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ocfs2: reserve extend credits in
- ocfs2_add_refcount_flag()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joseph Qi" <joseph.qi@linux.alibaba.com>
-Cc: ocfs2-devel@lists.linux.dev, "Mark Fasheh" <mark@fasheh.com>, "Joel
- Becker" <jlbec@evilplan.org>
-In-Reply-To: <20261219133950.2368714-1-joseph.qi@linux.alibaba.com>
-References: <20261219133950.2368714-1-joseph.qi@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yPadxo43
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797688442; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=JbdJjlw9KqZTQm0QhUO/OExMt6D14f2kvdqr8arX3og=;
+	b=yPadxo43iPpF5d/UNvNlULxj9QI27qSUTcMFK8c+J+5RkLnIV9flSo0crUfTbCI92y+OZI9hmtu6ZgAUDXc0xfoI/uLQc6aNPTEdkEBbP/xBVKBYa0ukoKM8U4u5xlDik7jSXMTUm1hiSMBBOrDoVVaf1TkwPGy/udaeRc9vZ34=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R771e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHgqZeZ_1797688441;
+Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XHgqZeZ_1797688441 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sat, 19 Dec 2026 21:54:02 +0800
+Message-ID: <9823abaf-273b-4901-bfd5-1b94d5e56c81@linux.alibaba.com>
+Date: Sat, 19 Dec 2026 21:54:00 +0800
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -61,35 +53,75 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 13:50:59 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] jbd2: fix NULL superblock deref and lost error on
+ journal load failure
+To: sashiko-reviews@lists.linux.dev, tytso@mit.edu, Jan Kara <jack@suse.cz>
+Cc: linux-ext4@vger.kernel.org, ocfs2-devel@lists.linux.dev,
+ Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>
+References: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
+ <sashiko-outbox-279197@kernel.org>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <sashiko-outbox-279197@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> ocfs2_add_refcount_flag() reserves metadata blocks for a data extent tree
-> split via ocfs2_extend_meta_needed(data_et->et_root_el), but starts the
-> transaction with only credits =3D 1 plus the refcount-tree credits from
-> ocfs2_calc_refcount_meta_credits().  It never adds
-> ocfs2_calc_extend_credits() for data_et itself.
->=20
-> ocfs2_mark_extent_refcounted() can split data_et and grow the tree
-> (ocfs2_grow_tree() -> ocfs2_shift_tree_depth() / ocfs2_add_branch()).
-> When the extent list is full, dirtying the root, the edge blocks, the new
-> extent block and the suballocator bitmap consumes more credits than were
-> reserved, so jbd2_journal_dirty_metadata() hits
-> WARN_ON_ONCE(jbd2_handle_buffer_credits(handle) <=3D 0), returns -ENOSPC =
-and
-> aborts the journal, forcing the filesystem read-only:
->=20
->   WARNING: fs/jbd2/transaction.c:1598 at jbd2_journal_dirty_metadata
+
+
+On 12/19/26 3:45 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] jbd2: jbd2_journal_destroy() overwrites writeback error ret with
+>   -EIO
+> --
+> 
+> commit 15638d3b672fe4f68eb3f2efc5f3dcfca8bfa034
+> Author: Joseph Qi <joseph.qi@linux.alibaba.com>
+> 
+> jbd2: fix NULL superblock deref and lost error on journal load failure
+> 
+> This commit adds a NULL check for journal->j_sb_buffer in
+> jbd2_journal_update_sb_errno() and propagates the fs-dev writeback error
+> from jbd2_check_fs_dev_write_error() into jbd2_journal_destroy()'s return
+> value.
+> 
+> Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
+> 
+>> diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+>> index eb8e944f1f9e6..a8e4623aa00a2 100644
+>> --- a/fs/jbd2/journal.c
+>> +++ b/fs/jbd2/journal.c
+> 
 > [ ... ]
-> Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-> Closes: https://lore.kernel.org/ocfs2-devel/20261219061426.3847801-1-cucd=
-ylandeng@gmail.com/
-> Fixes: 110a045aca62 ("ocfs2: Add normal functions for reflink a normal fi=
-le's extents.")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+> 
+>> @@ -2179,8 +2183,10 @@ int jbd2_journal_destroy(journal_t *journal)
+>>  	 */
+>>  	if (!is_journal_aborted(journal)) {
+>>  		int ret = jbd2_check_fs_dev_write_error(journal);
+>> -		if (ret)
+>> +		if (ret) {
+>>  			jbd2_journal_abort(journal, ret);
+>> +			err = ret;
+>> +		}
+>>  	}
+>>  
+>>  	if (journal->j_sb_buffer) {
+> 
+> [Severity: Low]
+> Does the if (journal->j_sb_buffer) block below overwrite err = ret with -EIO
+> whenever j_sb_buffer is non-NULL?
+> 
+> Because jbd2_journal_abort() sets JBD2_ABORT, is_journal_aborted(journal) is
+> true on the next check, so the else branch unconditionally sets err = -EIO.
+> 
+> On a normal unmount after a non-EIO writeback error such as -ENOSPC,
+> jbd2_journal_destroy() loses that errno before returning it to callers like
+> ext4_put_super(), which passes -err to ext4_abort().  Guarding the fallback
+> with if (!err) err = -EIO preserves ret consistently.
+> 
 
-Sashiko has reviewed this patch and found no issues.
+Not sure if this is necessary since I preserve the behavior before.
+Please let me know if I should address it in v3.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219133950.2368=
-714-1-joseph.qi@linux.alibaba.com?part=3D1
+Thanks,
+Joseph
