@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797685617;
-	b=zQCUR/u24seY7m0rSNQTUiYF5hDzD+o1rQHu/5GPKwJXqxQntqSEkoZx9+Zlky3+LVV7
-	 OUq3areR1KsjOwaGHDJaY3fASPzN6b1Ll4VdWKtTMrthnEI8psuHsJ7gS+4vCNlh6By6q
-	 jzvfC24nbZ0XnZ8iTFJiFNzaP4M7e0cq+kjs28hl+FjDcFk1uWarlQ8UNJb8VUiHWL5gq
-	 2B9ZFsBlPRuAROlhJPpyF6yT5yi+6Ay2696yLbQ3q74DM2RV9xRf9OARTxuJQZ9MwH389
-	 zkVA4TPArrEK7dUhyPPKGhd4NEj5pX4RnwbJFE5xZsTHraSsH5UhA/1c7F47syyjVAQ==
+	t=1797687608;
+	b=WVm+qAqFxDSausIKBz1H5jmcJBLtKNK+HFi8plxHjE2u6MrfiZvXRjd0YHKRafWov8JD
+	 I3N+EyD7B2IXqjI3EgZxJDo1aPJRpxI5iGsDMPLuDegFDKTr7GUbGy8UPwrS3mzSzbSaF
+	 48jYi6XUHaQGc/LNFZFQy/flIYy1kO1ChJwLO6NCZumgrklsFDnqE//g6oCfD0gkKpN4k
+	 ZDVdM0TBwMgy+eODnlT6tINB0fP7dn5qSlbSvYyGX2szYM0SoKkJYOsopC30alR5Kvf7w
+	 nacaOEHQ0dpVInGytHJZZfOT4qqjW931qLUlrB/XjmpHd7g4iiuikAo408ljIPUMXyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797685617;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:Content-Type:
-	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
-	 X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=oNXjlAbizeTBcgwOnP3no4EzDsl3/m9aT79eTfDV434=;
-	b=tumo6Xa43Q8e660rcpfBhhvBfgLpK9+8FF4Z9VVhndCvTKnnBbSsRUjvNjyxPLjGUnom
-	 bo93wCPfo37SgIaY0idgoO6IlYDRjIEp1OVND4qIAv9v1BxvTaPWoydL7QGQzhkTjBpP+
-	 tPAwu6Ugqv+dKAxiUhj6A0m3DSpCOwWUrTlTjx0jS5Qhl7zlSMx15X0NzAX3aNfHyxWjr
-	 duH+k12OdBxGUYuuprSbtGQoSXKJ1lAxp54mXfF5D4DYah1/eViXK+ZioqUH4apjsS/Sc
-	 pM1xfMZ52MJ9kpnNYasOtKzva9JxP1G9zFd77djzP3SM3rE6cSENoHJGbOJgi4YNt0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687608;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fFL9coz4NTDHVXw9JOfMdDe0/3FYpmV1m0JSrzBMsOU=;
+	b=T0vhaYVx96WwRjTlfKsUVWcr6BsqShSa8zapm9p+Vcxs2Gd3DDxOxnF50NQd/q2tQS1O
+	 IE2ROpaw/m/vJAm9hy/Fju/ln1zFAehRPinqiso+WDJF+wdGmo0mMslZOutnoOmgoZ/UW
+	 ktdDu0l2Ce3MAsoJkob9pWoSDcoVSaKtqP2V0MJu9TdIRMM8BrVOJB9Qo2Xf5KlNRMKQ0
+	 F0iVydOPMCLFt07UtYoAS7plRXYFPaA0EI7rY2Fw5krHYpBfO3NsGbMk98vkCcFgVYgAX
+	 +IJr0dnrnMilVYPMvo4vkBizSAdzmUfNDHsDuEFvQqB3gAZ9O3nM7vz1N1EgGcPFxsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=m.fudan.edu.cn;
-	spf=pass smtp.mailfrom=m.fudan.edu.cn;
-	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=erhkSUOM;
-	arc=none smtp.remote-ip=54.254.200.92
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MHGBKPus;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34774606A32F
-	for <ocfs2-devel@lists.linux.dev>; Sat, 19 Dec 2026 13:06:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34774606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5B59606A32F
+	for <ocfs2-devel@lists.linux.dev>; Sat, 19 Dec 2026 13:40:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5B59606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=erhkSUOM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
-	s=sorc2401; t=1797685564;
-	bh=oNXjlAbizeTBcgwOnP3no4EzDsl3/m9aT79eTfDV434=;
-	h=From:Mime-Version:Subject:Message-Id:Date:To;
-	b=erhkSUOMQfjfUNpdW1p6Dj1XgvVf7g1oYCW2tqG8ZfhxuAT1kbC9VzmwM1kazHbny
-	 Zx4lXyXoq3WVyb5cIK13wOedYOaoOVsYVAC2p94AlHRyI7ocbjFoJf+t11PQ68Ebt2
-	 4Tps9H30zzY6eWmfqDyDafQKvD2APGlOx+17zAjI=
-X-QQ-mid: esmtpsz17t1797685559t83093017
-X-QQ-Originating-IP: Xk/xZd/ByOku5MyAExHj/Fl1ZlcTAxs3evT/8sS+LUU=
-Received: from smtpclient.apple ( [202.120.234.212])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 19 Dec 2026 21:05:56 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 12699283665280464682
-From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MHGBKPus
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797687603; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=fFL9coz4NTDHVXw9JOfMdDe0/3FYpmV1m0JSrzBMsOU=;
+	b=MHGBKPusWNCTSh5swaZNDMeIeMQfLbcKRVuv3BPGVC5YlpjWit+ZcuAi/7WEQh+XJCm68zXeTzq0gjlE+EsbdC7WfBQ8EeliUtVYHJgTSFagxAAajTalvYMATSoalltHquGcaST6HeB/zTao6jX0Aiogx+K6GyFJyl2/OpR1pbs=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XHgrFvR_1797687602;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XHgrFvR_1797687602 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sat, 19 Dec 2026 21:40:03 +0800
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Heming Zhao <heming.zhao@suse.com>
+Cc: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Yifan Deng <cucdylandeng@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ocfs2: reserve extend credits in ocfs2_add_refcount_flag()
+Date: Sat, 19 Dec 2026 21:39:50 +0800
+Message-Id: <20261219133950.2368714-1-joseph.qi@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.3
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -61,109 +64,71 @@ List-Subscribe: <mailto:ocfs2-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: [BUG] ocfs2: out-of-bounds read in ocfs2_dx_dir_lookup_rec()
-Message-Id: <D269140E-1A6C-422A-B028-D44735895233@m.fudan.edu.cn>
-Date: Sat, 19 Dec 2026 21:05:45 +0800
-Cc: Heming Zhao <heming.zhao@suse.com>,
- ocfs2-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org
-To: Mark Fasheh <mark@fasheh.com>,
- Joel Becker <jlbec@evilplan.org>,
- Joseph Qi <joseph.qi@linux.alibaba.com>
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
-X-QQ-XMAILINFO: OXWhkXa0b/rwhl5jf6GXsJ86WaB8CIyMkp86xH7PzH+q98IDiuXqv4kc
-	MJUD/d8fEE3YNizpknThHy1ZYi88E+KXy/+gdu5Wdun4vnlUWB3aYoU9UNy6HHqwYI/0vYc
-	uw+YB5XbXSeT1u0tQixCBQzxqJI8nKPq0+y+zwNAzROw4vEPp8ddGBhpwzUDnSIDWxZ1xr7
-	AgX9xGpz0JtLhNaAYjRr2nIhnnrK+Hwla3OO5cGXuH8vdSQrw+AANeF+xbvHZUxuqBGVI8u
-	s+i/trP1I6BMUF0RdVk19KeYZOAVUHEGtcSZN7OR00w3DiKcW8V/rCeJVdA8wTov1Nn1bTH
-	soecXX1cpREkJlUzZeIcVpwUBUUD4gqDnaYgHkNRjNuM6r+jpHrn6TkEQgxM7wQXar3RTdS
-	CUmXiSiyGSeTrqEt3/0rANrgEZIfvOqRHCmImE5M2yiXOEk1mgl1AcipaP6WSoABz/rpLTv
-	oCykGVAbEpFDqAO4rKwvN0dvngmSKthqRRegrbMSUU6KovAB7kn9mf4m0wqc668qnmCehXC
-	5fJslYePr2GaoI5vsriJfgT0ic3efrOSp8PHmpqdbVTc6oAi0AdBHclfh3jeyohfJhe1YvA
-	XA+uIB+3tan8ksMmUuC2kw4mO2tH6aqKR5JrhGBjOPs8xnG5wp8svzao375JPGHd6WFiW4Z
-	+z47OJcWLBW2XXtZjVdLrY6r5btKgMNtTyOZRtAAjhttJiPjTYmoh2g91mOdlt0V7Q4IkOJ
-	cBcg2njcUd50GP1AAyj+RTsH50kLqi4TStcXurZGwcyYMGSoa/B5VpQB1OjcMm4bxx3w996
-	AVRbHLENnv2zd9mw1EzP/4SPrrt41V7517LD3A6D3NY1JseAL0DOL6DA9ccsexqTCuvEAX3
-	9cqr/YXMW8xbdrqTjcNeR0xcGLGW/A+UtJxgtBkkh+krKFSztewTSIQ71pshJJsmqxW7/1m
-	u+QKUd0tydVTxj3hhZYDUETSt3xBBski0UKK0BY8uuj8BvwaDazjs8W19OWg1fShP2W6ECA
-	XRPFipnDAnLARZxFtnZTJqJbWu/YIJxl9nSTMsiw==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Mark, Joel, Joseph, and Heming,
+ocfs2_add_refcount_flag() reserves metadata blocks for a data extent tree
+split via ocfs2_extend_meta_needed(data_et->et_root_el), but starts the
+transaction with only credits = 1 plus the refcount-tree credits from
+ocfs2_calc_refcount_meta_credits().  It never adds
+ocfs2_calc_extend_credits() for data_et itself.
 
-Looking up an entry in a corrupted indexed directory on ocfs2 hits a
-4-byte out-of-bounds read in ocfs2_dx_dir_lookup_rec() on next-20261217
-(4ec6bc80cce1), even with the recent ocfs2_validate_dx_root() checks
-present.
+ocfs2_mark_extent_refcounted() can split data_et and grow the tree
+(ocfs2_grow_tree() -> ocfs2_shift_tree_depth() / ocfs2_add_branch()).
+When the extent list is full, dirtying the root, the edge blocks, the new
+extent block and the suballocator bitmap consumes more credits than were
+reserved, so jbd2_journal_dirty_metadata() hits
+WARN_ON_ONCE(jbd2_handle_buffer_credits(handle) <= 0), returns -ENOSPC and
+aborts the journal, forcing the filesystem read-only:
 
-In ocfs2_dx_dir_lookup_rec() (fs/ocfs2/dir.c:950-953), the loop starts
-at i =3D le16_to_cpu(el->l_next_free_rec) - 1 and reads rec->e_cpos from
-el->l_recs[i]. With an out-of-range l_next_free_rec, the read walks
-past the extent block buffer into an adjacent freed page (KASAN labels
-this "use-after-free" because the target physical page has refcount 0,
-though the access itself is an out-of-bounds read on el->l_recs[i]).
+  WARNING: fs/jbd2/transaction.c:1598 at jbd2_journal_dirty_metadata
+  ocfs2_journal_dirty (fs/ocfs2/journal.c:846)
+  ocfs2_grow_tree (fs/ocfs2/alloc.c:1476)
+  ocfs2_split_and_insert (fs/ocfs2/alloc.c:4990)
+  ocfs2_split_extent (fs/ocfs2/alloc.c:5172)
+  ocfs2_change_extent_flag (fs/ocfs2/alloc.c:5269)
+  ocfs2_add_refcount_flag (fs/ocfs2/refcounttree.c:3753)
+  ocfs2_reflink_remap_extent (fs/ocfs2/refcounttree.c:4613)
+  ocfs2_remap_file_range (fs/ocfs2/file.c:2788)
+  vfs_copy_file_range (fs/read_write.c:1581)
 
-Tested on:
-  linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
-  x86_64 QEMU, gcc 11.5.0
+This is reachable on a clean refcount-enabled volume with no fault
+injection: a file whose inode extent list is full, reflinked in a way
+that splits an extent.
 
-Config & reproducer:
-  =
-https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261=
-217.config
-  =
-https://raw.githubusercontent.com/pghk13/poc/main/ocfs2-ocfs2_dx_dir_looku=
-p_rec/repro.c
+Initialize credits with ocfs2_calc_extend_credits(sb, data_et->et_root_el)
+instead of 1.  That already accounts for the root_el / dinode update plus
+the suballocator and extent-block updates, matching what
+ocfs2_lock_refcount_allocators() does for ocfs2_add_refcounted_extent().
 
-  gcc -O2 -pthread repro.c -o repro && ./repro
+Reported-by: Yifan Deng <cucdylandeng@gmail.com>
+Closes: https://lore.kernel.org/ocfs2-devel/20261219061426.3847801-1-cucdylandeng@gmail.com/
+Fixes: 110a045aca62 ("ocfs2: Add normal functions for reflink a normal file's extents.")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+---
+ fs/ocfs2/refcounttree.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-KASAN report:
+diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+index 44a191f7e352..9aab4de178b3 100644
+--- a/fs/ocfs2/refcounttree.c
++++ b/fs/ocfs2/refcounttree.c
+@@ -3768,12 +3768,13 @@ int ocfs2_add_refcount_flag(struct inode *inode,
+ {
+ 	int ret;
+ 	handle_t *handle;
+-	int credits = 1, ref_blocks = 0;
++	int credits = 0, ref_blocks = 0;
+ 	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
+ 	struct ocfs2_alloc_context *meta_ac = NULL;
+ 
+ 	/* We need to be able to handle at least an extent tree split. */
+ 	ref_blocks = ocfs2_extend_meta_needed(data_et->et_root_el);
++	credits = ocfs2_calc_extend_credits(inode->i_sb, data_et->et_root_el);
+ 
+ 	ret = ocfs2_calc_refcount_meta_credits(inode->i_sb,
+ 					       ref_ci, ref_root_bh,
+-- 
+2.39.3
 
-BUG: KASAN: use-after-free in ocfs2_dx_dir_lookup_rec =
-(fs/ocfs2/dir.c:953)
-Read of size 4 at addr ff110000116590b0 by task poc/248
-
-CPU: 0 UID: 0 PID: 248 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 =
-PREEMPT(lazy)
-Call Trace:
-<TASK>
-dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-print_address_description.constprop.0 (mm/kasan/report.c:378)
-print_report (mm/kasan/report.c:482)
-kasan_report (mm/kasan/report.c:595)
-__asan_report_load4_noabort (mm/kasan/report_generic.c:380)
-ocfs2_dx_dir_lookup_rec (fs/ocfs2/dir.c:953)
-ocfs2_dx_dir_lookup (fs/ocfs2/dir.c:1007)
-__ocfs2_dx_dir_search (fs/ocfs2/dir.c:1065)
-ocfs2_find_entry_dx (fs/ocfs2/dir.c:1164 fs/ocfs2/dir.c:1217)
-ocfs2_find_entry (fs/ocfs2/dir.c:1254)
-ocfs2_find_files_on_disk (fs/ocfs2/dir.c:2191)
-ocfs2_lookup_ino_from_name (fs/ocfs2/dir.c:2213)
-ocfs2_lookup (fs/ocfs2/namei.c:123)
-lookup_open (fs/namei.c:1941 fs/namei.c:1933 fs/namei.c:4660)
-open_last_lookups (fs/namei.c:4896)
-path_openat (fs/namei.c:5135 (discriminator 1))
-do_file_open (fs/namei.c:5167)
-do_sys_openat2 (fs/open.c:1501 (discriminator 1))
-__x64_sys_openat (fs/open.c:1507 fs/open.c:1523 fs/open.c:1518 =
-fs/open.c:1518)
-</TASK>
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 =
-index:0xffffffffffffffff pfn:0x11659
-
-Memory state around the buggy address:
- ff11000011658f80: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
- ff11000011659000: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
->ff11000011659080: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
-                                     ^
- ff11000011659100: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
- ff11000011659180: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
-
-Thanks,
-Kun Hu=
