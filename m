@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797724252;
-	b=xY/a+Kk0Vn3E1al8VnO62OL69A0un2NzPbuAUOgK09CdmNWZ2pN3K0Eoi2PVA49E3z1t
-	 yRlY0rn6n2RAUR89M3+dtuDMvzMAbnO6MJPqhFVsRA7Xa71//b7lTG2oci0Bnl0Rk38BJ
-	 PS6+RZH+s5TknpUXLP7+b2zInr6iYyk0ELIVuwmG79WlZ43kLdv4Gz58tX9EGbH8y/R7g
-	 ipcOOi9stszN4m7AUhIbzx7lOENGrl6HedP+uGBb6KtKo6tL5rDU5B8bvatnj4sNZ3AAq
-	 hfCYl8UH7zBlKmxW5bH5e1oV2z2447GquglyAhLZQ/SQKfCnXzQN8VNdykGeDwERtVA==
+	t=1797724254;
+	b=C/aQCKby9QDsuYhSVnMDbZ6w3FdERVJLWed9pQs5RcVx1iJUyrJVe+UafBmP7c6UzEPD
+	 H1tD2uygI6drWVpiZwc8K/OX96qpZrtA/nCH6C10uCCg/l5rxElQbZu61rXE8NSpemirY
+	 gTkzoiNfyDwJLKqzn7kVGYLQeNAakzg1IC1DJbJw3TR65Lhyybm8yGWvjHNsqgsJOjnGL
+	 OPlkx5J1/4WMiYooNDumsSm86pDNl9xXT+NOiMEfg3kR7YGr0f43tO0wCf2UgJaIUhqUC
+	 cdohIyPGx39w40j+x1QSE93pOATzqbmN6NeTubudaXNBLba2ULT8LGun4zxcZiuf5tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797724252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797724254;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hwaPxQKYOq8Xx4fIlnBd3O7j9dDKujO35iFObLnaeR4=;
-	b=2ZvMUbL0Q/Sxmv4FQ5LhNtxiTRj1U5TTZa5KAtYNMEQ32/tJg5Xi3FGBeHGN/S04E4WX
-	 7mddyfcW7L4pYPzZ1CYdZFRJxEU3ISsv7sOC30anFuZ+kRZ0DPqmlVLAnXETMb5/pimDq
-	 DqW6vm+63mcL3NQDZwgenyXO9NkMyGaYk1C+awS2buECNNuFDbPi3eBID6/Zy4coGWLm/
-	 f2t40XoguvkyyFXUz+0jrO1XxUSCg/TpFT1My3bM5aJYC/2bKsB8VM/VnHBrb+Fnm4TDy
-	 qXuapp7juSiWJdSkghfWgHEj49YLQQAyOgzDpSNfHt8ps8NPPd01AzCH71Mp3JYd5ew==
+	bh=94Po6uJjUX6AbNCKo6FZK7VcKb1OwqWipyAjw40j9tI=;
+	b=5cV407l0rjOT6TXRvqHxYRA1+/uCD7nzIBzDDKAJv4e3nD8fqT7XGy2/I+qy0IbV2cnT
+	 T2n10apPaZPHj1oYDWePK31NUHG8lh+Uyl0Iq/kzYW7TpUO691zauBT5Z7PCQZQAN5H9J
+	 q3PATva52VXjESUAvRjPfyyI8rj1LWHARqfap3Qi5UVwH87MNN/DfFO0hu21RHr0gc35T
+	 s5YA883f9sI0N1zm+IMoLE6WaMDP5qpVnVof/40PBNf/93fr3uDqhoRBOojApRZkwpTXf
+	 +Yh0O/lLsOdTOFb8LdfH8/9a47W1m32JfT47/SpJymweg1sof1d9H5bxRBvvDcGxLvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LrRKmGF/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV1REP9y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8652606A32F
-	for <ocfs2-devel@lists.linux.dev>; Sat, 19 Dec 2026 23:50:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 176A9606A32F
+	for <ocfs2-devel@lists.linux.dev>; Sat, 19 Dec 2026 23:50:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LrRKmGF/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D139C1F000D9;
-	Sat, 19 Dec 2026 23:50:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV1REP9y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCF0E1F000D9;
+	Sat, 19 Dec 2026 23:50:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797724251;
-	bh=hwaPxQKYOq8Xx4fIlnBd3O7j9dDKujO35iFObLnaeR4=;
+	s=k20260515; t=1797724253;
+	bh=94Po6uJjUX6AbNCKo6FZK7VcKb1OwqWipyAjw40j9tI=;
 	h=From:To:Cc:Subject:Date;
-	b=LrRKmGF/oEcys+fdzHtGS91SDVC9K6xyYviCfCZqJjQ2eQjTMWdgpnVVzEumEgRRT
-	 ms6sKwXgl+dBw62Ey/SJF4ymtyK85nj4Z/Hb3/5XVPpNE+9IFpiRVUVI707DE4W1C8
-	 nPFB8EeL0LxPn4Za2+JaIBSYG483iek3SnQ12OfnDAixdTPw5deRV/z+VQk56A5FJE
-	 8UZ6m0RXA48sDjU7ieXAvcXHkEHQKR73+jUXEQpovm5oh/Cvp0EHLWy+3ZO1zyKhoY
-	 bilISqJOHiJ/+2+USBT4mOniVhax4WoGwq6SpCzd2oDfm0VEuoJH9rKSEefutogxyq
-	 her91p0V5VteA==
+	b=LV1REP9ybWWpnO1jcpFeZAZXoc3PdpYqtA/P5y/sPdymWPV/uyXlR7yIBmfmUxsR6
+	 ljB9f2TEVqC4R/6oy40/SK//C5jzvS8Uo6IGOOaKQhuWe5fT2HbQdduUXHxvHhATZt
+	 +0GDAp6r28Bar8cKG/ME6kFG9of6Yn4ptvE97xfp+5vgqsfvBF9hRuVcEi+oh6PKg+
+	 YCd8UBvPFA2A4Es293QM/dVcogVLb58xl/JzBiICWeS8Svcd8Rhrx0LvDCcqw+XKQP
+	 qrHca5GfiH0hXbdcqjOlfBDSPiVPZ9MFzfYScqYxlZsg9MHXQj4Gg5O4ZQP4CzskVk
+	 M+rj2ifYAyR/Q==
 From: Sasha Levin <sashal@kernel.org>
 To: Mark Fasheh <mark@fasheh.com>,
 	Joel Becker <jlbec@evilplan.org>,
 	Joseph Qi <joseph.qi@linux.alibaba.com>,
 	Andrew Morton <akpm@linux-foundation.org>
 Cc: Heming Zhao <heming.zhao@suse.com>,
+	"Darrick J. Wong" <djwong@kernel.org>,
 	ocfs2-devel@lists.linux.dev
-Subject: [PATCH] ocfs2/dlm: fix lock order inversion in dlm_reset_mleres_owner()
-Date: Sat, 19 Dec 2026 18:50:49 -0500
-Message-ID: <20261219235049.3714362-1-sashal@kernel.org>
+Subject: [PATCH 1/2] ocfs2: don't unlock the RW lock twice when remapping within one file
+Date: Sat, 19 Dec 2026 18:50:50 -0500
+Message-ID: <20261219235051.3716192-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
@@ -61,76 +62,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dlm_clean_master_list() calls dlm_reset_mleres_owner() with
-dlm->master_lock held, and the __dlm_lookup_lockres() there takes
-res->spinlock to test DLM_LOCK_RES_DROPPING_REF. The documented order,
-which dlm_master_request_handler() follows, is res->spinlock before
-dlm->master_lock. When a node dies during a lockres migration, lockdep on
-a node that holds the lockres can report a circular dependency, and then
-turns itself off:
+When a remap within one file fails to take the inode cluster lock,
+ocfs2_reflink_inodes_lock() releases the inode's RW cluster lock at
+out_rw2 and again at out_i2, although it took that lock only once. On a
+cluster mount the second release can hit BUG_ON(!lockres->l_ex_holders)
+in ocfs2_dec_holders(), for example when a signal interrupts a
+FICLONERANGE within one file on a mount with the "intr" option:
 
-  WARNING: possible circular locking dependency detected
-  o2hb-hb8/377 is trying to acquire lock:
-  (&res->spinlock){+.+.}-{3:3}, at: __dlm_lookup_lockres+0xb7/0x150
-  but task is already holding lock:
-  (&dlm->master_lock){+.+.}-{3:3}, at: dlm_clean_master_list+0x10a/0xbf0
+  kernel BUG at fs/ocfs2/dlmglue.c:857!
+  RIP: 0010:ocfs2_cluster_unlock+0x352/0x360
+  Call Trace:
+   ocfs2_rw_unlock+0xff/0x140
+   ocfs2_reflink_inodes_lock+0x42f/0x770
+   ocfs2_remap_file_range+0x16a/0x450
+   vfs_clone_file_range+0x2fc/0x540
 
-Look the lockres up with __dlm_lookup_lockres_full(), which takes no
-lockres lock, and test DLM_LOCK_RES_DROPPING_REF after dropping
-dlm->master_lock. As before, a lockres with that flag set counts as not
-found and the walk goes on. Update the comment in
-dlm_clean_master_list(), which said that the walk restarts whenever a
-lockres is found.
+Release the second RW lock only when two inodes were locked.
 
-Found with slockdep.
+Found while reading the code around a lockdep report from slockdep.
 
-Fixes: ba2bf2185121 ("ocfs2_dlm: fix cluster-wide refcounting of lock resources")
+Fixes: 29ac8e856cb3 ("ocfs2: implement the VFS clone_range, copy_range, and dedupe_range features")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ocfs2/dlm/dlmmaster.c | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ fs/ocfs2/refcounttree.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ocfs2/dlm/dlmmaster.c b/fs/ocfs2/dlm/dlmmaster.c
-index ea48c013f7fbb..fee44769a9662 100644
---- a/fs/ocfs2/dlm/dlmmaster.c
-+++ b/fs/ocfs2/dlm/dlmmaster.c
-@@ -3303,13 +3303,20 @@ static struct dlm_lock_resource *dlm_reset_mleres_owner(struct dlm_ctxt *dlm,
- 	struct dlm_lock_resource *res;
- 
- 	/* Find the lockres associated to the mle and set its owner to UNK */
--	res = __dlm_lookup_lockres(dlm, mle->mname, mle->mnamelen,
--				   mle->mnamehash);
-+	res = __dlm_lookup_lockres_full(dlm, mle->mname, mle->mnamelen,
-+					mle->mnamehash);
- 	if (res) {
- 		spin_unlock(&dlm->master_lock);
- 
--		/* move lockres onto recovery list */
- 		spin_lock(&res->spinlock);
-+		if (res->state & DLM_LOCK_RES_DROPPING_REF) {
-+			spin_unlock(&res->spinlock);
-+			dlm_lockres_put(res);
-+			spin_lock(&dlm->master_lock);
-+			return NULL;
-+		}
-+
-+		/* move lockres onto recovery list */
- 		dlm_set_lockres_owner(dlm, res, DLM_LOCK_RES_OWNER_UNKNOWN);
- 		dlm_move_lockres_to_recovery_list(dlm, res);
- 		spin_unlock(&res->spinlock);
-@@ -3436,11 +3443,7 @@ void dlm_clean_master_list(struct dlm_ctxt *dlm, u8 dead_node)
- 			     "%u to %u!\n", dlm->name, dead_node, mle->master,
- 			     mle->new_master);
- 
--			/* If we find a lockres associated with the mle, we've
--			 * hit this rare case that messes up our lock ordering.
--			 * If so, we need to drop the master lock so that we can
--			 * take the lockres lock, meaning that we will have to
--			 * restart from the head of list. */
-+			/* if a lockres was reset, the mle has been put */
- 			res = dlm_reset_mleres_owner(dlm, mle);
- 			if (res)
- 				/* restart */
+diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+index 44a191f7e3523..8929b48335e91 100644
+--- a/fs/ocfs2/refcounttree.c
++++ b/fs/ocfs2/refcounttree.c
+@@ -4942,7 +4942,8 @@ int ocfs2_reflink_inodes_lock(struct inode *s_inode,
+ 	ocfs2_inode_unlock(inode1, 1);
+ 	brelse(bh1);
+ out_rw2:
+-	ocfs2_rw_unlock(inode2, 1);
++	if (!same_inode)
++		ocfs2_rw_unlock(inode2, 1);
+ out_i2:
+ 	ocfs2_rw_unlock(inode1, 1);
+ out_i1:
 -- 
 2.53.0
 
