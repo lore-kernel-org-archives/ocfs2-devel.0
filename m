@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797648730;
-	b=vHTt5CFYlcgfS0SWNzLCU8647cYXkgDVjG5c/dzWOMBZW/k0YyEwRIke7t4Ebsu9f6DH
-	 Cg9BOg6m5MgEbBe8PR8ULAowIW7uQfv3IvEiTsSeMxW0e1Psvl2S9FhpF5X3qT0J20NEI
-	 rGMuUbEFdX3ZuMTgJ1ed9SrX7KEbBuQafB3kvahQT/1B+fOQQEerOro0DyHZvpRj9GyXQ
-	 LNS1Ny2QhmSOjST9BXsjZRfuUHcRWkC0dz/E4P5DJij+pHS2a8dDO1aznxbTb2uSKIIET
-	 6ENFq5cM4vOjAho1JJK38pLl+47RAz/MdHrr1FkFhJ1CRTq9Sx7kPjhpwcFJ38VPHAw==
+	t=1797648746;
+	b=ZeVzMonnj11NGfYazZej+8eZ6CHWQ40lZ679yBdbRmD6HyfS6RcqaGS3CiZi795nT3pk
+	 6yOa0Zq+qzRiHCLgNmjtNy4v0b7hpC5KVY2bxJl707mQWCQI7yPZ32VZokR+RuwYvL7Bg
+	 tJfCdX0jn5A4yvtMmnnF/5ThONTH1URvNonFnkhxkyFTQcS21XMTpE/Rd7sWJHwdL7Y4X
+	 tGplFRDizD1xbsvKmZ1JxZKbbl8OjG1u+zV7GavzfcQ4miwKUVz12Bop89ETyVaf/Horm
+	 IyME4FY3BYmyx8WlyiTstYHI0iPWGUgVZaIHCfBujasGr7T85Z+bDHjXYVm9nG+U54A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797648730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797648746;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=o0TKYPrkLKYQa/aBK229AOf2iZW8m6ev6bb+GDQ/o2s=;
-	b=Y17aOU/bFw7rUdYDCisLJSZTj904wAxJEKgahNdu71pBrblSi/WvIlHw79fdtPVBADMH
-	 wgoOP0D9L/YiE2aEW8h7PF+nLWL33wvlF0pENyJFFUbQY0gmCvjUCAHtR2yoT6dGyHfTR
-	 1LVUjJqs3xdEhc6oAwEZO1t1fHcNc70aKhE65nBIOIU4XdK69bLJqOwC8UcYuw0hzHt4z
-	 wsaIBUeds5vQvsRIWwDYV4/AvFnyoffosJ2M80NTtJY5Pc4Xpaco6IzR6AbEbBQOPOXx3
-	 bLJnpqhB1Tbafik5EcigcRzIvhDhCGaQDcu/sjC6E0OYNiSWIvVyIee5fU38ilFE4Hg==
+	bh=//GXYj95lpCM7UCppcVKL1JfdWFi91qQaE3QWNnOKp4=;
+	b=m/YetHAG9johjsRzmXqIJ6naPAatE2Lzf2U6nU5yq0vwMP7J37RUq1hEgZJyPrCwrdX/
+	 x/taEwWGFq+zHJpcJ1NNKXfYhtS/tri0/t/KKoQ93lpnyrKcbDHVcQcailWmrtJXLZFFW
+	 6xPB6h3IY6Uo8/F2JMSnDrcL8BtPoWfy7WUD8sCiXF0ew8kHR0x65f+oiMp0L7tCnUtXZ
+	 Lhxm17PaBp8xnGOtM1w+J5kCN+edTvUKwy8WyO0brt71LLg3PuuG0CaL45ZD96hyK5iMf
+	 ABIk6R6d+An9TBcGPsIFV6T4Do7DTNW2aJ4kOfKleaambeH91p+0mWw7v5bGOj8Rxqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHtnPPBn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foXubM3w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC23606A32D
-	for <ocfs2-devel@lists.linux.dev>; Sat, 19 Dec 2026 02:52:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1284B606A32D;
+	Sat, 19 Dec 2026 02:52:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHtnPPBn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C71B1F000D9;
-	Sat, 19 Dec 2026 02:52:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foXubM3w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 656591F000D9;
+	Sat, 19 Dec 2026 02:52:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797648729;
-	bh=o0TKYPrkLKYQa/aBK229AOf2iZW8m6ev6bb+GDQ/o2s=;
+	s=k20260515; t=1797648745;
+	bh=//GXYj95lpCM7UCppcVKL1JfdWFi91qQaE3QWNnOKp4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GHtnPPBnSgZOElESr+XdXKin6ZDYc0OO5voghraoTLsDiaUmWTijisjKgXY04x9q2
-	 ewoTpQfNcTWDRQbXD+NNkRFhoJyPvVFo7mQrbIIsL5PnLlv2EOBPM697+rYzpYqICI
-	 7YFo4lUBiNIkmx6lDW95Tul55AbRK8puQ9Jp1y7j/gdk7L6gn5gvXqjp4VZ6tPK75h
-	 yfjW7aHFmC9cT2jHvKtq7oZYgWAJugGRzMJwf5RX3P0W8cF/OWXAeE09P2ZC+bHqxv
-	 UwINZOwu9OUrjzTySbpW6XI41u5nGuJKR4sBiz2qEfPucF54caLE3aLFeSn2YxYcsP
-	 BFhHBuC6hbFOA==
-Message-ID: <sashiko-outbox-278935@kernel.org>
+	b=foXubM3wBmwmwzXGFRkDC3GJ6ibg5sBwzbfVlsXbd08/IOq4Sk54Lc3ilk5VRXFEk
+	 xplIt6HK/4pONUaDoHtqQRvxtUxYJVo5yA/fppD0AT44nURAlIfOJf5sJ8kYDF7nBf
+	 FuAlwmgZkZ8++W1XYNxX4of0L6pzKVTMu5hz0B9KwxIPBVATKsxjnyt+bezC/BHe5W
+	 W4VRJ8i2cwqSZU5E2qQx+qFxRMRhHGJ2PMTNrhVF5qJ2SZX7cS2Jd89EoSIQ8ljhK5
+	 aJGOk0YyL2cBgYq+7AeZ0Gxg2JB+tBgijfKlZipj28roiB/QSVal5FymRxjHuDx0hp
+	 ys+08hkUZl53w==
+Message-ID: <sashiko-outbox-278936@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ocfs2: uncache and release quota block on extension
- error path
+Subject: Re: [PATCH] jbd2: guard j_sb_buffer in
+ jbd2_journal_update_sb_errno()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Joseph Qi" <joseph.qi@linux.alibaba.com>
-Cc: ocfs2-devel@lists.linux.dev, "Mark Fasheh" <mark@fasheh.com>, "Joel
- Becker" <jlbec@evilplan.org>
-In-Reply-To: <20261219024024.495494-1-joseph.qi@linux.alibaba.com>
-References: <20261219024024.495494-1-joseph.qi@linux.alibaba.com>
+Cc: linux-ext4@vger.kernel.org, ocfs2-devel@lists.linux.dev, tytso@mit.edu, "Mark
+ Fasheh" <mark@fasheh.com>, "Joel Becker" <jlbec@evilplan.org>
+In-Reply-To: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
+References: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ocfs2-devel@lists.linux.dev
@@ -61,34 +61,75 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 02:52:08 +0000
+Date: Sat, 19 Dec 2026 02:52:25 +0000
 
-> ocfs2_extend_local_quota_file() marks the newly mapped quota block
-> uptodate in the inode metadata cache before it starts the journal
-> transaction.  When ocfs2_start_trans() or a later step fails, the error
-> path returns without uncaching the block and without advancing
-> oinfo->dqi_blocks.  The i_size growth has already been committed in its
-> own transaction, so the next quota allocation maps the same logical
-> block to the same physical block, and ocfs2_set_new_buffer_uptodate()
-> hits
->=20
->   kernel BUG at fs/ocfs2/uptodate.c:509!
->   BUG_ON(ocfs2_buffer_cached(ci, bh))
->=20
-> This is the same bug class that commit 737f34137844 ("ocfs2: uncache
-> inode which has failed entering the group") fixed in ocfs2_group_add();
-> the local quota paths never got the same treatment.  It triggers on a
-> [ ... ]
-> Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-> Link: https://lore.kernel.org/ocfs2-devel/20261218074937.3364500-1-cucdyl=
-andeng@gmail.com/
-> Fixes: 0e7f387bf386 ("ocfs2: Initialize blocks allocated to local quota f=
-ile")
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] jbd2: Fixes trailer cites wrong introducing commit f6f50e28f0cb
+--
+
+commit 5210adc5a2cde9ce779a18372acc7eb75d2a55cd
+Author: Joseph Qi <joseph.qi@linux.alibaba.com>
+
+> jbd2: guard j_sb_buffer in jbd2_journal_update_sb_errno()
+>
+> journal_fail_superblock() clears journal->j_sb_buffer when the journal
+> superblock cannot be validated or reset, so that jbd2_journal_destroy()
+> will not write back a bogus superblock.  jbd2_journal_destroy() guards
+> j_sb_buffer before writing the superblock, but it first calls
+> jbd2_journal_abort() when jbd2_check_fs_dev_write_error() reports a
+> writeback error, and jbd2_journal_abort() -> jbd2_journal_update_sb_errno=
+()
+> dereferences j_sb_buffer unconditionally:
+>
+>   BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
+>   Write of size 8 at addr 0000000000000000
+>   jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
+>   jbd2_journal_abort (fs/jbd2/journal.c:2628)
+>   jbd2_journal_destroy (fs/jbd2/journal.c:2179)
+>   ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
+>   ocfs2_mount_volume (fs/ocfs2/super.c:1817)
+>
+> This is reachable when mounting a corrupted ocfs2 image: ocfs2_journal_in=
+it()
+> marks the journal loaded, then jbd2_journal_load() -> journal_reset() fai=
+ls
+> with "Journal too short" and NULLs j_sb_buffer; the mount error path dest=
+roys
+> the journal and, if a fs-dev writeback error is recorded, aborts it and
+> dereferences the NULL j_sb_buffer.
+>
+> Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is NULL;
+> there is no superblock buffer to update in that case.  This also covers t=
+he
+> ext4 caller.
+>
+> Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
+> Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C8=
+2A3AE@m.fudan.edu.cn/
+> Fixes: f6f50e28f0cb ("jbd2: Fail to load a journal if it is too short")
 > Cc: <stable@vger.kernel.org>
 > Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 
-Sashiko has reviewed this patch and found no issues.
+[Severity: Low]
+Does the Fixes: tag point to the right commit?
+
+Commit f6f50e28f0cb ("jbd2: Fail to load a journal if it is too short")
+only added the too-short check in journal_reset(), before
+jbd2_journal_destroy() called jbd2_journal_abort() ahead of checking
+j_sb_buffer.
+
+Commit fcf37549ae19 ("jbd2: ensure abort the journal if detect IO error
+when writing original buffer back") added that jbd2_journal_abort() call,
+and 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
+made the NULL pointer dereference reachable on mount failure.
+
+Citing it with Cc: <stable@vger.kernel.org> will target older stable trees
+where this crash path does not exist.  Should this instead use:
+
+  Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq=
+")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219024024.4954=
-94-1-joseph.qi@linux.alibaba.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219024256.5048=
+43-1-joseph.qi@linux.alibaba.com?part=3D1
