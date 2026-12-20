@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797724649;
-	b=M3OZqGwJezd2EL5cUMR3ptCB6lvc/L5UmzF/SMFRoPyWFDGpAmUvD3FSZxx8swf96Kut
-	 hIiv3fJoEPfFNv5/HMO3KM8hDp+kJit0/bd682opo6D/MgxPwzlyb5GrLFWBTtItkDN6U
-	 CAkRK7FkEg/qbt4IcKOCRu+HqcCpzHgeyA0ATpEWjbr79ZONnASNZovwyieHHJy+K8Nre
-	 TZDbzwXYwuV9/KyiqCnZMtBbFpebSA1JddMNo9wgnRJVuyfNCx4NJANTJsL6/S1hlT31w
-	 zrqedVAWA1M84mAE5rWktSDOuXs1HHR6d7pPZWWbP3mZCiJpPDdEzQh/rIpSL9cgo+g==
+	t=1797724993;
+	b=uafqFz3QX7cK7tmTf8q9heb1vEbiDvGsZZJoVKWQKn+t/90twQBQuwht5jUu9GfX3KRo
+	 Q5uTefEaA+ZNEPGjZH3Q5dtTbA72yCEGQ238C0GdR0SF7n7PS4j1B2JIBedXmuQFDgDTj
+	 +qZSyGl4sngs1RfS8IFXu0fIX8G5KiDIcOqC1VY8PV6uzqXANH4VckCxEbhRk4nPo2jYh
+	 ijX/20vd7qUDBCvvqYCHeEfq6wSlqdVNzbcmQKz9tezGKyV803W0f4VLSQvViVD9lb7Jc
+	 n+o9c5HlKelD6OIP3DZmHT5iOqQRfhKdxVVjlYu4tiXtPSD3VwpF0G5Agao2n7SPPSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797724649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797724993;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PucePvHHFcZpXWu70zOvS5mnQ7ZVeigBrYpktcmRRa0=;
-	b=li3GA+fB4fZNSy1BVr9AOmltowUHauB9ZU4dot2XOU9Oznti+hre2hgth/ZT6+W4tNNL
-	 iPfTIQ/mbhRuKzRLT9cHvWAwGmTvPkyf/M3lrO0/QCf/SA2B5Ws0euus6/0ZpebRvpRRy
-	 9PY3vHRVY+VezC4n4WiCvadCn+9R5dj/hOjEITUTRl2eN6S6TGMPFSMxkJU/5vFxwhKV7
-	 A7i3NnR5OpTTQ7uAxfAycskKRBVr9y/ZGVnXniwkt8ZUswrADsJ4NlW+rMOyAu2Z7ZLos
-	 7r2r8Hcx/sZBEfRTc47Yp3MaUvNzA/uRxRAPYGdrGNbJWBvy/wzj6B4BIwp8163Xh5Q==
+	bh=5zYxHwoaf6qvlpJbSI/Y4klRbydebwU4iTqQJv052U8=;
+	b=PkkCHDphECkL6K+NcAnfztPpuans9OV5OfyvuUFE0gGjWEYC6IjWHSmfWvZ6887HfhmT
+	 xuBmr5F803JdeCq/5kLZgqHvnNWWcSpMMoyTuxfRcNBBkluYQuHAlQ8ojExyrmZzupVsG
+	 z+O9pxFg/LnKdK+zZNQYtwH22kHeCbGyz5xT6scIbk1YswL1siKfNP7IS8FSMCCSBue+Z
+	 nifmV3ro4l6j74cmIAcimBPWGpTXEWcZjseC28id0YtxPyTY3UBGSA9g9EX9V8dDLd2VS
+	 T21NuOMdowZRhOY97nNEZkaCY1KpAi3Rg9mhAx8I3eVa6sKfAQSE+FpGVDcMutpqYhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8wQhCh9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ry5yu47I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C37D606A32F
-	for <ocfs2-devel@lists.linux.dev>; Sat, 19 Dec 2026 23:57:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26896606A32F
+	for <ocfs2-devel@lists.linux.dev>; Sun, 20 Dec 2026 00:03:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8wQhCh9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9FBE1F000D9;
-	Sat, 19 Dec 2026 23:57:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ry5yu47I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 905EB1F000D9;
+	Sun, 20 Dec 2026 00:03:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797724648;
-	bh=PucePvHHFcZpXWu70zOvS5mnQ7ZVeigBrYpktcmRRa0=;
+	s=k20260515; t=1797724992;
+	bh=5zYxHwoaf6qvlpJbSI/Y4klRbydebwU4iTqQJv052U8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z8wQhCh9IzPdApFuEyQsWNvkz/wdBNiZbgCnMt++l9wHOMOKL+tBI8/ZXNIVNxkYh
-	 D4JCm3UlAtIrj3I2n3do9cnscFrDYVx7TcC2wCsQqWcyxQ2SJUZu7JbzsXLmCLAEEd
-	 +Ho0twfI73G/V2CXrQjqu2bYAfCEoFvKKsbeGyiEBcpWYJpLDZ0v2/o2LZ2JaD7Hkc
-	 QXhxTwF0PkcZGJNRlmWZTpNCKaZhAd+ZRD2yV7GQEMGiJIGJ1vszsWyKybSLCPLNso
-	 sEIqXLACLGvxuL7BEI/rNtLn1xUVBpRj0ceZ2wPX0wp4m/YUsk6PBdLpPxPuc9dTK5
-	 hTK67iffPvDIA==
-Message-ID: <sashiko-outbox-279939@kernel.org>
+	b=Ry5yu47I1W1Zy4GH/NLOfebly0O1Hi4KrBFZ/44zyviyBelMBUg0y8jxp6Bw0LgEl
+	 +ZiOhjInSZ10Sr3fdVFuunh9F05BARY4TOVGXanbwbiSHoPlJVKQ0p8sK68KWSivyZ
+	 IY8v7Nn2WWN43o4UlJ/eAUG47lW76AZhYcKCkzYMaXaq7mU/75py46s1pRXn1Hv2/q
+	 XtqG9TQjfv47eG1k7s0ZMKUH5Dern0w1LMh8/yAofJVT5IxfWTKk7yOySuSYZ3qt9d
+	 3RGYzS2oA2EqTfM50088UhP5U4WMHVeSPeEsAXKrDAoOOGIeyb53mhUMt34pxjRlPF
+	 ES1xHyXkkuaCw==
+Message-ID: <sashiko-outbox-279943@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ocfs2/dlm: fix lock order inversion in
- dlm_reset_mleres_owner()
+Subject: Re: [PATCH 1/2] ocfs2: don't unlock the RW lock twice when
+ remapping within one file
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sasha Levin" <sashal@kernel.org>
 Cc: ocfs2-devel@lists.linux.dev, "Mark Fasheh" <mark@fasheh.com>, "Joel
  Becker" <jlbec@evilplan.org>, "Joseph Qi" <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261219235049.3714362-1-sashal@kernel.org>
-References: <20261219235049.3714362-1-sashal@kernel.org>
+In-Reply-To: <20261219235051.3716192-1-sashal@kernel.org>
+References: <20261219235051.3716192-1-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ocfs2-devel@lists.linux.dev
@@ -61,37 +61,10 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 23:57:28 +0000
+Date: Sun, 20 Dec 2026 00:03:09 +0000
 
-> dlm_clean_master_list() calls dlm_reset_mleres_owner() with
-> dlm->master_lock held, and the __dlm_lookup_lockres() there takes
-> res->spinlock to test DLM_LOCK_RES_DROPPING_REF. The documented order,
-> which dlm_master_request_handler() follows, is res->spinlock before
-> dlm->master_lock. When a node dies during a lockres migration, lockdep on
-> a node that holds the lockres can report a circular dependency, and then
-> turns itself off:
->=20
->   WARNING: possible circular locking dependency detected
->   o2hb-hb8/377 is trying to acquire lock:
->   (&res->spinlock){+.+.}-{3:3}, at: __dlm_lookup_lockres+0xb7/0x150
->   but task is already holding lock:
->   (&dlm->master_lock){+.+.}-{3:3}, at: dlm_clean_master_list+0x10a/0xbf0
->=20
-> Look the lockres up with __dlm_lookup_lockres_full(), which takes no
-> lockres lock, and test DLM_LOCK_RES_DROPPING_REF after dropping
-> dlm->master_lock. As before, a lockres with that flag set counts as not
-> found and the walk goes on. Update the comment in
-> dlm_clean_master_list(), which said that the walk restarts whenever a
-> lockres is found.
->=20
-> Found with slockdep.
->=20
-> Fixes: ba2bf2185121 ("ocfs2_dlm: fix cluster-wide refcounting of lock res=
-ources")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-
-Sashiko has reviewed this patch and found no issues.
+Sashiko has reviewed this 2-patch series and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219235049.3714=
-362-1-sashal@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219235051.3716=
+192-1-sashal@kernel.org
