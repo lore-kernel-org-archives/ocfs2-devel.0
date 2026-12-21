@@ -1,98 +1,98 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862403;
-	b=ZC2Vet+DoeJAzWySlTDgy64ZXTbN9q82Rtk6NCtQhK3x8dVWZzCG+e1Yn2ZYJR5KJENw
-	 1VA3knKki3sYpT8j8n+CcJrK3S+9KM4BAyZYvlpFl3uoLd1FpCGvG2GkNP/JBE4nDPdF9
-	 Eb9dF1Kb9yBa1V1FP2YvRCCUWcaQoY9kXKq/n10dWhc8TbNK3SnMoixmKYZouYhOaHg1G
-	 OJcYHXk8FEEI+GNmwD1vCoskGEqyOEcfpUdJ9iOZk1YCR69kKdgpVTqB/hzhjI+cKWkvn
-	 bKjbehbpATX6duraI6zrtyMPKGWjfdqc4GJ6r3OYUuPXsIsB3mLglR57wmxPE6O0gWg==
+	t=1797863227;
+	b=g4VimEwWv6vXI4Ncq9VSYryqiwn4Qdj4sisTO/soWuQnefm/kDqSoSBf1qctD2//1N4a
+	 NOTwsAQroSvKCgaHu9bxvyEgTwcX+NasSWpdgIzBBCC020Q+6xj1hm8BDHuk+9yNZe7aM
+	 OTxq8e6PxsqAz+JRqwBOV+8/4UQsWSmiAbxZHbY5xL8g4ijpubucuZBFyeVge2S3l806V
+	 XgYZj0EcFx/p0241NQ6w9rAs7qv2w8rZIjp8Bf6A9zb5OKirBxyG6VbgzZfUF/F3+kXmB
+	 EZKRbHtUCNu0VBylQyLWcyUr39NjzsBxL/LrBgylnJgjHcE41PD92nK0Jl55i4d00TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862403;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863227;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=9PfHzkpcAfY5zD+yn0VcbXARx1N+QByeV5dbZvq2vAA=;
-	b=AS397UWG/7l6NjP8xpCGhvKG1420rlH8kNiUx86AOSC34o0vGP8FbFqj5lHjTONgRDPx
-	 7kWPfZx5ni6x0HyUmlamPq+fdu14ujOo5wQa00MuI56Qep6FNYjZuKNjO3JZN4cxEfjz0
-	 cUwBq7XKuhC2Ywx7r695RSjir1nl/foPti3ZINeIl4lKvLxVvPR5CfYbdNVU/G8D7Zv/A
-	 pQE8yDjTzJ46Obsl/+beduBm8gVC+pYWoYlCo4vzqSPT/qYUt8Rs39sctKsImpxWB5Esy
-	 MoOuugMSZZ6F9JqlunRe0AhpsSH+l7Xa16hY133jMkH/dzgKJFFEe9PeUCHEc/oy6Cw==
+	bh=/h46b2mshNRLR++t5mRYO7T+BL1P2vMwJO/JTcTHg08=;
+	b=conIkNzrFXcNvO7kTpQcZ2cdmpDr4unHyG0l5uft/5pKOJEIC3CoqfbM5DLQJCZcZi7R
+	 /vGetA9YKONH3QveHnvcocDmD7QBwo/6xsU88IojN3urgq+4/5uDC8iHsuBJQ2Ko4z3fV
+	 hbryI06G4v1i7KRY7lh7t3aAbv1SqvIkW3Mu4xmPRfPJSGtZi2koZymX8Ot5trRcMYKCr
+	 3KHDeERkPvzBw4XKWvwpxsMgdMKIkLtOMtUcVUZ3jREucUEHfztHxWJ/IoQDVHSYmlSuz
+	 WC2e3IZ0WFI4VbnTRmZv12DbW4i3lCHgab2IW652zKmZDWLQsA7KT0OKmoXjvYtBSYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=suse.cz;
 	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=BpCuOaT8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Bj1DhNxv;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=To4PFIOZ;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=J4ihR6ek;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=YWl0NGDv;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PD8IdCiA;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PwgZcbYn;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ACBK8jcq;
 	arc=none smtp.remote-ip=195.135.223.130
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 813B8606A333
-	for <ocfs2-devel@lists.linux.dev>; Mon, 21 Dec 2026 14:13:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 813B8606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E30A9606A31A
+	for <ocfs2-devel@lists.linux.dev>; Mon, 21 Dec 2026 14:27:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E30A9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=BpCuOaT8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Bj1DhNxv;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=To4PFIOZ;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=J4ihR6ek
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=YWl0NGDv;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PD8IdCiA;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PwgZcbYn;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ACBK8jcq
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 292C8224D8;
-	Mon, 21 Dec 2026 14:13:19 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id D0156220F4;
+	Mon, 21 Dec 2026 14:27:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797862400; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797863225; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9PfHzkpcAfY5zD+yn0VcbXARx1N+QByeV5dbZvq2vAA=;
-	b=BpCuOaT8w+xETZkFl+pW6znyRcM2iHD08ehSXurGVcyWigtCLapGpAf3BLscSqElYc3Duk
-	lCqSXoeGiifYFYdtDlIJVXHFrkE8SuaKb+A48Hu3J6RN5pw1EDmSDtLgdn22ykjBT7H8F6
-	alavCOtSpmO7OQOwRjmIOllzz0IOQkY=
+	bh=/h46b2mshNRLR++t5mRYO7T+BL1P2vMwJO/JTcTHg08=;
+	b=YWl0NGDvELi7Pi+jKPHJrS5FPz0IKsu3p/D+KAztWIAKHiVzGElNVKvYmKiskr1yC29X59
+	qFv+LWn/GNK9aM2x24e96VUMSIfUm8Dep/HB9a12qjWKDpRv6oKq6YHvIuWYhPAUUebWMp
+	h7SLwtQRH0WjCzo0FGoSY0G81TfWerM=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797862400;
+	s=susede2_ed25519; t=1797863225;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9PfHzkpcAfY5zD+yn0VcbXARx1N+QByeV5dbZvq2vAA=;
-	b=Bj1DhNxv5lldi9uHYitEfyE4S2+sYEnpq+qSzG7DLwt+u/F/SheGuNgQtnliFQv01AmoBn
-	GjM/kJ9fAkcbPaCg==
+	bh=/h46b2mshNRLR++t5mRYO7T+BL1P2vMwJO/JTcTHg08=;
+	b=PD8IdCiADt6w0vlTDvpIhnwq1g0MdBQmGvPzn5aZtwHi9r0HINYt4lRXnVqD9PYi5Y9zV2
+	Z0wALcdS+QDQy8Cw==
 Authentication-Results: smtp-out1.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797862399; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797863224; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9PfHzkpcAfY5zD+yn0VcbXARx1N+QByeV5dbZvq2vAA=;
-	b=To4PFIOZnI81Tf9Gna5YQkLMjKB1a/Kvgzn10xtcje8qz9oVKajdmAgns49xkvKVZ9G2W3
-	DIeDd4ZfXiMZuS12/h6aFiF/IYoe7ri3CzWEc2HfIsiD4ieCheoWqelgogsmEhx+rLE6nB
-	grautzC49WclkyJ9bIlqFyBivkSx4hM=
+	bh=/h46b2mshNRLR++t5mRYO7T+BL1P2vMwJO/JTcTHg08=;
+	b=PwgZcbYnE8IRznRqAaqyqfrsU/PNyzgfwh3wqxeL8Tm83eqpHdTPOLdn0iai5YScVFM5KE
+	MbCQWiDupuH5wSpq16J5p6eMnHHIBR4UMS6aaZH6Hskcz33xeyqRHUnvuhrHdEKT9EXftu
+	BmriI5Hm2Q5BMxPsSfgpfsAq7Js+7og=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797862399;
+	s=susede2_ed25519; t=1797863224;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9PfHzkpcAfY5zD+yn0VcbXARx1N+QByeV5dbZvq2vAA=;
-	b=J4ihR6ekUyPDF/gCPz/mEjTU868dJCyG7Irux0aCGDRRTXk/YjHzpOh5AF8RF5soFIdjpo
-	mLlv4F+tG1rPuoCw==
+	bh=/h46b2mshNRLR++t5mRYO7T+BL1P2vMwJO/JTcTHg08=;
+	b=ACBK8jcqFmVQ+zsAtTsG/FmCVpxPDhx9L0o17ftlf4Yy0BZH9WkIF1aB8oP3JR6wab1Sc+
+	38KtjX9LBSbFeBCg==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B46161339F;
-	Mon, 21 Dec 2026 14:13:18 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 483A11339F;
+	Mon, 21 Dec 2026 14:27:04 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id xfVuJ/4zKWtxBQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 21 Dec 2026 14:13:18 +0000
+	id Piw4DTg3KWskEgAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 21 Dec 2026 14:27:04 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 445F9192613; Mon, 21 Dec 2026 15:13:18 +0100 (CET)
-Date: Mon, 21 Dec 2026 15:13:18 +0100
+	id C6D4219261E; Mon, 21 Dec 2026 15:26:59 +0100 (CET)
+Date: Mon, 21 Dec 2026 15:26:59 +0100
 From: Jan Kara <jack@suse.cz>
 To: Joseph Qi <joseph.qi@linux.alibaba.com>
 Cc: Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>, 
@@ -100,9 +100,10 @@ Cc: Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>,
 	Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, linux-ext4@vger.kernel.org, 
 	ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org, Kun Hu <huk23@m.fudan.edu.cn>, 
 	stable@vger.kernel.org
-Subject: Re: [PATCH] jbd2: guard j_sb_buffer in jbd2_journal_update_sb_errno()
-Message-ID: <a7iwna3c5e55ym45huocja3ppkirkxb7norybk2uhloak7mxyd@l3e4353savv5>
-References: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
+Subject: Re: [PATCH v2] jbd2: fix NULL superblock deref and lost error on
+ journal load failure
+Message-ID: <ur7g5iyb7t4xncncyid4j75mikxfg5n5grb6datds5rg2fjqbd@esgioknac2bb>
+References: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -114,7 +115,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
+In-Reply-To: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
 X-Spam-Flag: NO
 X-Spam-Score: -12.80
 X-Spamd-Result: default: False [-12.80 / 50.00];
@@ -136,17 +137,19 @@ X-Spamd-Result: default: False [-12.80 / 50.00];
 	TO_DN_SOME(0.00)[];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,fudan.edu.cn:email,imap1.dmz-prg2.suse.org:helo,alibaba.com:email,suse.cz:email]
+	DBL_BLOCKED_OPENRESOLVER(0.00)[fudan.edu.cn:email,suse.com:email,imap1.dmz-prg2.suse.org:helo,suse.cz:email,alibaba.com:email]
 X-Spam-Level: 
 
-On Sat 19-12-26 10:42:56, Joseph Qi wrote:
+On Sat 19-12-26 15:29:58, Joseph Qi wrote:
 > journal_fail_superblock() clears journal->j_sb_buffer when the journal
 > superblock cannot be validated or reset, so that jbd2_journal_destroy()
-> will not write back a bogus superblock.  jbd2_journal_destroy() guards
-> j_sb_buffer before writing the superblock, but it first calls
-> jbd2_journal_abort() when jbd2_check_fs_dev_write_error() reports a
-> writeback error, and jbd2_journal_abort() -> jbd2_journal_update_sb_errno()
-> dereferences j_sb_buffer unconditionally:
+> will not write back a bogus superblock.  Two problems remain on that
+> path.
+> 
+> First, jbd2_journal_destroy() calls jbd2_journal_abort() when
+> jbd2_check_fs_dev_write_error() reports a writeback error, before it
+> checks j_sb_buffer.  jbd2_journal_abort() -> jbd2_journal_update_sb_errno()
+> dereferences j_sb_buffer unconditionally, so a NULL j_sb_buffer crashes:
 > 
 >   BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
 >   Write of size 8 at addr 0000000000000000
@@ -156,40 +159,48 @@ On Sat 19-12-26 10:42:56, Joseph Qi wrote:
 >   ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
 >   ocfs2_mount_volume (fs/ocfs2/super.c:1817)
 > 
-> This is reachable when mounting a corrupted ocfs2 image: ocfs2_journal_init()
-> marks the journal loaded, then jbd2_journal_load() -> journal_reset() fails
-> with "Journal too short" and NULLs j_sb_buffer; the mount error path destroys
-> the journal and, if a fs-dev writeback error is recorded, aborts it and
-> dereferences the NULL j_sb_buffer.
+> This is reachable when mounting a corrupted ocfs2 image:
+> ocfs2_journal_init() marks the journal loaded, then jbd2_journal_load()
+> -> journal_reset() fails with "Journal too short" and NULLs j_sb_buffer;
+> the mount error path destroys the journal and aborts it on a recorded
+> fs-dev writeback error.  Gating that abort on the fs-dev errseq, rather
+> than the checkpoint IO error flag, is what lets it fire on mount failure.
 > 
-> Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is NULL;
-> there is no superblock buffer to update in that case.  This also covers the
-> ext4 caller.
+> Second, that writeback error is passed to jbd2_journal_abort() but not
+> to the return value, and the only other place setting err (-EIO) is
+> inside the if (journal->j_sb_buffer) block.  With j_sb_buffer NULL,
+> jbd2_journal_destroy() returns 0 even though it aborted the journal.
+> ocfs2_journal_shutdown() then treats the destroy as successful and calls
+> ocfs2_journal_toggle_dirty(osb, 0, 0), clearing the dirty flag so the
+> next mount skips recovery that should have run.
+> 
+> Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is
+> NULL (there is no superblock buffer to update; this also covers the
+> ext4 caller), and propagate the writeback error to
+> jbd2_journal_destroy()'s return value so the caller does not mark the
+> journal clean after a failed writeback.
 > 
 > Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
 > Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
-> Fixes: f6f50e28f0cb ("jbd2: Fail to load a journal if it is too short")
+> Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
 > Cc: <stable@vger.kernel.org>
 > Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 
-This is OK as a quick fix for stable so feel free to add:
+Yeah, even better. Still feel free to add:
 
 Reviewed-by: Jan Kara <jack@suse.cz>
 
-Just as a suggestion, instead of setting j_sb_buffer to NULL, we could use
-BH_Verified bit to indicate whether the buffer is valid and if
-jbd2_write_superblock() would and jbd2_journal_destroy() would just avoid
-writing the sb if BH_Verified is not set. That would IMHO be overall
-cleaner and more robust approach.
+but my comment regarding BH_Verified still holds :)
 
 								Honza
 
+
 > ---
->  fs/jbd2/journal.c | 4 ++++
->  1 file changed, 4 insertions(+)
+>  fs/jbd2/journal.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
 > 
 > diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-> index a1d87655dde4..9d4efa824793 100644
+> index a1d87655dde4..1351d6d012cc 100644
 > --- a/fs/jbd2/journal.c
 > +++ b/fs/jbd2/journal.c
 > @@ -2053,6 +2053,10 @@ void jbd2_journal_update_sb_errno(journal_t *journal)
@@ -203,6 +214,18 @@ cleaner and more robust approach.
 >  	lock_buffer(journal->j_sb_buffer);
 >  	errcode = journal->j_errno;
 >  	if (errcode == -ESHUTDOWN)
+> @@ -2175,8 +2179,10 @@ int jbd2_journal_destroy(journal_t *journal)
+>  	 */
+>  	if (!is_journal_aborted(journal)) {
+>  		int ret = jbd2_check_fs_dev_write_error(journal);
+> -		if (ret)
+> +		if (ret) {
+>  			jbd2_journal_abort(journal, ret);
+> +			err = ret;
+> +		}
+>  	}
+>  
+>  	if (journal->j_sb_buffer) {
 > -- 
 > 2.39.3
 > 
