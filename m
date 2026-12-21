@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797860422;
-	b=asvJuUwGOhGe+P3Zq6yGyOZ5ZdgCDJIZeKlTCZekyEi3mlO7j4ACp2W1R4iVkRCsNAhh
-	 OTU2Yr8Z77O0h+560GXrTw8IBck1HgzMToPy2A7KwpaHfnhmu0hELgbyMijSifZAQnKx/
-	 W5DFq4/xk1zHlkCs8Veh1wk2P/oZhgvjF6Zjj/kkplY94uiV2c87bvYgRkDjbZiNllE+I
-	 5bMstx/o6pbGwQh+fxwmIPP1cpr5mXF8P+DdUEdZkFAsgxIuMJxMdHYDQHWfG3+Gsvku7
-	 ILmJafZYJnJ/m0Y9oZqvz/WnsPtZZRTO3gv8DakQt0jViLz/UOYJp12RQ9LarNlFiSA==
+	b=z0qLsWpW7DoCN6CHAUcNrN99Ixzf22gk/gM3QeIsrUlqJMqQ3aICVhx5TIN4j9CQ6MMj
+	 8P5lpxlxs/3G6bju+dELI9q6xjREz5MLfXOkamym6xorXcMnNng8IAzOCynrMhHALMJrA
+	 uq/R+w8Gx/jmff94TgJQ/6VSYxIai7X2kWXx5VxhNxpjzNlqPdsAgMkKUka0146FTWTke
+	 MtKX4LBcF5Y0H8nTwV4HMtWy+Gn/Wc49Cob37apBjVSaONebA4/Uy7rGnAqk7csyKMSf4
+	 UPz6y2qj+I9aJTMLiad6QQPFSotbhNbvuIwaC24o+NI5QFzvnT6SdK8xif2hXm2SDFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797860422;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GuAeDTU6ZHiVj7kCJ2u2l71sRa7L8Lgm2xGqhjiBruY=;
-	b=RgmxOYzH8OYdqID6k+tGNEHhiV9cZaf+jdXaZLs33CKPiz9mHWKddReBT6N6g2tNyvz0
-	 uAl4sfnXtw+kibY45eG5jvdxsg46ii0erIfUrwXSxiogVJcxV0peWAGToI3aDDHTPs5nr
-	 sg171FaCRgCc7b9cKgLOxwcgp9oazzMDfSMTFSjaUO0dftq0/xckWCke7Shq1yYPfN/YV
-	 JVTonqNNfTe6Fm2rd8ozjJa0pTIx8hsDqEcuaeERTZvI17dpCJN4T+Urn9pzPz3jLwJ6W
-	 xyzO+3RtHeWrhCSMI5rG6KEFrjK0obZ2gXTFQs0VM7vUa9MDc6muyCk1FNEZUT5e6CA==
+	bh=Vg9XZ5J8tzHWrhUldZat8LZKSwCbDZuDU4hnK+H9buU=;
+	b=YBuVOpjpfI9pEhaVJqus52DD1lln70zXg0ipZU054RFI/Q9oV8g1G4z0+e1Pk3XJ6dCl
+	 A4sSkuwu/Zwn7UIOgJ26iXvVIAp0WQks8i6hmMmpPx/Lh6gzQnNnga++g0q//Ia9KAwF9
+	 E4RMMhOlLZU6pKCQGwwRAPfq5vDZiSvR+g4H+09K564yrSOYPC5BKN5euTxRHzz3M/i2G
+	 AR2/sjH15v4fmoXwxgtNW86sr3k67B1rslrgbqCE81oiwo7YGB6cCnRRFjURvGp7kHB5w
+	 WNGu2UFpk29s3WAyqQ2urG6858x+WGO1vse+PkKvb3ltjf2RvoJreoXJ9mHdy5XIidw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=liKVVw4G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TgHl0Tr2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A7DC606A333
-	for <ocfs2-devel@lists.linux.dev>; Mon, 21 Dec 2026 13:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 688A7606A685
+	for <ocfs2-devel@lists.linux.dev>; Mon, 21 Dec 2026 13:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=liKVVw4G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 676511F000D9;
-	Mon, 21 Dec 2026 13:40:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TgHl0Tr2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1643A1F000DA;
+	Mon, 21 Dec 2026 13:40:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797860421;
-	bh=GuAeDTU6ZHiVj7kCJ2u2l71sRa7L8Lgm2xGqhjiBruY=;
+	s=k20260515; t=1797860422;
+	bh=Vg9XZ5J8tzHWrhUldZat8LZKSwCbDZuDU4hnK+H9buU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=liKVVw4GrhbSax6jilxkKv88dgNBIufM1XGuHuryJJFE6Vq2NW04TZJq1To++cWRp
-	 eq2lutB9G+ZrZeXvEJ7siqTp8fWUKB/hRl61tOTVV3o3VwfRFixrfAzAzgmXpbEjzL
-	 /I0qApT9FY1GK237pGDvhmR5azRqnuewJZ3ZILOhTiY/PUvgczgTwwAUpFHeSc8VBu
-	 O3rmAzJ75F3CgZy5cOwqYAE8nrVRe6VHiKPbXGC5Ya25m0K8C4MPclHxpWxpcAQ6yh
-	 OI7kxMWrNorKR4M/R80DwxhEvdEX1tF/LVUxLVNcWCclbIydTc/D4XWOTReaVjvIzI
-	 CzHnQLy9dtF/Q==
-Message-ID: <sashiko-outbox-281726@kernel.org>
+	b=TgHl0Tr24x05Y6WskXY6nq14VMP+MvOnGjbSkCgYHYaGJDV/uIMH5rgNMhI2Qtp+R
+	 6LqlPypq8xzCMPL7w4Aeo+7WH+A/8MX9jvinH3QirpnVUsPFwGHs47JdiBxPg9FsSD
+	 Jgax5sGrCuxtk6eWcx/ZuevCyBmuF6H5Gs64bgvUwNMERRRIYSSwa49me5UooqTDER
+	 eOddhkzNL6pLHCyuiHDmmpVS4hV5PIQJmmGrVTt0qxD0gd06eyv+rVtnQW2p41+inx
+	 LQxBntC3V5uRbGbbWQJTuXP4sNzpSb65y6rIlpzlNjPdDJlOYOQ93s4e+gTw5hZt9i
+	 1BfqGHtaZTVdA==
+Message-ID: <sashiko-outbox-281727@kernel.org>
 From: sashiko-bot@kernel.org
 Subject: Re: [PATCH 1/2] ocfs2/dlm: do not leave a BLOCK MLE hashed without
  its reference
@@ -63,59 +63,14 @@ Precedence: list
 MIME-Version: 1.0
 Date: Mon, 21 Dec 2026 13:40:21 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ocfs2/dlm: stale mle_cur_count when dlm_clean_block_mle()
-  mutates mle->type
---
+Sashiko has finished reviewing this 2-patch series:
 
-commit e0f29e04a8a59e48b5b25913da9420e27be020cd
-Author: Sasha Levin <sashal@kernel.org>
+- Patch 2: no issues found.
+- Patch 1 ("ocfs2/dlm: do not leave a BLOCK MLE hashed without i..."): 1
+  potential issue (1 Low)
 
-ocfs2/dlm: do not leave a BLOCK MLE hashed without its reference
-
-When the expected master of a DLM_MLE_BLOCK entry dies,
-dlm_clean_block_mle() now unhashes and detaches the entry only when
-nobody is waiting on it, and otherwise converts it to DLM_MLE_MASTER
-while keeping heartbeat events attached.
-
-> diff --git a/fs/ocfs2/dlm/dlmmaster.c b/fs/ocfs2/dlm/dlmmaster.c
-> index ea48c013f7fbb..b8ab8613c0a08 100644
-> --- a/fs/ocfs2/dlm/dlmmaster.c
-> +++ b/fs/ocfs2/dlm/dlmmaster.c
-> @@ -3354,17 +3354,24 @@ static void dlm_clean_block_mle(struct dlm_ctxt *=
-dlm,
->  		     "master\n", dead_node);
->  		spin_unlock(&mle->spinlock);
->  	} else {
-> -		/* Must drop the refcount by one since the assert_master will
-> -		 * never arrive. This may result in the mle being unlinked and
-> -		 * freed, but there may still be a process waiting in the
-> -		 * dlmlock path which is fine. */
-> +		/*
-> +		 * The base ref of a BLOCK mle belongs to the assert_master
-> +		 * of the expected master, which will never arrive. Drop it
-> +		 * together with the BLOCK entry. A local waiter keeps the
-> +		 * mle as a MASTER mle, still attached to heartbeat events so
-> +		 * that it sees the node down and restarts mastery.
-> +		 */
->  		mlog(0, "node %u was expected master\n", dead_node);
-> +		if (mle->inuse)
-> +			mle->type =3D DLM_MLE_MASTER;
-
-[Severity: Low]
-Does changing mle->type to DLM_MLE_MASTER here leave
-dlm->mle_cur_count[] out of sync?
-
-dlm_init_mle() increments dlm->mle_cur_count[DLM_MLE_BLOCK], while
-dlm_mle_release() decrements dlm->mle_cur_count[mle->type].  Each
-conversion therefore leaves the Blocking count inflated by one and
-drives the Mastery count negative in debugfs dlm_state.
-
-Decrementing dlm->mle_cur_count[DLM_MLE_BLOCK] and incrementing
-dlm->mle_cur_count[DLM_MLE_MASTER] here would keep the counters
-balanced.
+A detailed review has been sent as a separate reply to patch 1.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221132041.1884=
-170-1-sashal@kernel.org?part=3D1
+170-1-sashal@kernel.org
