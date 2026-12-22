@@ -1,109 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863227;
-	b=g4VimEwWv6vXI4Ncq9VSYryqiwn4Qdj4sisTO/soWuQnefm/kDqSoSBf1qctD2//1N4a
-	 NOTwsAQroSvKCgaHu9bxvyEgTwcX+NasSWpdgIzBBCC020Q+6xj1hm8BDHuk+9yNZe7aM
-	 OTxq8e6PxsqAz+JRqwBOV+8/4UQsWSmiAbxZHbY5xL8g4ijpubucuZBFyeVge2S3l806V
-	 XgYZj0EcFx/p0241NQ6w9rAs7qv2w8rZIjp8Bf6A9zb5OKirBxyG6VbgzZfUF/F3+kXmB
-	 EZKRbHtUCNu0VBylQyLWcyUr39NjzsBxL/LrBgylnJgjHcE41PD92nK0Jl55i4d00TA==
+	t=1797935421;
+	b=mDU7Hpn5hh/GU4NYV3ikOUUPTiCzohllwOBHaZsG+KAJA+Z7ZUGbJWloPU0S098d8lZM
+	 Jw1yzNj5oEayUEzF7ZRqEnDif0B5lD+dSs+I9qlR7aYLBiF+hke+FpY9E6COXa9IFykqi
+	 +7oMVMsmZVTpDYVe5aXhrNt9yo8/4H1ybvbpxJmwII6Ajk9AIlir/d3tfWR5vJDC+VwjN
+	 EqZJrhXIveZwKIWq8AwBjGXakU4IQpnBkaMVLFLAFp76J55F6XmKearvmUKCtA/AhslaR
+	 hklP0HlkRZkM6fbPylUN6QBgu91TBEOgr0h0+c8bRX2kx7D5pkl2pMRKWBOc3hBbHaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863227;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=/h46b2mshNRLR++t5mRYO7T+BL1P2vMwJO/JTcTHg08=;
-	b=conIkNzrFXcNvO7kTpQcZ2cdmpDr4unHyG0l5uft/5pKOJEIC3CoqfbM5DLQJCZcZi7R
-	 /vGetA9YKONH3QveHnvcocDmD7QBwo/6xsU88IojN3urgq+4/5uDC8iHsuBJQ2Ko4z3fV
-	 hbryI06G4v1i7KRY7lh7t3aAbv1SqvIkW3Mu4xmPRfPJSGtZi2koZymX8Ot5trRcMYKCr
-	 3KHDeERkPvzBw4XKWvwpxsMgdMKIkLtOMtUcVUZ3jREucUEHfztHxWJ/IoQDVHSYmlSuz
-	 WC2e3IZ0WFI4VbnTRmZv12DbW4i3lCHgab2IW652zKmZDWLQsA7KT0OKmoXjvYtBSYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935421;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/nhg6HoRxNmtQqbzgPLu4OuiVH4Lg4b628aIrDGBW3o=;
+	b=hujpS/4keS4kw1D/AbJnH/LSGTsG5Gdu8FcHwRdRaGVfF3ohK5Y+SagH3czCCQ/YPci0
+	 HG+Mo0tyc0LceMThzoIxAMFrUtqPGaqco+Ib3H9p62gr7xIB7Ulaj1lA+Aa3Js9QfEmuF
+	 Qf1AfbL8iQFGRJbMNWjozmK3l+kZL8s+x7WSki7ay1TBU/AlKGDPGlzKEFMDCQi2J7REp
+	 FuRxd4cvExI4J/2osNb3OI6v56BBVcy391AkcgxCENrM5vzaovfnQa9uPK5rWWa/vvZk3
+	 FDQ0q9BqQSkcPTLbT5sQYSvap039xxEhieOZdxSZib/VjwbPwz15iyNMEBJ4zH4c3Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=YWl0NGDv;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PD8IdCiA;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PwgZcbYn;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ACBK8jcq;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5YndwwA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E30A9606A31A
-	for <ocfs2-devel@lists.linux.dev>; Mon, 21 Dec 2026 14:27:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E30A9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6815D606A33C
+	for <ocfs2-devel@lists.linux.dev>; Tue, 22 Dec 2026 10:30:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=YWl0NGDv;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PD8IdCiA;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PwgZcbYn;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ACBK8jcq
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id D0156220F4;
-	Mon, 21 Dec 2026 14:27:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797863225; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/h46b2mshNRLR++t5mRYO7T+BL1P2vMwJO/JTcTHg08=;
-	b=YWl0NGDvELi7Pi+jKPHJrS5FPz0IKsu3p/D+KAztWIAKHiVzGElNVKvYmKiskr1yC29X59
-	qFv+LWn/GNK9aM2x24e96VUMSIfUm8Dep/HB9a12qjWKDpRv6oKq6YHvIuWYhPAUUebWMp
-	h7SLwtQRH0WjCzo0FGoSY0G81TfWerM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797863225;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/h46b2mshNRLR++t5mRYO7T+BL1P2vMwJO/JTcTHg08=;
-	b=PD8IdCiADt6w0vlTDvpIhnwq1g0MdBQmGvPzn5aZtwHi9r0HINYt4lRXnVqD9PYi5Y9zV2
-	Z0wALcdS+QDQy8Cw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797863224; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/h46b2mshNRLR++t5mRYO7T+BL1P2vMwJO/JTcTHg08=;
-	b=PwgZcbYnE8IRznRqAaqyqfrsU/PNyzgfwh3wqxeL8Tm83eqpHdTPOLdn0iai5YScVFM5KE
-	MbCQWiDupuH5wSpq16J5p6eMnHHIBR4UMS6aaZH6Hskcz33xeyqRHUnvuhrHdEKT9EXftu
-	BmriI5Hm2Q5BMxPsSfgpfsAq7Js+7og=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797863224;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/h46b2mshNRLR++t5mRYO7T+BL1P2vMwJO/JTcTHg08=;
-	b=ACBK8jcqFmVQ+zsAtTsG/FmCVpxPDhx9L0o17ftlf4Yy0BZH9WkIF1aB8oP3JR6wab1Sc+
-	38KtjX9LBSbFeBCg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 483A11339F;
-	Mon, 21 Dec 2026 14:27:04 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Piw4DTg3KWskEgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 21 Dec 2026 14:27:04 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id C6D4219261E; Mon, 21 Dec 2026 15:26:59 +0100 (CET)
-Date: Mon, 21 Dec 2026 15:26:59 +0100
-From: Jan Kara <jack@suse.cz>
-To: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>, 
-	Andrew Morton <akpm@linux-foundation.org>, Heming Zhao <heming.zhao@suse.com>, 
-	Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, linux-ext4@vger.kernel.org, 
-	ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org, Kun Hu <huk23@m.fudan.edu.cn>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] jbd2: fix NULL superblock deref and lost error on
- journal load failure
-Message-ID: <ur7g5iyb7t4xncncyid4j75mikxfg5n5grb6datds5rg2fjqbd@esgioknac2bb>
-References: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5YndwwA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84F561F000D9;
+	Tue, 22 Dec 2026 10:30:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797935421;
+	bh=/nhg6HoRxNmtQqbzgPLu4OuiVH4Lg4b628aIrDGBW3o=;
+	h=From:To:Cc:Subject:Date;
+	b=C5YndwwAVeRyW4EQC+odltlbfL4KooDaJhzlg8RHvc3vaGZrvgVpW1OIqaGJjn4AI
+	 FqoibkIhbPLjlNaxs6ZERxG6LODHX6CzqTDM4wxnqqet2/wam6tiYFuQIPvrcj4Go2
+	 5oSvjpvlfbGEco+Ij4sdnRYwrXXqXzHkdrOoD8o4SEVT5ByYPnWmIQ3zWmIjz+11tP
+	 5qeSof8/dA5RespKTkOFzJKvzUvOS3jrCB//vbDxQ32tQaVXBvxoR2P3tbrjOTHGtX
+	 QmeifrTM6c8bSOFpKt2mOiTdD8hdBdeplbNbxmrwHGtbUHMnFkfPI9F0Lwjc0yp4Qb
+	 nkMRnqgLqKfuQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Heming Zhao <heming.zhao@suse.com>,
+	ocfs2-devel@lists.linux.dev
+Subject: [PATCH] ocfs2/dlm: do not grant a new lock twice when its master dies
+Date: Tue, 22 Dec 2026 05:30:19 -0500
+Message-ID: <20261222103019.2405322-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -113,122 +59,122 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
-X-Spam-Flag: NO
-X-Spam-Score: -12.80
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[12];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[fudan.edu.cn:email,suse.com:email,imap1.dmz-prg2.suse.org:helo,suse.cz:email,alibaba.com:email]
-X-Spam-Level: 
+Content-Transfer-Encoding: 8bit
 
-On Sat 19-12-26 15:29:58, Joseph Qi wrote:
-> journal_fail_superblock() clears journal->j_sb_buffer when the journal
-> superblock cannot be validated or reset, so that jbd2_journal_destroy()
-> will not write back a bogus superblock.  Two problems remain on that
-> path.
-> 
-> First, jbd2_journal_destroy() calls jbd2_journal_abort() when
-> jbd2_check_fs_dev_write_error() reports a writeback error, before it
-> checks j_sb_buffer.  jbd2_journal_abort() -> jbd2_journal_update_sb_errno()
-> dereferences j_sb_buffer unconditionally, so a NULL j_sb_buffer crashes:
-> 
->   BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
->   Write of size 8 at addr 0000000000000000
->   jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
->   jbd2_journal_abort (fs/jbd2/journal.c:2628)
->   jbd2_journal_destroy (fs/jbd2/journal.c:2179)
->   ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
->   ocfs2_mount_volume (fs/ocfs2/super.c:1817)
-> 
-> This is reachable when mounting a corrupted ocfs2 image:
-> ocfs2_journal_init() marks the journal loaded, then jbd2_journal_load()
-> -> journal_reset() fails with "Journal too short" and NULLs j_sb_buffer;
-> the mount error path destroys the journal and aborts it on a recorded
-> fs-dev writeback error.  Gating that abort on the fs-dev errseq, rather
-> than the checkpoint IO error flag, is what lets it fire on mount failure.
-> 
-> Second, that writeback error is passed to jbd2_journal_abort() but not
-> to the return value, and the only other place setting err (-EIO) is
-> inside the if (journal->j_sb_buffer) block.  With j_sb_buffer NULL,
-> jbd2_journal_destroy() returns 0 even though it aborted the journal.
-> ocfs2_journal_shutdown() then treats the destroy as successful and calls
-> ocfs2_journal_toggle_dirty(osb, 0, 0), clearing the dirty flag so the
-> next mount skips recovery that should have run.
-> 
-> Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is
-> NULL (there is no superblock buffer to update; this also covers the
-> ext4 caller), and propagate the writeback error to
-> jbd2_journal_destroy()'s return value so the caller does not mark the
-> journal clean after a failed writeback.
-> 
-> Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
-> Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
-> Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+When the master of an o2dlm lock resource dies right after granting a
+new lock to another node, that node can get two ASTs for one dlmlock()
+call. ocfs2_dlmfs then hits the BUG in user_ast() and ocfs2 can hit the
+BUG() in ocfs2_locking_ast(), so the surviving node oopses as well.
 
-Yeah, even better. Still feel free to add:
+The master queues the AST of a lock it grants at once before it sends
+the CREATE reply, and the two are sent by different threads, so the AST
+can arrive first. If the master then dies before the reply goes out,
+dlm_proxy_ast_handler() has already moved the lock to the granted list
+and runs the AST, but dlmlock_remote() sees the request fail, takes the
+lock off the granted list and dlmlock() retries, so the new master can
+grant it again. If recovery scans the lock before dlmlock_remote() gets
+to it, it hits the BUG_ON() in dlm_move_lockres_to_recovery_list()
+instead.
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+Treat such a lock as granted: recovery keeps it on the granted list, and
+dlmlock_remote() keeps it when the reply was lost or recovery kept it.
 
-but my comment regarding BH_Verified still holds :)
+ (dlm-d8,388,0):user_ast:132 ERROR: Lockres h0_17, requested ivmode. flags 0x1
+ kernel BUG at fs/ocfs2/dlmfs/userdlm.c:132!
+ RIP: 0010:user_ast+0x4fb/0x500
+ Call Trace:
+  dlm_do_local_ast+0x2dc/0x440
+  dlm_thread+0x2ec1/0x3910
+  kthread+0x31b/0x3f0
 
-								Honza
+Found while reviewing a fix for a report from slockdep.
 
+Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+Based on mm-nonmm-unstable plus the dlm_reset_mleres_owner() lock order fix;
+needs neither it nor the pending dlmmaster.c pair, and applies to mainline.
 
-> ---
->  fs/jbd2/journal.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-> index a1d87655dde4..1351d6d012cc 100644
-> --- a/fs/jbd2/journal.c
-> +++ b/fs/jbd2/journal.c
-> @@ -2053,6 +2053,10 @@ void jbd2_journal_update_sb_errno(journal_t *journal)
->  	journal_superblock_t *sb = journal->j_superblock;
->  	int errcode;
->  
-> +	/* j_sb_buffer is NULL after journal_fail_superblock(); nothing to write */
-> +	if (!journal->j_sb_buffer)
-> +		return;
-> +
->  	lock_buffer(journal->j_sb_buffer);
->  	errcode = journal->j_errno;
->  	if (errcode == -ESHUTDOWN)
-> @@ -2175,8 +2179,10 @@ int jbd2_journal_destroy(journal_t *journal)
->  	 */
->  	if (!is_journal_aborted(journal)) {
->  		int ret = jbd2_check_fs_dev_write_error(journal);
-> -		if (ret)
-> +		if (ret) {
->  			jbd2_journal_abort(journal, ret);
-> +			err = ret;
-> +		}
->  	}
->  
->  	if (journal->j_sb_buffer) {
-> -- 
-> 2.39.3
-> 
+ fs/ocfs2/dlm/dlmlock.c     | 20 +++++++++++++++++---
+ fs/ocfs2/dlm/dlmrecovery.c |  3 +++
+ 2 files changed, 20 insertions(+), 3 deletions(-)
+
+diff --git a/fs/ocfs2/dlm/dlmlock.c b/fs/ocfs2/dlm/dlmlock.c
+index 660237c0d7cde..9e06b12a12235 100644
+--- a/fs/ocfs2/dlm/dlmlock.c
++++ b/fs/ocfs2/dlm/dlmlock.c
+@@ -42,7 +42,8 @@ static u64 dlm_next_cookie = 1;
+ 
+ static enum dlm_status dlm_send_remote_lock_request(struct dlm_ctxt *dlm,
+ 					       struct dlm_lock_resource *res,
+-					       struct dlm_lock *lock, int flags);
++					       struct dlm_lock *lock, int flags,
++					       bool *reply_lost);
+ static void dlm_init_lock(struct dlm_lock *newlock, int type,
+ 			  u8 node, u64 cookie);
+ static void dlm_lock_release(struct kref *kref);
+@@ -204,6 +205,7 @@ static enum dlm_status dlmlock_remote(struct dlm_ctxt *dlm,
+ {
+ 	enum dlm_status status = DLM_DENIED;
+ 	int lockres_changed = 1;
++	bool reply_lost = false;
+ 
+ 	mlog(0, "type=%d, lockres %.*s, flags = 0x%x\n",
+ 	     lock->ml.type, res->lockname.len,
+@@ -229,10 +231,19 @@ static enum dlm_status dlmlock_remote(struct dlm_ctxt *dlm,
+ 
+ 	/* spec seems to say that you will get DLM_NORMAL when the lock
+ 	 * has been queued, meaning we need to wait for a reply here. */
+-	status = dlm_send_remote_lock_request(dlm, res, lock, flags);
++	status = dlm_send_remote_lock_request(dlm, res, lock, flags,
++					      &reply_lost);
+ 
+ 	spin_lock(&res->spinlock);
+ 	res->state &= ~DLM_LOCK_RES_IN_PROGRESS;
++	/*
++	 * The proxy AST can grant the lock before the reply comes.  Keep
++	 * that grant if the reply was then lost, or if recovery already
++	 * kept the lock as granted and cleared lock_pending.
++	 */
++	if ((reply_lost || !lock->lock_pending) &&
++	    dlm_lock_on_list(&res->granted, lock))
++		status = DLM_NORMAL;
+ 	lock->lock_pending = 0;
+ 	if (status != DLM_NORMAL) {
+ 		if (status == DLM_RECOVERING &&
+@@ -286,7 +297,8 @@ static enum dlm_status dlmlock_remote(struct dlm_ctxt *dlm,
+  */
+ static enum dlm_status dlm_send_remote_lock_request(struct dlm_ctxt *dlm,
+ 					       struct dlm_lock_resource *res,
+-					       struct dlm_lock *lock, int flags)
++					       struct dlm_lock *lock, int flags,
++					       bool *reply_lost)
+ {
+ 	struct dlm_create_lock create;
+ 	int tmpret, status = 0;
+@@ -320,6 +332,8 @@ static enum dlm_status dlm_send_remote_lock_request(struct dlm_ctxt *dlm,
+ 			ret = DLM_RECOVERING;
+ 		else
+ 			ret = dlm_err_to_dlm_status(tmpret);
++		/* the only error after which the master may have granted it */
++		*reply_lost = tmpret == -EHOSTDOWN;
+ 	}
+ 
+ 	return ret;
+diff --git a/fs/ocfs2/dlm/dlmrecovery.c b/fs/ocfs2/dlm/dlmrecovery.c
+index 7d519e31fcf17..63a9dd2082dea 100644
+--- a/fs/ocfs2/dlm/dlmrecovery.c
++++ b/fs/ocfs2/dlm/dlmrecovery.c
+@@ -2081,6 +2081,9 @@ void dlm_move_lockres_to_recovery_list(struct dlm_ctxt *dlm,
+ 				     res->lockname.len, res->lockname.name);
+ 				dlm_revert_pending_convert(res, lock);
+ 				lock->convert_pending = 0;
++			} else if (lock->lock_pending &&
++				   i == DLM_GRANTED_LIST) {
++				lock->lock_pending = 0;
+ 			} else if (lock->lock_pending) {
+ 				/* remove pending lock requests completely */
+ 				BUG_ON(i != DLM_BLOCKED_LIST);
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.53.0
+
