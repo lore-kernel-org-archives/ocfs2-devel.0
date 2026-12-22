@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797937745;
-	b=ZlzUpzEjhMR+qlJzfoxziz06IB9n5n0cAxIGIOKRZWNiwIympIPEHZIny/jh+nqtsT0b
-	 +ITOETypCNkzMYYLxzcPbLPxmOa83EWZollpZjn9iHPbMeXbJBxeIaEJXwC6FgigwdorU
-	 tHDxJkVMtKK4yqNKID7+3f1fmFLyDZPheBGQGnx3yc1U8UAWjJ3blEg0lrkyTAuvbVYiO
-	 weVEhOwKjMaInftLI1q/7yIoU9l8wUFR/0Fuxcr0K1Unf3ydtu6IRdXIjjCwOsAQ7ENTI
-	 2ktu1koFUTlDE9VCFTTGpOQQx5ukzHjY0721M9YGMn2hZkisiq8GmdRuEZd4ZH3pD2Q==
+	t=1797939444;
+	b=dlDmCDaIoSeVMYrrAfFYvEI93Bjsgqy2tsoHeZ1+F42obNS93ExAWqSk/lsBNwPwXK4x
+	 G8kHBiN4GB98bchSErSNzxxAcJNIjyzFo47yHCDV784wVGmhlQIlkNc+0ZGJXCMnCUNsS
+	 8XvmI5nIci9ydZyoTiIw1gHFgKxfelneY6CUMyFU1VX8KGXdH+zWuY1ifJSLHABN9Ewdi
+	 5xIbK/IMe5yakiuF/ePgZ4OVBiakrHQVwmGbckG+Hdr5H3WyLDZDTzrPUi1rJkWrrxr6O
+	 HzBd9O3h4mX5bwr+KxrZ7oEm+6W3SEC1+7AiRwnkLy48/Haomm0KxXIc+i9RVufHawQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797937745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939444;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=x3DzaSckw0oubzVqvCXHlB/wIADd2NLaCm1DZiP2WM0=;
-	b=M5/68wJgctgoOLQI2pucm6zYWM4DaWsKTx/7+gbQuNGf3LAOp6adYMfbO1zlU7fKVajg
-	 pM7LyqAVZOxtn+bmb+W0GyhUTNm/DAKMcB953FZyl8uUm62wSyd20UZRo5anVmTbHFhDO
-	 qDtjUJ5z2wmy4G9F7VNjbJncsYQhcnzGiAGStj/Ws/MQT2dOQvhqfxwcYhPfWRwMNqJb4
-	 5yMzfULEOEdEQlmJGaPleIUy1aLoudoc4nGTpMvFUfUIYqwNS1TqV6iABJQWQ6SkX7SFh
-	 x4blJq7AMFQ+KyXrQInEYrQxJbgj1jO/EEFeL3DNXceePdoX6dofjJG8jBOsaJpVroA==
+	bh=EK3rCqNd0izGvPic8+bGT7faL7eLF6CdZaYwrbyjyK4=;
+	b=zoaOYhbZSlea9jqzcvG1cS8+dzbJt1ZvuxZWKqdkiUnc6dFwFAtxgNcHRRhuavb+8rM9
+	 L11E5FDIHtnIGbfjlwWxSWV4DyDhLCY2Gk1mnaHrxBcfAvih4sGUBzaCX2fc6O0JpeWsz
+	 iYuMIsSuVcpOMttRYGUdzLMKcHKlKGTDwPlx0+10jmWcguPRNL41Ly6mi1iRyWmdOnJaJ
+	 bgzZ1L2uplQgdR4r7GvLx6sGVCri58bPMPKfdTratwD0QCE0llwgNCj2FVe69T0laGTy1
+	 TpBzovU/eFs+OjeBafqrbCJW9Av/8DnZp2N4qFYm8hTApZBcF1F7Vd5XO2jCkZF5tiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qCiw2HxI;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=msMEIyYl;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4427606A33A
-	for <ocfs2-devel@lists.linux.dev>; Tue, 22 Dec 2026 11:09:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4427606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0254606A6AD;
+	Tue, 22 Dec 2026 11:37:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0254606A6AD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qCiw2HxI
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=msMEIyYl
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797937736; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=x3DzaSckw0oubzVqvCXHlB/wIADd2NLaCm1DZiP2WM0=;
-	b=qCiw2HxINa5ANxv6NbprPTNudawLbRBH6XayPmcHuhrSNex03bN4kwx7QN/5EZYR/nCYVvjUrcO2Ysc7ZFLhDb2HxvKMDncIvuNw5CeNNTXxRVXZaS3j0XDOuKMaErl59MPcyIQpFR0MHZHybr1MjytVAoTLwPx7xNubKP+OD2A=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XI4rWBV_1797937734;
-Received: from 30.221.151.54(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XI4rWBV_1797937734 cluster:ay36)
+	t=1797939427; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=EK3rCqNd0izGvPic8+bGT7faL7eLF6CdZaYwrbyjyK4=;
+	b=msMEIyYlD12GaqkyIitmivMX578ykLBK2JuAd0uilNqZ0GrVuAv8IF0h5smj3QxVhB+lM8BPnDnlE7ULmeIbj8atZ3ikvRvd+lkysETyJw3zJX2Q1rGsKWzqMdwUDSiiQwNOeR/O9FTlD8uzVEFnMja9WgFNnELOBINjz0E+oz0=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XI4rdoA_1797939425;
+Received: from 30.221.151.54(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XI4rdoA_1797939425 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 19:08:55 +0800
-Message-ID: <7474c47e-1eb9-4d02-a7eb-d128e97eb349@linux.alibaba.com>
-Date: Tue, 22 Dec 2026 19:08:54 +0800
+          Tue, 22 Dec 2026 19:37:05 +0800
+Message-ID: <d984c71c-4edd-4005-8c5e-eae1b90dfd25@linux.alibaba.com>
+Date: Tue, 22 Dec 2026 19:37:03 +0800
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -54,83 +54,87 @@ List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] jbd2: fix NULL superblock deref and lost error on
- journal load failure
-To: Jan Kara <jack@suse.cz>
-Cc: Theodore Ts'o <tytso@mit.edu>, Andrew Morton <akpm@linux-foundation.org>,
- Heming Zhao <heming.zhao@suse.com>, Mark Fasheh <mark@fasheh.com>,
- Joel Becker <jlbec@evilplan.org>, linux-ext4@vger.kernel.org,
- ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
- Kun Hu <huk23@m.fudan.edu.cn>, stable@vger.kernel.org
-References: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
- <ur7g5iyb7t4xncncyid4j75mikxfg5n5grb6datds5rg2fjqbd@esgioknac2bb>
+Subject: Re: [PATCH 1/2] ocfs2/dlm: do not leave a BLOCK MLE hashed without
+ its reference
+To: sashiko-reviews@lists.linux.dev, Sasha Levin <sashal@kernel.org>
+Cc: ocfs2-devel@lists.linux.dev, Mark Fasheh <mark@fasheh.com>,
+ Joel Becker <jlbec@evilplan.org>
+References: <20261221132041.1884170-1-sashal@kernel.org>
+ <sashiko-outbox-281726@kernel.org>
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <ur7g5iyb7t4xncncyid4j75mikxfg5n5grb6datds5rg2fjqbd@esgioknac2bb>
+In-Reply-To: <sashiko-outbox-281726@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
-On 12/21/26 10:26 PM, Jan Kara wrote:
-> On Sat 19-12-26 15:29:58, Joseph Qi wrote:
->> journal_fail_superblock() clears journal->j_sb_buffer when the journal
->> superblock cannot be validated or reset, so that jbd2_journal_destroy()
->> will not write back a bogus superblock.  Two problems remain on that
->> path.
->>
->> First, jbd2_journal_destroy() calls jbd2_journal_abort() when
->> jbd2_check_fs_dev_write_error() reports a writeback error, before it
->> checks j_sb_buffer.  jbd2_journal_abort() -> jbd2_journal_update_sb_errno()
->> dereferences j_sb_buffer unconditionally, so a NULL j_sb_buffer crashes:
->>
->>   BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
->>   Write of size 8 at addr 0000000000000000
->>   jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
->>   jbd2_journal_abort (fs/jbd2/journal.c:2628)
->>   jbd2_journal_destroy (fs/jbd2/journal.c:2179)
->>   ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
->>   ocfs2_mount_volume (fs/ocfs2/super.c:1817)
->>
->> This is reachable when mounting a corrupted ocfs2 image:
->> ocfs2_journal_init() marks the journal loaded, then jbd2_journal_load()
->> -> journal_reset() fails with "Journal too short" and NULLs j_sb_buffer;
->> the mount error path destroys the journal and aborts it on a recorded
->> fs-dev writeback error.  Gating that abort on the fs-dev errseq, rather
->> than the checkpoint IO error flag, is what lets it fire on mount failure.
->>
->> Second, that writeback error is passed to jbd2_journal_abort() but not
->> to the return value, and the only other place setting err (-EIO) is
->> inside the if (journal->j_sb_buffer) block.  With j_sb_buffer NULL,
->> jbd2_journal_destroy() returns 0 even though it aborted the journal.
->> ocfs2_journal_shutdown() then treats the destroy as successful and calls
->> ocfs2_journal_toggle_dirty(osb, 0, 0), clearing the dirty flag so the
->> next mount skips recovery that should have run.
->>
->> Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is
->> NULL (there is no superblock buffer to update; this also covers the
->> ext4 caller), and propagate the writeback error to
->> jbd2_journal_destroy()'s return value so the caller does not mark the
->> journal clean after a failed writeback.
->>
->> Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
->> Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
->> Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
->> Cc: <stable@vger.kernel.org>
->> Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+On 12/21/26 9:40 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] ocfs2/dlm: stale mle_cur_count when dlm_clean_block_mle()
+>   mutates mle->type
+> --
 > 
-> Yeah, even better. Still feel free to add:
+> commit e0f29e04a8a59e48b5b25913da9420e27be020cd
+> Author: Sasha Levin <sashal@kernel.org>
 > 
-> Reviewed-by: Jan Kara <jack@suse.cz>
+> ocfs2/dlm: do not leave a BLOCK MLE hashed without its reference
 > 
-> but my comment regarding BH_Verified still holds :)
+> When the expected master of a DLM_MLE_BLOCK entry dies,
+> dlm_clean_block_mle() now unhashes and detaches the entry only when
+> nobody is waiting on it, and otherwise converts it to DLM_MLE_MASTER
+> while keeping heartbeat events attached.
 > 
-Thanks for your proposal.
+>> diff --git a/fs/ocfs2/dlm/dlmmaster.c b/fs/ocfs2/dlm/dlmmaster.c
+>> index ea48c013f7fbb..b8ab8613c0a08 100644
+>> --- a/fs/ocfs2/dlm/dlmmaster.c
+>> +++ b/fs/ocfs2/dlm/dlmmaster.c
+>> @@ -3354,17 +3354,24 @@ static void dlm_clean_block_mle(struct dlm_ctxt *dlm,
+>>  		     "master\n", dead_node);
+>>  		spin_unlock(&mle->spinlock);
+>>  	} else {
+>> -		/* Must drop the refcount by one since the assert_master will
+>> -		 * never arrive. This may result in the mle being unlinked and
+>> -		 * freed, but there may still be a process waiting in the
+>> -		 * dlmlock path which is fine. */
+>> +		/*
+>> +		 * The base ref of a BLOCK mle belongs to the assert_master
+>> +		 * of the expected master, which will never arrive. Drop it
+>> +		 * together with the BLOCK entry. A local waiter keeps the
+>> +		 * mle as a MASTER mle, still attached to heartbeat events so
+>> +		 * that it sees the node down and restarts mastery.
+>> +		 */
+>>  		mlog(0, "node %u was expected master\n", dead_node);
+>> +		if (mle->inuse)
+>> +			mle->type = DLM_MLE_MASTER;
+> 
+> [Severity: Low]
+> Does changing mle->type to DLM_MLE_MASTER here leave
+> dlm->mle_cur_count[] out of sync?
+> 
+> dlm_init_mle() increments dlm->mle_cur_count[DLM_MLE_BLOCK], while
+> dlm_mle_release() decrements dlm->mle_cur_count[mle->type].  Each
+> conversion therefore leaves the Blocking count inflated by one and
+> drives the Mastery count negative in debugfs dlm_state.
+> 
+> Decrementing dlm->mle_cur_count[DLM_MLE_BLOCK] and incrementing
+> dlm->mle_cur_count[DLM_MLE_MASTER] here would keep the counters
+> balanced.
+> 
 
-Yes, it is better for mainline, and jbd2_journal_update_sb_errno,
-jbd2_journal_update_sb_log_tail and jbd2_mark_journal_empty are all
-protected in a centralized guard.
+It looks real, though purely a debugfs-stat imbalance and no functional
+impact.
 
-I'll draft a patch based on your proposal once this is picked.
+It seems we'd do it something like:
+
+if (mle->inuse) {
+	mle->type = DLM_MLE_MASTER;
+	atomic_dec(&dlm->mle_cur_count[DLM_MLE_BLOCK]);
+	atomic_inc(&dlm->mle_cur_count[DLM_MLE_MASTER]);
+}
+
+And dlm_restart_lock_mastery() also does this without adjusting the
+counters. I'll address it later in a separate fix.
 
 Thanks,
 Joseph
