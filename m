@@ -1,45 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798027009;
-	b=QYtuRhfnMHJnSeVgLH9SBCca0eqL2p4Yv/tozx5nRGectlBfQF+aw5owN+/pIYoOB49S
-	 LHEzHdA1bqhhK3jfTriNL6OQBgCCEEiK/DqPeuakkrtBtHzJrY0X287GID5a505KfWjZE
-	 NzsF3cxrBlwOgY01uVJPjkSwUkrpAlYHVsx67VU4J/Y4fQFywM66bl2N4O9wwbLobl8iI
-	 syoU/UL3yDFnPbv1OI1QkuV/ZLx/kUii3VUvpYX7/+TjMspPW7v8L4nSIb/4dGr2Ep5v6
-	 c6y/3ylIwOoF7E1nWuAAmBnGewkLxr23jB9VKZB6KfLMjNfH0bTqs6r71pdYMJWRV9A==
+	b=cLJBznOCVGuE5Dc/mc6o0wCtoeK5MIKwFU1ZPsPNvKvVVcQw0XoYrjV6ejtopm84AFXu
+	 ZMFc6OPJLjSGd5cbxmtm1z4d+KqcE4wYimtsV7jdImRk5Km88APQVsrnVqunGbgj7DAXN
+	 rMqYf8LfjeZLQU2tiSIiEHfUkFfvKwA0RjQXPbbhojmMuYFLaPHc4a37i3/Ei9BUz4xBh
+	 D6fuHrvOdUpQei7fBbf09JdHCKTvnSTM7FV3HqlH8ROt0IlPInSmc74GD58G3yH6i4EX2
+	 uz+hRxx/UFMrGrqiDu5VAP8CSE/UR6v884SFuqF2+gSEL0kQpO6E7af8sdywRn4XDKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798027009;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=7ZGBPD4iRKWNz+I+4R0yxFLnfdAMt/ikqdfPJyPsTRA=;
-	b=ySw5JS+EunaFKafaXaUZ2ySu6Ueo631hlTAl7JgXZmVXxywHJlgPhLNBI71IBSuFXrMb
-	 mTPQMK8fyhbv6cSz3O3/RhG4bECSrECU0YjQtJVvxjJqA6BNcXPEtMvCy62uThd7doHb5
-	 1kussdOjWhw/3edYyXWO8od9lr8Bug6qCS8X1/Jo73URWpoQZfKwKj2LRji/5ODMT+Zc+
-	 sbrgJGG8DCq45J+N2XgnQMMmu7IXngeEOizfKRO7ctTtf8sGAOy+CVJMzRr2QPsCa38IG
-	 BRNuLDiQg4kawZVsfclzuQL5GcR2rnPgnihSuUsO4F7DsE2/3h6eEpEFQjSdnO4Gsuw==
+	bh=KNx3iNB6Avp6hToKwgpQy+toRiAYslODMiAkXiigTCg=;
+	b=Sa0/sfz+aNmSdfvmWRrcSAXRAPW9EQmEfsbhQZfCA1Epy/oj6Xhxj5W93bxJPv3olrd3
+	 NM308YhJzS4kjU9bKp5YTViiG9PunFhNvHZStzuLbqfqfGsRjOji88uMvQGMB8NKlEzGc
+	 L9o21RZ5kVIAkEpXvRLj3xGnNQIUWYsE0LcojsxSERH75OSRjcxFiDM6ZpaefCr+R0j5z
+	 wXWqlccHiu5b5ldbp2T76MrqoMieO6lKIUMuhuv1eLOnKVClBj8VQTttIVISWtyeRHv/u
+	 RAbdvrmtXqidxl07HGN/en3GFdgMe1s5prCoEmXCuAOK2/DP5fslYnB/FTW53KUD4jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.112
-Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
+	arc=none smtp.remote-ip=124.71.93.99
+Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7109C606A339
-	for <ocfs2-devel@lists.linux.dev>; Wed, 23 Dec 2026 11:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7109C606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A56606A684
+	for <ocfs2-devel@lists.linux.dev>; Wed, 23 Dec 2026 11:56:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A56606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jvVnD6GXfz20Gr
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jvVnD2Bhfz1c1pL
 	for <ocfs2-devel@lists.linux.dev>; Wed, 23 Dec 2026 19:55:44 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id F0382409FE
-	for <ocfs2-devel@lists.linux.dev>; Wed, 23 Dec 2026 19:56:38 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTP id E140440576
+	for <ocfs2-devel@lists.linux.dev>; Wed, 23 Dec 2026 19:56:39 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.50.87.132])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S7;
-	Wed, 23 Dec 2026 19:56:38 +0800 (CST)
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S16;
+	Wed, 23 Dec 2026 19:56:39 +0800 (CST)
 From: Ye Bin <yebin@huaweicloud.com>
 To: Jan Kara <jack@suse.cz>,
 	Theodore Ts'o <tytso@mit.edu>,
@@ -65,9 +65,9 @@ Cc: linux-ext4@vger.kernel.org,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Christoph Hellwig <hch@infradead.org>,
 	Al Viro <viro@zeniv.linux.org.uk>
-Subject: [PATCH v4 03/12] ext4: use read-only dquot lookup in ext4_statfs_project()
-Date: Wed, 23 Dec 2026 19:56:27 +0800
-Message-Id: <20261223115636.275396-4-yebin@huaweicloud.com>
+Subject: [PATCH v4 12/12] ext4: protect ext4_acquire_dquot against freezing
+Date: Wed, 23 Dec 2026 19:56:36 +0800
+Message-Id: <20261223115636.275396-13-yebin@huaweicloud.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261223115636.275396-1-yebin@huaweicloud.com>
 References: <20261223115636.275396-1-yebin@huaweicloud.com>
@@ -81,62 +81,102 @@ List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S7
-X-Coremail-Antispam: 1UD129KBjvJXoW7ur4ruw1rtw18Zw17Zr4UCFg_yoW8GF1Dp3
-	ykCF4fGF95ur1xuw4xGan7XryDKw4xWF9rWrWF9w18XFy7X34furyUta4YvFW8XrWfWrnY
-	qF4UtryYy3yfK3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUP2b4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUWw
-	A2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	W8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMc
-	Ij6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_
-	Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI
-	0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG
-	67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MI
-	IYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E
-	14v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr
-	0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8Ru
-	WJUUUUU==
+X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S16
+X-Coremail-Antispam: 1UD129KBjvJXoWxuFy8GryUZr4UKry5JF4rGrg_yoW5Xry5pr
+	ZrCFn8tFW0934xu3y7Ga1rA34rJw1v9a43Jr9agryDJan8X3W8tFyxt34FvFyUJrWagFn8
+	XF4jkryDGw42yrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPvb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUAV
+	Cq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0
+	rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267
+	AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E
+	14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7
+	xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Y
+	z7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2
+	AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAq
+	x4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6r
+	W5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF
+	7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14
+	v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuY
+	vjxUxrcTDUUUU
 X-CM-SenderInfo: p1hex046kxt4xhlfz01xgou0bp/
 
 From: Ye Bin <yebin10@huawei.com>
 
-ext4_statfs() can be reached from ustat(2), which holds s_umount for
-reading.  Instantiating a not-yet-cached project dquot through
-ext4_statfs_project() starts a transaction and deadlocks with
-thaw_super(), which needs s_umount for writing.
+A writable open of a regular file reaches ext4_file_open() ->
+dquot_file_open() -> dquot_initialize() without holding any superblock
+write (freeze) protection, but dquot acquisition may need to write the
+quota file.  If the filesystem reaches SB_FREEZE_COMPLETE in that window,
+ext4_acquire_dquot() -> ext4_journal_start() hits
 
-Make statfs a truly read-only operation: use dqget_readonly(), which reads
-the dquot from the quota file but never instantiates it on disk.  This
-removes the deadlock; the reported limits come either from the quota file
-or from an already active cached dquot, so the result may still reflect
-in-memory changes of an active dquot.
+        WARN_ON(sb->s_writers.frozen == SB_FREEZE_COMPLETE);
 
+in ext4_journal_check_start() and then sleeps in jbd2 until the filesystem
+is thawed.
+
+Take sb_start_intwrite() around the quota transaction when no transaction
+is already running.  Running transactions are already protected against
+freezing and taking sb_start_intwrite() inside one can deadlock.
+
+This is safe now that statfs() and the quota query commands pass the
+read-only flag to ->acquire_dquot() and return before taking this freeze
+protection; otherwise it could deadlock with thaw_super() that needs
+s_umount for writing.
+
+Fixes: 907f4554e252 ("dquot: move dquot initialization responsibility into the filesystem")
 Signed-off-by: Ye Bin <yebin10@huawei.com>
 ---
- fs/ext4/super.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ fs/ext4/super.c | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
 diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 8f2046ba1514..e639e51e28df 100644
+index e639e51e28df..7015a2b2137f 100644
 --- a/fs/ext4/super.c
 +++ b/fs/ext4/super.c
-@@ -7063,7 +7063,12 @@ static int ext4_statfs_project(struct super_block *sb,
- 	u64 curblock;
+@@ -7182,14 +7182,31 @@ static int ext4_acquire_dquot(struct dquot *dquot, bool readonly)
+ {
+ 	int ret, err;
+ 	handle_t *handle;
++	bool freeze_protected = false;
  
- 	qid = make_kqid_projid(projid);
--	dquot = dqget(sb, qid);
+ 	if (readonly)
+ 		return dquot_acquire(dquot, true);
+ 
 +	/*
-+	 * statfs() can run with s_umount held for reading (ustat(2)) and on a
-+	 * frozen filesystem, so it must not instantiate (and thus write to) the
-+	 * quota file.  Use a read-only dquot lookup instead.
++	 * A writable open reaches dquot_initialize() and thus dquot
++	 * acquisition without any freeze protection.  Take it here so that
++	 * opening a file does not start a transaction on an already frozen
++	 * filesystem (which warns and then blocks in jbd2).  Running
++	 * transactions are already protected from freezing and taking
++	 * sb_start_intwrite() inside one can deadlock.
 +	 */
-+	dquot = dqget_readonly(sb, qid);
- 	if (IS_ERR(dquot))
- 		return PTR_ERR(dquot);
- 	spin_lock(&dquot->dq_dqb_lock);
++	if (!ext4_journal_current_handle()) {
++		sb_start_intwrite(dquot->dq_sb);
++		freeze_protected = true;
++	}
++
+ 	handle = ext4_journal_start(dquot_to_inode(dquot), EXT4_HT_QUOTA,
+ 				    EXT4_QUOTA_INIT_BLOCKS(dquot->dq_sb));
+-	if (IS_ERR(handle))
++	if (IS_ERR(handle)) {
++		if (freeze_protected)
++			sb_end_intwrite(dquot->dq_sb);
+ 		return PTR_ERR(handle);
++	}
+ 	ret = dquot_acquire(dquot, false);
+ 	if (ret < 0)
+ 		ext4_error_err(dquot->dq_sb, -ret,
+@@ -7198,6 +7215,10 @@ static int ext4_acquire_dquot(struct dquot *dquot, bool readonly)
+ 	err = ext4_journal_stop(handle);
+ 	if (!ret)
+ 		ret = err;
++
++	if (freeze_protected)
++		sb_end_intwrite(dquot->dq_sb);
++
+ 	return ret;
+ }
+ 
 -- 
 2.34.1
 
