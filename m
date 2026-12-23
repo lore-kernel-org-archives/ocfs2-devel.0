@@ -1,49 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798011454;
-	b=GRjGh3x8i9A+7oo0IxrZckYE8S7gcfY4L0U67AIFFdtlFBwPk5D43ZBPLX0ch2ZpZaOl
-	 YFbLQ0CFg7CDdaQQOgdtMrNV71/PiD1aRVHeRR5vfxPEgg3oGOxaieeltQcpXuPSyW/Fx
-	 00su410R13inYNVPsgi1Mb63jbhzr19+tqKjCeO8N1qDTG4p9BWHJ7KlaVUEQaHZK/FAs
-	 ij/OgFjznUDyGaEKiYM8sU6X0DMx+GZRFvRy45m+Ve35nTzh2VNEX83jZ0wB/NwPNZdGp
-	 +KCmfBTdX+/Ia0ATWoP61RrUdgveacI9AySUAQzZq6MKGyJPZxUQLMwsX3IakRFfHwg==
+	t=1798027008;
+	b=n2MZ833Ilrph2wV+UWIflO8ARi36SjThNzi8b7AJlJ8Si89BBqztWGOj51CWqSSGlqoJ
+	 uZlrqUhijgqrdN5JFyU0uP/j9I0z804/tmWUF4aDvs5O1TBKXb4+ApURwR5WcLQMk6xpC
+	 KToVXv00rSUD3lOyuhH43bbhcW2n5Ftfewiqrh9NPH8/rWXfQ7ZcEbjLjLMm0nPwiqmkC
+	 ZZ+wU5gfXI7uDeHE/0cQXE2etd9qF1jDRKAzPDDpjRL1ql8pBE/PZfeXD51g6et32ipIY
+	 h0dtJlK8NpDdN5cQPiLZI7O5X8P3rcbqAG7jps7Qg1lGNWLJMPUv18wOerQOMzqMDJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798011454;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Ojn6Kko1dSWVnYGjX7cO8OZuW6E047akorW1C9nxuxs=;
-	b=tORO/UqR7Nkk0QZXHi2puH5wD75ZTD/zRqYTvR3QFxGt/UbikkPdYuPNDNY1v09vR4NE
-	 Cv4rhDqxnoK3FHMktDvsfExed0qJcbHnjPrQNrr1fZz9DTbe2EWtfIVs0Jg5p1zPo+Ar4
-	 qmNb/XA6tYFpdPEP8BFqRImr6wfo+zmOn2xrksh/rtXnkxSzwJY1WVu/cVYKdV84XOXj8
-	 j/fYrNY30Pr4G4wM2Cg5xRSa9cUzqbrD+3k+us3cDOsl7GtAfecDXYqh1x8q0reyl3pnt
-	 6j1wABayThULWvo6ALDQYKns1JbbQmtNxm4D24vYpKVu+0Kx+T0KHIpPFwXVa5Qv0UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027008;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=COamOnMLujyhAlYby3f+RnEy4Oa0mE19cPr6DIDS7kI=;
+	b=iDteY+KldDuOfUCBbmDCBPhyfkNel/r0l05yoTAWX6UAsbzQurfIbAmd0s1JFl7GtAYP
+	 se96HMHAz5LYrkkfNwA+BVszHkZLj2lUCk/MjIv3+6VBVV3h2c8NqLJ5BQ1O3quLfT7BD
+	 gfT8i/Jdruz0RdVkyKhKyP84ednoxfQIKdGV3vnehon3nNEgqet15wlQA2faWaT5mCNNH
+	 2AQ5qaX+jKzkWFv9y4cM1cqlfCOnSxHy6F15pjnuY3VzbepAirIpmv1G83VJ5dcbtQuIo
+	 G8Oco0puatWCqiFtxY1CSguD12IZs5N0JXqkUo5OqgET8iV1ZfAPWbG8pZ+hTb7xk9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="A/oBNCkP";
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15CA8606A31A
-	for <ocfs2-devel@lists.linux.dev>; Wed, 23 Dec 2026 07:37:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15CA8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=A/oBNCkP
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798011439; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=Ojn6Kko1dSWVnYGjX7cO8OZuW6E047akorW1C9nxuxs=;
-	b=A/oBNCkPHoehd1fARHu4dRN2bmsDj5HHw+ir074Doc33FhYjp/f55soTdJZ/01o82VzFwP36/MtO081l+8R/oNNq/vBKOkaD7DCYgCRmcPHhRaMYpO4J+kC/QcLB/mnqWe1f9dwtmsSHI1ePskhGtU+UIHhiNnq3bHydu3j7Bk0=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R481e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XIEaTok_1798011438;
-Received: from 30.221.145.119(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XIEaTok_1798011438 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 15:37:19 +0800
-Message-ID: <e99e924c-f8bf-483c-a3b6-7e46587c9708@linux.alibaba.com>
-Date: Wed, 23 Dec 2026 15:37:18 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03505606A336
+	for <ocfs2-devel@lists.linux.dev>; Wed, 23 Dec 2026 11:56:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03505606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jvVnD5hRxz20Jw
+	for <ocfs2-devel@lists.linux.dev>; Wed, 23 Dec 2026 19:55:44 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id DA22140570
+	for <ocfs2-devel@lists.linux.dev>; Wed, 23 Dec 2026 19:56:38 +0800 (CST)
+Received: from huaweicloud.com (unknown [10.50.87.132])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S6;
+	Wed, 23 Dec 2026 19:56:38 +0800 (CST)
+From: Ye Bin <yebin@huaweicloud.com>
+To: Jan Kara <jack@suse.cz>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	Chao Yu <chao@kernel.org>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Dave Kleikamp <shaggy@kernel.org>,
+	Hugh Dickins <hughd@google.com>
+Cc: linux-ext4@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-fsdevel@vger.kernel.org,
+	ocfs2-devel@lists.linux.dev,
+	linux-mm@kvack.org,
+	jfs-discussion@lists.sourceforge.net,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Heming Zhao <heming.zhao@suse.com>,
+	David Hildenbrand <david@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christoph Hellwig <hch@infradead.org>,
+	Al Viro <viro@zeniv.linux.org.uk>
+Subject: [PATCH v4 02/12] shmem: support read-only dquot lookup
+Date: Wed, 23 Dec 2026 19:56:26 +0800
+Message-Id: <20261223115636.275396-3-yebin@huaweicloud.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261223115636.275396-1-yebin@huaweicloud.com>
+References: <20261223115636.275396-1-yebin@huaweicloud.com>
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -53,137 +80,152 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ocfs2/dlm: do not grant a new lock twice when its master
- dies
-To: Sasha Levin <sashal@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev
-References: <20261222103019.2405322-1-sashal@kernel.org>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261222103019.2405322-1-sashal@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S6
+X-Coremail-Antispam: 1UD129KBjvJXoWxWr4rAFy7Kr4Dur1xur4xXrb_yoWruFW7pF
+	sxCrZ8tF4xXFyUWr4xXw17A34avF4vgwnxtrs3CryrtF17Cw1rKr1fK3yjvr9xJFWfuwnx
+	WF48KayDWa13Xr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPFb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUXw
+	A2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+	WxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx
+	0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWU
+	JVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxV
+	W8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
+	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIx
+	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
+	wI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJV
+	W8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUxeHq
+	DUUUU
+X-CM-SenderInfo: p1hex046kxt4xhlfz01xgou0bp/
 
+From: Ye Bin <yebin10@huawei.com>
 
+Avoid creating a new rb-tree entry for read-only lookups.  Report the
+mount default limits instead and do not set DQ_ACTIVE_B, so a subsequent
+writable dqget() still creates the entry as usual.
 
-On 12/22/26 6:30 PM, Sasha Levin wrote:
-> When the master of an o2dlm lock resource dies right after granting a
-> new lock to another node, that node can get two ASTs for one dlmlock()
-> call. ocfs2_dlmfs then hits the BUG in user_ast() and ocfs2 can hit the
-> BUG() in ocfs2_locking_ast(), so the surviving node oopses as well.
-> 
-> The master queues the AST of a lock it grants at once before it sends
-> the CREATE reply, and the two are sent by different threads, so the AST
-> can arrive first. If the master then dies before the reply goes out,
-> dlm_proxy_ast_handler() has already moved the lock to the granted list
-> and runs the AST, but dlmlock_remote() sees the request fail, takes the
-> lock off the granted list and dlmlock() retries, so the new master can
-> grant it again. If recovery scans the lock before dlmlock_remote() gets
-> to it, it hits the BUG_ON() in dlm_move_lockres_to_recovery_list()
-> instead.
-> 
-> Treat such a lock as granted: recovery keeps it on the granted list, and
-> dlmlock_remote() keeps it when the reply was lost or recovery kept it.
-> 
->  (dlm-d8,388,0):user_ast:132 ERROR: Lockres h0_17, requested ivmode. flags 0x1
->  kernel BUG at fs/ocfs2/dlmfs/userdlm.c:132!
->  RIP: 0010:user_ast+0x4fb/0x500
->  Call Trace:
->   dlm_do_local_ast+0x2dc/0x440
->   dlm_thread+0x2ec1/0x3910
->   kthread+0x31b/0x3f0
-> 
-> Found while reviewing a fix for a report from slockdep.
-> 
-> Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+Factor the mount default limit lookup into a small helper shared by
+read-only lookups, new quota_id initialization and
+shmem_is_default_dquot().
 
-Looks fine.
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Signed-off-by: Ye Bin <yebin10@huawei.com>
+---
+ mm/shmem_quota.c | 62 +++++++++++++++++++++++++++++++-----------------
+ 1 file changed, 40 insertions(+), 22 deletions(-)
 
-> ---
-> Based on mm-nonmm-unstable plus the dlm_reset_mleres_owner() lock order fix;
-> needs neither it nor the pending dlmmaster.c pair, and applies to mainline.
-> 
->  fs/ocfs2/dlm/dlmlock.c     | 20 +++++++++++++++++---
->  fs/ocfs2/dlm/dlmrecovery.c |  3 +++
->  2 files changed, 20 insertions(+), 3 deletions(-)
-> 
-> diff --git a/fs/ocfs2/dlm/dlmlock.c b/fs/ocfs2/dlm/dlmlock.c
-> index 660237c0d7cde..9e06b12a12235 100644
-> --- a/fs/ocfs2/dlm/dlmlock.c
-> +++ b/fs/ocfs2/dlm/dlmlock.c
-> @@ -42,7 +42,8 @@ static u64 dlm_next_cookie = 1;
->  
->  static enum dlm_status dlm_send_remote_lock_request(struct dlm_ctxt *dlm,
->  					       struct dlm_lock_resource *res,
-> -					       struct dlm_lock *lock, int flags);
-> +					       struct dlm_lock *lock, int flags,
-> +					       bool *reply_lost);
->  static void dlm_init_lock(struct dlm_lock *newlock, int type,
->  			  u8 node, u64 cookie);
->  static void dlm_lock_release(struct kref *kref);
-> @@ -204,6 +205,7 @@ static enum dlm_status dlmlock_remote(struct dlm_ctxt *dlm,
->  {
->  	enum dlm_status status = DLM_DENIED;
->  	int lockres_changed = 1;
-> +	bool reply_lost = false;
->  
->  	mlog(0, "type=%d, lockres %.*s, flags = 0x%x\n",
->  	     lock->ml.type, res->lockname.len,
-> @@ -229,10 +231,19 @@ static enum dlm_status dlmlock_remote(struct dlm_ctxt *dlm,
->  
->  	/* spec seems to say that you will get DLM_NORMAL when the lock
->  	 * has been queued, meaning we need to wait for a reply here. */
-> -	status = dlm_send_remote_lock_request(dlm, res, lock, flags);
-> +	status = dlm_send_remote_lock_request(dlm, res, lock, flags,
-> +					      &reply_lost);
->  
->  	spin_lock(&res->spinlock);
->  	res->state &= ~DLM_LOCK_RES_IN_PROGRESS;
-> +	/*
-> +	 * The proxy AST can grant the lock before the reply comes.  Keep
-> +	 * that grant if the reply was then lost, or if recovery already
-> +	 * kept the lock as granted and cleared lock_pending.
-> +	 */
-> +	if ((reply_lost || !lock->lock_pending) &&
-> +	    dlm_lock_on_list(&res->granted, lock))
-> +		status = DLM_NORMAL;
->  	lock->lock_pending = 0;
->  	if (status != DLM_NORMAL) {
->  		if (status == DLM_RECOVERING &&
-> @@ -286,7 +297,8 @@ static enum dlm_status dlmlock_remote(struct dlm_ctxt *dlm,
->   */
->  static enum dlm_status dlm_send_remote_lock_request(struct dlm_ctxt *dlm,
->  					       struct dlm_lock_resource *res,
-> -					       struct dlm_lock *lock, int flags)
-> +					       struct dlm_lock *lock, int flags,
-> +					       bool *reply_lost)
->  {
->  	struct dlm_create_lock create;
->  	int tmpret, status = 0;
-> @@ -320,6 +332,8 @@ static enum dlm_status dlm_send_remote_lock_request(struct dlm_ctxt *dlm,
->  			ret = DLM_RECOVERING;
->  		else
->  			ret = dlm_err_to_dlm_status(tmpret);
-> +		/* the only error after which the master may have granted it */
-> +		*reply_lost = tmpret == -EHOSTDOWN;
->  	}
->  
->  	return ret;
-> diff --git a/fs/ocfs2/dlm/dlmrecovery.c b/fs/ocfs2/dlm/dlmrecovery.c
-> index 7d519e31fcf17..63a9dd2082dea 100644
-> --- a/fs/ocfs2/dlm/dlmrecovery.c
-> +++ b/fs/ocfs2/dlm/dlmrecovery.c
-> @@ -2081,6 +2081,9 @@ void dlm_move_lockres_to_recovery_list(struct dlm_ctxt *dlm,
->  				     res->lockname.len, res->lockname.name);
->  				dlm_revert_pending_convert(res, lock);
->  				lock->convert_pending = 0;
-> +			} else if (lock->lock_pending &&
-> +				   i == DLM_GRANTED_LIST) {
-> +				lock->lock_pending = 0;
->  			} else if (lock->lock_pending) {
->  				/* remove pending lock requests completely */
->  				BUG_ON(i != DLM_BLOCKED_LIST);
+diff --git a/mm/shmem_quota.c b/mm/shmem_quota.c
+index 63f0e797a12d..d6e967cf7261 100644
+--- a/mm/shmem_quota.c
++++ b/mm/shmem_quota.c
+@@ -162,9 +162,25 @@ static int shmem_get_next_id(struct super_block *sb, struct kqid *qid)
+ 	return ret;
+ }
+ 
++static void shmem_default_limits(struct shmem_sb_info *sbinfo, int type,
++				 qsize_t *bhardlimit, qsize_t *ihardlimit)
++{
++	if (type == USRQUOTA) {
++		*bhardlimit = sbinfo->qlimits.usrquota_bhardlimit;
++		*ihardlimit = sbinfo->qlimits.usrquota_ihardlimit;
++	} else if (type == GRPQUOTA) {
++		*bhardlimit = sbinfo->qlimits.grpquota_bhardlimit;
++		*ihardlimit = sbinfo->qlimits.grpquota_ihardlimit;
++	} else {
++		*bhardlimit = 0;
++		*ihardlimit = 0;
++	}
++}
++
+ /*
+  * Load dquot with limits from existing entry, or create the new entry if
+- * it does not exist.
++ * it does not exist.  For a read-only lookup never create an entry; report
++ * the mount default limits instead.
+  */
+ static int shmem_acquire_dquot(struct dquot *dquot, bool readonly)
+ {
+@@ -172,7 +188,7 @@ static int shmem_acquire_dquot(struct dquot *dquot, bool readonly)
+ 	struct rb_node **n;
+ 	struct shmem_sb_info *sbinfo = dquot->dq_sb->s_fs_info;
+ 	struct rb_node *parent = NULL, *new_node = NULL;
+-	struct quota_id *new_entry, *entry;
++	struct quota_id *new_entry, *entry, default_entry;
+ 	qid_t id = from_kqid(&init_user_ns, dquot->dq_id);
+ 	struct quota_info *dqopt = sb_dqopt(dquot->dq_sb);
+ 	int ret = 0;
+@@ -194,6 +210,16 @@ static int shmem_acquire_dquot(struct dquot *dquot, bool readonly)
+ 			goto found;
+ 	}
+ 
++	if (readonly) {
++		memset(&default_entry, 0, sizeof(default_entry));
++		default_entry.id = id;
++		shmem_default_limits(sbinfo, dquot->dq_id.type,
++				     &default_entry.bhardlimit,
++				     &default_entry.ihardlimit);
++		entry = &default_entry;
++		goto found;
++	}
++
+ 	/* We don't have entry for this id yet, create it */
+ 	new_entry = kzalloc_obj(struct quota_id, GFP_NOFS);
+ 	if (!new_entry) {
+@@ -202,13 +228,9 @@ static int shmem_acquire_dquot(struct dquot *dquot, bool readonly)
+ 	}
+ 
+ 	new_entry->id = id;
+-	if (dquot->dq_id.type == USRQUOTA) {
+-		new_entry->bhardlimit = sbinfo->qlimits.usrquota_bhardlimit;
+-		new_entry->ihardlimit = sbinfo->qlimits.usrquota_ihardlimit;
+-	} else if (dquot->dq_id.type == GRPQUOTA) {
+-		new_entry->bhardlimit = sbinfo->qlimits.grpquota_bhardlimit;
+-		new_entry->ihardlimit = sbinfo->qlimits.grpquota_ihardlimit;
+-	}
++	shmem_default_limits(sbinfo, dquot->dq_id.type,
++			     &new_entry->bhardlimit,
++			     &new_entry->ihardlimit);
+ 
+ 	new_node = &new_entry->node;
+ 	rb_link_node(new_node, parent, n);
+@@ -230,9 +252,11 @@ static int shmem_acquire_dquot(struct dquot *dquot, bool readonly)
+ 		set_bit(DQ_FAKE_B, &dquot->dq_flags);
+ 	spin_unlock(&dquot->dq_dqb_lock);
+ 
+-	/* Make sure flags update is visible after dquot has been filled */
+-	smp_mb__before_atomic();
+-	set_bit(DQ_ACTIVE_B, &dquot->dq_flags);
++	if (!readonly) {
++		/* Make sure flags update is visible after dquot has been filled */
++		smp_mb__before_atomic();
++		set_bit(DQ_ACTIVE_B, &dquot->dq_flags);
++	}
+ out_unlock:
+ 	up_write(&dqopt->dqio_sem);
+ 	mutex_unlock(&dquot->dq_lock);
+@@ -242,16 +266,10 @@ static int shmem_acquire_dquot(struct dquot *dquot, bool readonly)
+ static bool shmem_is_default_dquot(struct dquot *dquot)
+ {
+ 	struct shmem_sb_info *sbinfo = dquot->dq_sb->s_fs_info;
+-	qsize_t bhardlimit;
+-	qsize_t ihardlimit;
+-
+-	if (dquot->dq_id.type == USRQUOTA) {
+-		bhardlimit = sbinfo->qlimits.usrquota_bhardlimit;
+-		ihardlimit = sbinfo->qlimits.usrquota_ihardlimit;
+-	} else if (dquot->dq_id.type == GRPQUOTA) {
+-		bhardlimit = sbinfo->qlimits.grpquota_bhardlimit;
+-		ihardlimit = sbinfo->qlimits.grpquota_ihardlimit;
+-	}
++	qsize_t bhardlimit, ihardlimit;
++
++	shmem_default_limits(sbinfo, dquot->dq_id.type,
++			     &bhardlimit, &ihardlimit);
+ 
+ 	/*
+ 	 * Defaults are zero usage and soft limits, and the mount's hard limits.
+-- 
+2.34.1
 
