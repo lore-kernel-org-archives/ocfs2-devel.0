@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797987536;
-	b=isBQ0dpTDABRKQmrL64kR8IvogjIKJ4QIj62/Yzb9oD2QPst5P2WlFvn8KCRsqAaF433
-	 3MTEqYK41RwqBNhixr3gxjqsdHO0SVnAYHPDroYqtJxFOuRns/1sPmOr9tHUovOzy7SXw
-	 K3Z0CGOFLKCzTITYIvOHo7I8pKnlI1jb+3yPsNiFg8yI6UljdELcUtBfNEqaKmEECyraX
-	 ZAGLG49f4WjVqCxmezFpxukehgbOHY/9P5sRgLtJ/8LRmSEIItxbDsmbBKGKTktuXsMFT
-	 Vav4c1az3cUMrIeNs5ah1REd4S6FSsmD/C+JDL/8zcVXLxjEW+GBA1KscqBlwMlb97g==
+	t=1797988166;
+	b=QDXuRuceY1NHLYHIX6NEAuISNqypBQIY9K002ZNbjTPXN36zF4xZXLCRROv6lPERuAmC
+	 n7V70vORzftJzOchEDuobZY1FEy5oZCMU0ORQ5JpGmpcdLSL3r2DFE4en1rJmkAMlY3yE
+	 U5qzSE2zKTKf+vvvPVWwZ7REpnDPkYiyA0WaYRC9LSgIY0l3Y2sdzeBCFHjtKNxVLbw4G
+	 QOT7l+9ceZpl+ulW8vPS0hOp6kec8ZXs2N4M6YVYq6UcTNbImUxfCwd1nngFDmZFknEk5
+	 EuCQpn5PTq6w6kMHDF7g2TmCaZp1Ok/QX4Q9Ekn1sMjuAVu7pNm/RrGpPwQlGTJnKdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797987536;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=xOGZCClDy49xfunZQ3NFK4J60kKNCm+8jNnlR7N/ONQ=;
-	b=DDcVRu/oA1FroiII+LmSNIclkKZU5XJqHLHKarmB4Bof05HtzTPmBPKLgVhfFQe5aTro
-	 jJ/WDUQgCY0bxqKWilv3ot2y9YZdtn7D9860XCiTod9nfbBKlzPnqdQpSEnFzzgbIEDyp
-	 yX5ZbYtSzaUpD4CBDKVCKhhoLjFzCcMsB0ABoNzV44VkU5LPwCZ21F8KWzNwpBGwk304X
-	 4Fflzi6M2RG75DpnNWNdhtwKYp7E5cUmXG1fLvqNbce7YdwPkZyZ6V4UkihNM40grYR99
-	 xZtyuOpNbVAyD0C9vCUPyvucPrB0rSX055wPLYY05sYW9/VZlSM0aSHe+pb1yQzeFYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797988166;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Wp56yPSScQ8cw9xDTtzFJqpJ2wm1abbDsK8pPb6dMDI=;
+	b=klq7Y0mXJUtA5rCGpzifQ7qaW+UwJJD6ZYzDCI4h0WWwKBcmju8ZDjzT1BidXok4nxip
+	 5GKDu1sOcQmhMeWSvIHeE0tOosYAIOW3qMCNioPKeK9S7w5FrfXd9TDTsoXDJQwpGLFEz
+	 cAKCESM/aR894oowE4sdV7plL93M9+0VejSpVnimAycL5fCD+XeqFwaMRFybNMEGh4miq
+	 55137xR7paHhNb9KeVDi1QRDBSBIG+JxIY9zLAOF/5Jpa00yr7YKOY42rxhP/p1OWQQha
+	 35YZOu519zBnml+TQnfIzx+inMdY2s8TAzpLMKvuDBYv75KwA7iSUlCcZworVcYI74w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=nOFK05zW;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVcLfokX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8071E606A337
-	for <ocfs2-devel@lists.linux.dev>; Wed, 23 Dec 2026 00:58:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8071E606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBDD606A31A
+	for <ocfs2-devel@lists.linux.dev>; Wed, 23 Dec 2026 01:09:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=nOFK05zW
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ffcf1681so1883571c88.1
-        for <ocfs2-devel@lists.linux.dev>; Tue, 22 Dec 2026 16:58:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1797987534; x=1798592334; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xOGZCClDy49xfunZQ3NFK4J60kKNCm+8jNnlR7N/ONQ=;
-        b=nOFK05zWPK+5XXXK6aQS/q36ai377oln2S5z9Th2lMbgKy9/qkKpwX+4TB7EZaBVVA
-         O1bQCENrdZHQofFXq4+MyxUR2Zv8w6rAxJhTZuS06kQFxlJzvoYt5Mh2j9JCKKh+W+ZP
-         fVWrXvc/say+SwP+p+mUL9/A9HQ5wxPHnHUPC/JWcVhPEMO1Fv5IAUVKAz2+pModI5Ea
-         xzQ7Wc+KaFcp91FNM8m7Oehkw6eKb4egV75v/ISFtbH6A58GvtPXIwMKGVzxtaHwQ5+X
-         NZ2JzOzRnsm89wBAiJGm7ku3yZXnEQTPDVpwrWEQ0B4WcU/yait2wycgmaNy9eu4l0w6
-         Cgtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797987534; x=1798592334;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xOGZCClDy49xfunZQ3NFK4J60kKNCm+8jNnlR7N/ONQ=;
-        b=cqEl+FwXJZfajpvvGYJEytIqpsxa9gHvxsUdQ6KlQLLNHhwCf3iuK7bLXfjGn6REp7
-         c7Tm8U4W6icbRc0OqL6YQqzkBpAU3PXHT4bFdZC0NWEIbaBzG08gQH6lHYHclbQRJrSc
-         sS2jSMGYkQ8XbMzGWKNezkwTObAf7//wPMguz5u86nfSXU5IxTvf/7OflQJvn+UE33zE
-         EHhAfHHIxoUEQ1CsNxU7klC9HRLSJYgiT23Jh4yxx7Fkxvkm1jsx579DJWFen6bCvfS2
-         UwpABhmX71HYkQqS+O7kYV+hL0ds7JW4QfmhHGAjqNwYgkbTcVhMwOJJv43qippPYkTg
-         8Yvg==
-X-Gm-Message-State: AB4q+uFgpqmncVtoe4hQ0KmL9Qvff1tvZX5Qkzqobq4RZ7tGwO1FyBxI
-	8tdpyFS4Haeptb8OyK+nYi8kncQKOguhn7cGYFlUUJ0M22PkwWjoCUN6lEliqZoFStyv5IbBacG
-	vuPYrsQ==
-X-Gm-Gg: AZFdTZdi4f5rTkzLtBxi36uA6xHuEVLSIq7fd8/tJfrRsY4pS3QZTmAZO96Km3zkbiW
-	Zt99SCggrCyzrNHVL9jDHYPk2pkoDNXAffJyRDprXLUSOvfWiZeOjPz5tVdqrHs+N/29Q6v4jqv
-	DOtSUA8BLydZ2UIP2NVYtWWQFSN6RaX2gd7dYazrjvlpPS+6tWThxD64VbfwalFIsF8YSos/XeX
-	3vnipn6bS43uLxU2QmySTeHi1+POQ40DQMYUF6f0willJUv7hz+ZZmARuQTC7xHjg9Q05kBPOiy
-	6FRBYK09KSUsWeYN6XSRVoFMnlNYY0lCYVoCDF+WZX22l4lhsyqYlQf6w4sD5ATZ3vU6JE4iZ2/
-	MzqE7rpKvul20ANOfMSRtQIfd2Fsg1co51uoThJBGcFxkJOKGw8vMJDoB8Vn3sWlmFvCFEzJ+7m
-	1+p5FrfK4pZpq1Lt3SxNi/HvDAI6Xih3vhrY2lC26+b04/VtZuXF5wAzV8xDH3mwuyZmO04mIv7
-	sX4C506h5MhjVZGcFlK+A6Q+9mDfjIDBzZqvnl8mMIr8PA6lVIiL48JFcJRpcM042LQe/EPPujf
-	VA8ca60UavkxSneFTGXvRDDj7tdlWb/O5um9mUrgRqdfWEgpkOYp+gbUff39gqxKsMrcIyj2jOG
-	vtIDqGRcWE90=
-X-Received: by 2002:a05:7300:f692:b0:38a:ac63:84a with SMTP id 5a478bee46e88-38b27881c71mr5300228eec.30.1797987534407;
-        Tue, 22 Dec 2026 16:58:54 -0800 (PST)
-Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm5279590eec.0.2026.12.22.16.58.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:58:54 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Heming Zhao <heming.zhao@suse.com>
-Cc: ocfs2-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	co+a87f9952fe94a8d8@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org
-Subject: [PATCH] ocfs2: bound namelen in dlm_master_requery_handler
-Date: Tue, 22 Dec 2026 17:58:51 -0700
-Message-ID: <20261223005851.2879646-1-xmei5@asu.edu>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVcLfokX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF9AE1F000D9;
+	Wed, 23 Dec 2026 01:09:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797988166;
+	bh=Wp56yPSScQ8cw9xDTtzFJqpJ2wm1abbDsK8pPb6dMDI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eVcLfokXCRhgefqlCWkbAPNgDdiqlvjf3ZrqUDpdL5wTt/YsFPm2Mde2mfxe6m+fl
+	 fzl6r6VxVUpyuHnvfJh4T7HLDbZLYJax96yml00XKLs+V9FRHGbwVk/dvPGQRf61s0
+	 dzCqFM6aE2E9Q6t1tnKJZVQ7aLxG8nG/YJ1twr5ltaAfSB/LyVrPZoSYwupaSFtchG
+	 ocG+abq97Y6FijMvg9J5MnA2HuvfT/ZcoSGN30azFRGqBuvjZEWIJKMOFFm3uDKY9M
+	 jXx9jCWw4TM7m+BznqTVV01kO79ZJRC35TZzTHSGiBWm6t+LIjglNm+kOStZO1If5L
+	 cJ9kXlBDCOC7A==
+Message-ID: <sashiko-outbox-285228@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ocfs2: bound namelen in dlm_master_requery_handler
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xiang Mei" <xmei5@asu.edu>
+Cc: ocfs2-devel@lists.linux.dev, "Mark Fasheh" <mark@fasheh.com>, "Joel
+ Becker" <jlbec@evilplan.org>, "Joseph Qi" <joseph.qi@linux.alibaba.com>
+In-Reply-To: <20261223005851.2879646-1-xmei5@asu.edu>
+References: <20261223005851.2879646-1-xmei5@asu.edu>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -100,56 +60,46 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 01:09:25 +0000
 
-dlm_master_requery_handler() reads req->namelen, a u8 that comes straight
-off the wire, and uses it as a length over req->name[], which is
-O2NM_MAX_NAME_LEN (64) bytes:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ocfs2: unratelimited mlog() on invalid namelen in master requery
+--
 
-	hash = dlm_lockid_hash(req->name, req->namelen);
-	res = __dlm_lookup_lockres(dlm, req->name, req->namelen, hash);
+commit 8bad961f24c54a257319dbb606581f4a327843b0
+Author: Xiang Mei <xmei5@asu.edu>
 
-Nothing bounds it first, so a node in the domain can set namelen to 255 and
-make the receiver read 191 bytes past the end of the array.  req->name sits
-at offset 32 of the o2net receive page, a whole alloc_page(), so the read
-stays inside the allocation and trips neither a fault nor KASAN.
+ocfs2: bound namelen in dlm_master_requery_handler
 
-The protocol maximum is DLM_LOCKID_NAME_MAX, and dlm_do_master_requery()
-only ever sends res->lockname.len, which cannot exceed it, so conforming
-requery traffic is unaffected.  Reject an oversized name, as the other
-o2dlm receive handlers already do; this one is the exception.
+This commit checks req->namelen against DLM_LOCKID_NAME_MAX in
+dlm_master_requery_handler() before hashing or looking up req->name,
+returning DLM_LOCK_RES_OWNER_UNKNOWN when it is out of bounds.
 
-Return DLM_LOCK_RES_OWNER_UNKNOWN rather than an error: it is the reply
-the handler already gives for a name it does not know, and
-dlm_do_master_requery() does BUG_ON(status < 0) on anything other than
--ENOMEM, so returning an error would panic the sender.
+> diff --git a/fs/ocfs2/dlm/dlmrecovery.c b/fs/ocfs2/dlm/dlmrecovery.c
+> index 7d519e31fcf17..62537172206c0 100644
+> --- a/fs/ocfs2/dlm/dlmrecovery.c
+> +++ b/fs/ocfs2/dlm/dlmrecovery.c
+> @@ -1718,6 +1718,13 @@ int dlm_master_requery_handler(struct o2net_msg *m=
+sg, u32 len, void *data,
+>  		return master;
+>  	}
+> =20
+> +	if (req->namelen > DLM_LOCKID_NAME_MAX) {
+> +		mlog(ML_ERROR, "%s: invalid name length %u in master requery\n",
+> +		     dlm->name, req->namelen);
+> +		dlm_put(dlm);
+> +		return master;
+> +	}
 
-Cc: stable@vger.kernel.org
-Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-Reported-by: co+a87f9952fe94a8d8@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
----
- fs/ocfs2/dlm/dlmrecovery.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+[Severity: Low]
+Should this use mlog_ratelimited() instead of mlog()?
 
-diff --git a/fs/ocfs2/dlm/dlmrecovery.c b/fs/ocfs2/dlm/dlmrecovery.c
-index 7d519e31fcf1..62537172206c 100644
---- a/fs/ocfs2/dlm/dlmrecovery.c
-+++ b/fs/ocfs2/dlm/dlmrecovery.c
-@@ -1718,6 +1718,13 @@ int dlm_master_requery_handler(struct o2net_msg *msg, u32 len, void *data,
- 		return master;
- 	}
- 
-+	if (req->namelen > DLM_LOCKID_NAME_MAX) {
-+		mlog(ML_ERROR, "%s: invalid name length %u in master requery\n",
-+		     dlm->name, req->namelen);
-+		dlm_put(dlm);
-+		return master;
-+	}
-+
- 	hash = dlm_lockid_hash(req->name, req->namelen);
- 
- 	spin_lock(&dlm->spinlock);
--- 
-2.43.0
+Returning master leaves the o2net TCP connection open, so
+o2net_rx_until_empty() keeps processing incoming messages.  A cluster peer
+sending repeated DLM_MASTER_REQUERY_MSG frames with an oversized
+req->namelen can flood the kernel log at wire rate.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223005851.2879=
+646-1-xmei5@asu.edu?part=3D1
