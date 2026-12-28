@@ -1,88 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798444407;
-	b=hvUyo5bU4apSI/9tk8kNuEM4mKn8z5P2mKaETGQyz8TVQAFxCITqZKw4e8Kn3Xd4gFcZ
-	 F97EnIVuaArxyQNvBbbxHDFHo61HTQGWIYOpch1NFi3nPzXB2Vz7m6nj7nU08hgyEAQY9
-	 QHF+bupTHavpPsFDeLBnnAnDMV59Ac7h07QWY7DMi8txKP9imhnsyRIA9otpCMsbk1ErC
-	 AHcyBILAeWMo6iZLgHJRquOUNbZk4PckllvMdfQviVZDijNi+Sk6ZpLY4/7rBAp3Y63gV
-	 K4XhjBwuTfRIfh2pYqlP4ddIXI0VrqWhJBsozrZW4HGYXg8Bi+yRPeGyRzw9WUOVUQQ==
+	t=1798456464;
+	b=qIMuBZWEC45qQEcYfe1T7cvjbo+818GZs6fu/0gcaTN6KUbp+vqykr6r6Stti50sGoPy
+	 aE2M7bgtsRKAbpo/Wn/yWOQU3s6ZuRA38i5HN6UCkNsvTyVyZSaX4nE4rU/dGXp+G3BWf
+	 DR1rGgFYDIS/qQmYNNpX0Dvfl1sLx9Y68y94+mOvZneJpBr8rw2pN6RggGYOGu22ylg00
+	 U+Bb4ZBPVd4YBI6NumnTfOJTgVV6vjo7312/iX6hOS899Dw9kAkfYfsJxqpeHCMvvIU2c
+	 Wql4DiHIvs1TuVE1EIwGRJwY5b7JvKCdd6RPgWnH+MG66S0NW0bd+6wsehHz6wh6g3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798444407;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=+S8U3dE+6/WrkouPGHsxV4J1ISFUrm+mhRwQl0yjOUw=;
-	b=yRqRajJ2BUIaYNpEJmsRwV6JKrSOSE2WSktmQAKAwDgkTsUZDGC3np7PFFT5NTXuELqU
-	 D1gSWIS8Vkk+Sy3dZLP1e94ugagYzBm7lYvqxBI1futUZCYVRUTXNQuNc5hKpVYv/7/Ay
-	 6/dgGOCiHO7CVH5LpWILjUnMGz8tOz8Iwxwe4miKKGmrl1iHhKRB62kVVZu8SHGljLTVj
-	 hlQCAfYMzIXQN0faUlL04hR8qHBDBlVagovu2JFL/1jizP0PPePdUMJTDIOucdluDT8KU
-	 UBNuclL+XJnTCnGDy3qbQ6FRyYCXKd9XamxVNizaTAixKeBV8hcNUVik/st6Lv5DWOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798456464;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2CAngB7N4fHHsNbwGoKOlT1ZJRh+uCd0U4YDLDcj4hE=;
+	b=4KX+qijLDuYHWYmS7DiGtYlGwCOT7pkcKxyNdHnN6HfVFGqQ/nYS81X9z+roHi1VSx3v
+	 5bapSMZIvtM8HqMPbrbxmiNvSVL66F4R7WKt0SnQTiON37/S8SPY2dlsrlUlMP+7cCIPZ
+	 Mn3dr/ubxRlNe20rtaV3zoeoza7AsEIm04GRYm15NI9foS2b46Kpjfc5TOVEo/nSr/fPk
+	 IvyMTh1mxjPVRsmtyNmmVe0UfKlGA/h4FqePtaLOmOEhbHMkRbwcKaYddXfcYGc8+r6eX
+	 zrVFr4g2wNMfEZRKuaC37691j/RHP3+pcl5vnpny8uHpv5++J5EtNJC4E6zEsvy4HMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Ulzp0VhB;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=mLtIv2gg;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5793606A682
-	for <ocfs2-devel@lists.linux.dev>; Mon, 28 Dec 2026 07:53:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5793606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B91606A31F
+	for <ocfs2-devel@lists.linux.dev>; Mon, 28 Dec 2026 11:14:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B91606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Ulzp0VhB
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8323bf3fso3839495e9.2
-        for <ocfs2-devel@lists.linux.dev>; Sun, 27 Dec 2026 23:53:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798444405; x=1799049205; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+S8U3dE+6/WrkouPGHsxV4J1ISFUrm+mhRwQl0yjOUw=;
-        b=Ulzp0VhB/JWeeCfvVStLBXGM2kDhY+Glnl+L9CWqDZYnx9pdplNhhGY7UzQBqcEgba
-         EXw5gcwrgqBi8E010DvZAFZOKmCAtmKo2i+xVIG6rgVmryj8RHKPo0vYIXcf3HV9itm5
-         ogpks8dzsTh/f68zuovLX2kxDY+qbl2ARTIBFfsFKmMaqLGIMs5Tk8S2wW64VKKh3MlW
-         ZFG5EDLC64NENts/8BB8qoRoy4jsXjm4+AM+/Z2Nm6Dzn6hzqJLpGn+x/cgOAidQXqs3
-         L2WML79e2GextwuH+UkhppQrjVVAhjGzhRMOUjfaCY6o30p7J93q/JH9nIfdVV9XrPMZ
-         OyCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798444405; x=1799049205;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+S8U3dE+6/WrkouPGHsxV4J1ISFUrm+mhRwQl0yjOUw=;
-        b=MuYFzPWD+FO9IucnN3u/jO+BFDpHZmjNNdXo4i3lTqraVzLuLjzc02Z8PJ6+eNpYcL
-         MnD2eNPCwMcKS6kBy5f/nqR45Ma5Ax+XMV81PpaIsVOezvH7PyX9ISEdlhUKHWsGkn1B
-         DyxQCsiiu60YjKL+kxYLQi2a03G85J5HgyCI3WLHodTOFLfo/ZbbW9Tkf6eHO5dRZSRq
-         FKgEXNhE+rtDxLdG2Lkpx8oU857s4KLITUwzFkVkhhH9Fw72gx9DZII/oCZ+JonCFL5p
-         v6NDWIFwOAA4NsWfo1kH4tQrKgW2gcXPI/j39SCt8wNzEzT+0yzDHM1/iQlhtNQzd3sx
-         9X+w==
-X-Forwarded-Encrypted: i=1; AL+hErEySjSgasx52lYNM4uqgRf1Jl0PMOE8Ue6xk6J7DgjUxFXZ5Sw2e9WUEqSrGJVTDdcdbeTqcHj0TRJBVw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE+a9Gg9cl3NcS+kizDKOyT3VD2G3uN6QHpn/6tmRPKX9HM8OZQ
-	ccekygcBp2V7a0JoNTllLIg3tTBD/+CHnRR0AKKLuSy24I1x6rFa+csjOUhUwQAIfU7UPMLwBDY
-	pgIKwOy4=
-X-Gm-Gg: AZFdTZdM8uPWr7Q+AGapnOlHXcvSDoH/zjT+FTeWvC5Oxf92axju6aLcD2tH0plSfGD
-	bMth0/nMj+nUO+xdzSdfTGoePNlnNYFMm3ndRk/AW4k1u7v3oo7Ki2mnOL5B/1qZ2Xe2MioP6VL
-	+R7kFyoicUNpWK29jnrnAwxGzhYtyIG7Q0iNKqALOJ1AyNkbt5BNJlCb6ynCgxDcfqwzpWfK+QA
-	d0FEdDWKnRph4ebYglhcF2Xj9awu9Jfg6kQBZVcm9MOf4nMCnhr0B0iyLL7y75A4lwzAMatHk44
-	AUqmibB1Zv8z/8TPybvmxux7Z1U0RUUSA7Vn+9tztEPEA5zl8hkPNSzpEiFk5973yVyVj51B2fZ
-	Q/628BvKJQ8Wa2Kc83volwmuSvlvEnEw9vwbjdd0zALvLAAAS5D7HbFVycRxCQngHyUrHdh2qYv
-	DpQQHGKYg+ikW03TsfgU1msbTj8mfonGOOFuaqBtgXom8sO3X0vF0MI7gOHh+CRgnykxROdtxnJ
-	I/rhlvU02CMrsdRdMM6d4zwXRozpd9lnVtm8sYIX85iRpG6smGM9S1+9DwnftmDUCgypZNtfJBd
-	2JmtrsG+eUYIGa/pA7sTW7p6il6nultWRMnHLRaNJLUkA+ESpz0PWc8EC+rwEj8BR4eY0FCBgmC
-	eVw==
-X-Received: by 2002:a05:600c:8b74:b0:4bc:3a46:f6f2 with SMTP id 5b1f17b1804b1-4bdcf88f4ccmr294442745e9.1.1798444405045;
-        Sun, 27 Dec 2026 23:53:25 -0800 (PST)
-Received: from [10.202.112.30] ([202.127.77.110])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7cd43009bsm58679975ad.9.2026.12.27.23.53.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 23:53:24 -0800 (PST)
-Message-ID: <e23e09fe-d2b3-41d3-b9e0-cd1897c840f1@suse.com>
-Date: Mon, 28 Dec 2026 15:53:18 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=mLtIv2gg
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798456461; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=2CAngB7N4fHHsNbwGoKOlT1ZJRh+uCd0U4YDLDcj4hE=;
+	b=mLtIv2ggk+nLjWcb1nBIzVhzByYmJ0gzzm9Ea9Xn71hxwqoL3+egMXZtBUrKabjCrHl5pCtT68rvaa4ASS3MTxI7766rdfvBzFlaOumDNm3kdEHfYZimE9wnPf68px1WekG/S9ym0mFW62zWNopK/1UwzTs5mgffvFTQRAIYnrU=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XIur0oT_1798456458;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XIur0oT_1798456458 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 28 Dec 2026 19:14:19 +0800
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Heming Zhao <heming.zhao@suse.com>
+Cc: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Yifan Deng <cucdylandeng@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ocfs2: fix inline xattr space accounting for fast symlinks
+Date: Mon, 28 Dec 2026 19:14:12 +0800
+Message-Id: <20261228111412.3681598-1-joseph.qi@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.3
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -92,82 +65,176 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ocfs2: skip reclaim for discontiguous suballocator groups
-To: Michael Latman <mlatman@gmail.com>, ocfs2-devel@lists.linux.dev,
- Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Su Yue <glass.su@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- stable@vger.kernel.org
-References: <CAM6z+4KxoDQ6Jc4SPkT6LGwanNbOgw5dRGrFGrvxbhrbh2iy7w@mail.gmail.com>
-From: Heming Zhao <heming.zhao@suse.com>
-Content-Language: en-US
-In-Reply-To: <CAM6z+4KxoDQ6Jc4SPkT6LGwanNbOgw5dRGrFGrvxbhrbh2iy7w@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/28/26 14:33, Michael Latman wrote:
-> _ocfs2_reclaim_suballoc_to_main() clears a single range of bits in
-> the global bitmap starting at the group descriptor.  It computes the
-> length from c_total, which counts blocks in all extents of the group.
-> 
-> For a discontiguous group, this can mark clusters in use between
-> extents as free and leave clusters in later extents allocated.  If the
-> range crosses a global bitmap group boundary, the bounds check fails
-> after the group has been detached and OCFS2 can go read-only.
-> 
-> Skip discontiguous groups in ocfs2_do_suballoc_reclaim() before
-> removing the group from the chain.  The suballocator can reuse the
-> free blocks in place.
-> 
-> OpenAI Codex helped analyze the logs, develop and test the fix, and
-> write this changelog.
-> 
-> Fixes: 4a54331616b3 ("ocfs2: give ocfs2 the ability to reclaim
-> suballocator free bg")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Michael Latman <mlatman@gmail.com>
-> ---
-> Tested in disposable VMs running Ubuntu GCP 7.0.0-1021.  fsck.ocfs2
-> reported 1024 CLUSTER_ALLOC_BIT discrepancies in each of three stock
-> runs and none in any of three patched runs.
-> 
-> In a separate boundary test, the stock module reported a reclaim
-> length of 32538 against a bitmap group length of 32256.  The file
-> system went read-only and fsck.ocfs2 reported 1024 CLUSTER_ALLOC_BIT
-> discrepancies.  With the patched module, the same workload left the
-> file system writable with no discrepancies.
-> 
-> Mainline was build-tested only.
-> 
->   fs/ocfs2/suballoc.c | 4 ++++
->   1 file changed, 4 insertions(+)
-> 
-> diff --git a/fs/ocfs2/suballoc.c b/fs/ocfs2/suballoc.c
-> index 8c7e7b50e..79cfa987f 100644
-> --- a/fs/ocfs2/suballoc.c
-> +++ b/fs/ocfs2/suballoc.c
-> @@ -2955,6 +2955,10 @@ static void ocfs2_do_suballoc_reclaim(struct
-> ocfs2_super *osb,
->   	if (status < 0)
->   		goto out_alloc_unlock;
-> 
-> +	/* Reclaim frees a single physical range starting at the descriptor. */
-> +	if (ocfs2_gd_is_discontig((struct ocfs2_group_desc *)group_bh->b_data))
-> +		goto out_group;
-> +
->   	main_bm_inode = ocfs2_get_system_file_inode(osb,
->   						    GLOBAL_BITMAP_SYSTEM_INODE,
->   						    OCFS2_INVALID_SLOT);
+A fast symlink stores its target in id2.i_symlink, which is the same
+inline area that inline xattrs use, and it stores the terminating NUL as
+well.  The target therefore occupies i_size + 1 bytes, but
+ocfs2_xattr_has_space_inline() computes the free space as
+ocfs2_fast_symlink_chars() - i_size, one byte too many.
 
-Thanks for the fix. In my view, a better place to skip the reclaim job is in
-_ocfs2_free_suballoc_bits().
-e.g.:
-         if (ocfs2_is_cluster_bitmap(alloc_inode) ||
-+           ocfs2_gd_is_discontig(group) ||
-             (le32_to_cpu(rec->c_free) != (le32_to_cpu(rec->c_total) - 1)) ||
-             (le16_to_cpu(cl->cl_next_free_rec) == 1)) {
-                 goto bail;
-         }
+With 4096-byte blocks and the default 256-byte s_xattr_inline_size,
+ocfs2_fast_symlink_chars() is 3904 and the inline xattr header starts at
+dinode offset 3840.  For a 3648-byte target ocfs2_symlink() copies 3649
+bytes, so the NUL lands exactly on 3840, yet the free space is computed
+as 256 and inline xattrs are still allowed.  ocfs2_xattr_ibody_init()
+shrinks nothing for a fast symlink, so writing the first entry sets
+xh_count, whose low byte overwrites the NUL.  After a remount
+ocfs2_dinode_has_unterminated_fast_symlink() then rejects the inode:
 
-- Heming
+  strnlen((char *)di->id2.i_symlink, i_size + 1) != i_size
+
+For longer targets the free space does drop below s_xattr_inline_size,
+but ocfs2_calc_security_init() never learns the target length: it
+predicts inline space from the parent directory's blocksize and the
+xattr entry sizes alone.  So it reserves no external xattr block, while
+ocfs2_xattr_ibody_init() returns -ENOSPC and __ocfs2_xattr_set_handle()
+falls back to creating one with the allocation context that was never
+reserved:
+
+  kernel BUG at fs/ocfs2/suballoc.c:2213!
+  BUG_ON(!ac)
+  ocfs2_claim_metadata
+  ocfs2_create_xattr_block
+  ocfs2_xattr_block_set
+  __ocfs2_xattr_set_handle
+  ocfs2_xattr_set_handle
+  ocfs2_init_security_set
+  ocfs2_symlink
+
+Both need an actively labeling LSM (Smack or SELinux).  The NUL is
+overwritten at a target length of exactly ocfs2_fast_symlink_chars() -
+s_xattr_inline_size, and the BUG_ON triggers from one byte above that up
+to ocfs2_fast_symlink_chars() - 1.  With 4096-byte blocks and the default
+256-byte inline size those are 3648 and 3649..3903 respectively.
+512-byte blocks already reserve the block unconditionally, and a slow
+symlink uses an extent list which leaves plenty of inline space, so
+neither is affected.
+
+Count the NUL in ocfs2_xattr_has_space_inline(), and pass the target
+length that will become i_size into ocfs2_calc_security_init() so that it
+reserves using the same expression.  Reserving the metadata block alone
+would not be enough, because the set path would still prefer the inline
+area and overwrite the NUL.  The reservation takes the existing branch,
+so the block and OCFS2_XATTR_BLOCK_CREATE_CREDITS are reserved together
+and the fallback no longer runs with a NULL context or on an unextended
+handle.  ocfs2_symlink() already frees xattr_ac on both the success and
+error paths.
+
+The runtime setxattr path does not have the reservation problem because
+ocfs2_calc_xattr_set_need() conservatively reserves a metadata block
+whenever the inode has no xattr block yet, and ocfs2_calc_xattr_init()
+likewise forces an external block for a new inline-data directory.
+
+Reported-by: Yifan Deng <cucdylandeng@gmail.com>
+Closes: https://lore.kernel.org/ocfs2-devel/20261226064408.564922-1-cucdylandeng@gmail.com/
+Fixes: cf1d6c763fbc ("ocfs2: Add extended attribute support")
+Fixes: 534eadddc1de ("ocfs2: add ocfs2_init_security in during file create")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+---
+ fs/ocfs2/namei.c |  3 ++-
+ fs/ocfs2/xattr.c | 32 +++++++++++++++++++++++++++++---
+ fs/ocfs2/xattr.h |  3 ++-
+ 3 files changed, 33 insertions(+), 5 deletions(-)
+
+diff --git a/fs/ocfs2/namei.c b/fs/ocfs2/namei.c
+index f3ec348eb709..d6f324c79ee6 100644
+--- a/fs/ocfs2/namei.c
++++ b/fs/ocfs2/namei.c
+@@ -1917,7 +1917,8 @@ static int ocfs2_symlink(const struct mnt_idmap *idmap,
+ 
+ 	/* calculate meta data/clusters for setting security xattr */
+ 	if (si.enable) {
+-		status = ocfs2_calc_security_init(dir, &si, &want_clusters,
++		status = ocfs2_calc_security_init(dir, &si, l - 1,
++						  &want_clusters,
+ 						  &xattr_credits, &xattr_ac);
+ 		if (status < 0) {
+ 			mlog_errno(status);
+diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
+index 6019744df719..92e7b2779f26 100644
+--- a/fs/ocfs2/xattr.c
++++ b/fs/ocfs2/xattr.c
+@@ -683,6 +683,7 @@ static int ocfs2_xe_entry_usage(struct ocfs2_xattr_entry *xe)
+ 
+ int ocfs2_calc_security_init(struct inode *dir,
+ 			     struct ocfs2_security_xattr_info *si,
++			     unsigned int symlink_len,
+ 			     int *want_clusters,
+ 			     int *xattr_credits,
+ 			     struct ocfs2_alloc_context **xattr_ac)
+@@ -691,19 +692,39 @@ int ocfs2_calc_security_init(struct inode *dir,
+ 	int ret = 0;
+ 	struct ocfs2_super *osb = OCFS2_SB(dir->i_sb);
+ 	int s_size = 0;
++	unsigned int fast_chars = ocfs2_fast_symlink_chars(dir->i_sb);
++	bool want_meta;
+ 
+ 	for (i = 0; i < si->count; i++)
+ 		s_size += ocfs2_xattr_entry_real_size(
+ 				strlen(si->xattrs[i].name),
+ 				si->xattrs[i].value_len);
+ 
++	want_meta = dir->i_sb->s_blocksize == OCFS2_MIN_BLOCKSIZE ||
++		    s_size > OCFS2_XATTR_FREE_IN_IBODY;
++
++	/*
++	 * A fast symlink keeps its target, including the terminating NUL, in
++	 * the same inline area that inline xattrs use, so a long target leaves
++	 * less than s_xattr_inline_size bytes free there.
++	 * ocfs2_xattr_has_space_inline() then refuses the inline area and the
++	 * security xattr has to go into an external block, which the set path
++	 * cannot create without a context reserved here.  symlink_len is the
++	 * target length that will become i_size, and the free space computed
++	 * below must match ocfs2_xattr_has_space_inline() exactly, NUL
++	 * included.  A slow symlink uses an extent list instead and has plenty
++	 * of inline space left.
++	 */
++	if (symlink_len < fast_chars &&
++	    fast_chars - symlink_len - 1 < osb->s_xattr_inline_size)
++		want_meta = true;
++
+ 	/*
+ 	 * The max space of security xattr taken inline is
+ 	 * 256(name) + 80(value) + 16(entry) = 352 bytes,
+ 	 * So reserve one metadata block for it is ok.
+ 	 */
+-	if (dir->i_sb->s_blocksize == OCFS2_MIN_BLOCKSIZE ||
+-	    s_size > OCFS2_XATTR_FREE_IN_IBODY) {
++	if (want_meta) {
+ 		ret = ocfs2_reserve_new_metadata_blocks(osb, 1, xattr_ac);
+ 		if (ret) {
+ 			mlog_errno(ret);
+@@ -3036,8 +3057,13 @@ static int ocfs2_xattr_has_space_inline(struct inode *inode,
+ 		struct ocfs2_inline_data *idata = &di->id2.i_data;
+ 		free = le16_to_cpu(idata->id_count) - le64_to_cpu(di->i_size);
+ 	} else if (ocfs2_inode_is_fast_symlink(inode)) {
++		/*
++		 * The target is stored with its terminating NUL, so it takes
++		 * i_size + 1 bytes.  Counting only i_size would let the inline
++		 * xattr header start on the NUL and overwrite it.
++		 */
+ 		free = ocfs2_fast_symlink_chars(inode->i_sb) -
+-			le64_to_cpu(di->i_size);
++			le64_to_cpu(di->i_size) - 1;
+ 	} else {
+ 		struct ocfs2_extent_list *el = &di->id2.i_list;
+ 		free = (le16_to_cpu(el->l_count) -
+diff --git a/fs/ocfs2/xattr.h b/fs/ocfs2/xattr.h
+index 1dd08f979e3c..63751cd20a0f 100644
+--- a/fs/ocfs2/xattr.h
++++ b/fs/ocfs2/xattr.h
+@@ -62,7 +62,8 @@ int ocfs2_init_security_set(handle_t *, struct inode *,
+ 			    struct ocfs2_alloc_context *);
+ int ocfs2_calc_security_init(struct inode *,
+ 			     struct ocfs2_security_xattr_info *,
+-			     int *, int *, struct ocfs2_alloc_context **);
++			     unsigned int, int *, int *,
++			     struct ocfs2_alloc_context **);
+ 
+ struct ocfs2_acl_state;
+ void ocfs2_calc_xattr_init(struct inode *dir, umode_t mode,
+-- 
+2.39.3
+
