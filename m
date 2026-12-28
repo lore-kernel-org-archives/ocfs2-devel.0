@@ -1,87 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466685;
-	b=Lm5LUkLF5HqrFyDdv7iOnv25XGerytylQkKGI3cL9d3Vk53MIHCi+g0DuBGDmU/Px+M6
-	 N+ncJbx3BAcOzicGDCDr2TZxRpEbUwgCEQLBxJZQh7ArlQGjBNSdps5XEVJy6NjTNv3eg
-	 P3rdzAXiXI3Xun2IJm3E4dmp5cVAbXu9DfXXkQZ9eXmzdp5+Dsop7Y0ThCLCL7bhxyQ8Q
-	 Z67fHhAtZbELkN2405dD1WrgTkI2i5qTTKkr7NIipdg3Ej+lkK6dgWKvM0oflTKswziv0
-	 Gpz0YbPrFe44CXTCjsU+TqasSo97AqQKxbewOoF2Qj10XA5b/gWjXE/YJ+ij0TxCrpw==
+	t=1798467989;
+	b=AkcziTUCluphSA6GgnAzkPZrBXr1DEnMjpdA0jAPddY8oTCZmaOrbhwcxuUwRBaZMs0F
+	 6RgS/Ch94xu+2f8MiKotWZ+eVvcwWNd43tWMlr3DobvTq+EcAAv8V+6N1Ab95BiBFSWVG
+	 UIH4e7oJ1/O5Ik3/8ZXqa8J6UuxShEX3yRw4XlTsMINLxgdLwz6z49gp4eGVrcBjx5vzO
+	 zv+HB4VoVpTwnovapyiei4CBwjFoJu3KFSPmnVqc1yuR19C/rAIfISXjvo99KK34n1c/k
+	 tU0mffptuNOHRHqnScc7Kk05Tei8dOUtWLniYlnLRnCofjHFjxZXGVX71hMfgZfjylA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798467989;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ng6jlHtD+Sj6IMLqsdCI8tsM1axYHcN7mlUfh3qbO+k=;
-	b=yzE921qKdhY30iGNNPuZo9giq2vEIYBA8Zr48t9KlZ0BOInjGTEtbfssYXc4pHRl5Mzj
-	 u76MNoPNK5uRi1yLfQ51EsXGylhQUC0UQwQXBxWQyQmByZlxOYUycUB5RHWd5EreyqFYF
-	 I9x/tVJRzlWrXzI3R8l4BYg4xrwRGHIL/O4y1++9i413eXTaI0aHfz1UcYkYEYonMLTJT
-	 6xglrDCi7mJEc52bqs2TL5K9w3ScK5PP8IOgU0YvKMLfdU4hssrH48Msnqfd/4629e11z
-	 VAbs9x+4U4qHITL2+5J6SqK1lOAaG1OsPURbZSLeFpHnyyde7pvam4Nu+K36ZqQ6sUw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+25qH9fjJERcanoMApszuyuu6nWPTUWmZERHUIoFYgU=;
+	b=OqjO8msN7YjPpHdQ+NSu9W0wSEWY8wea/Ro120zR8wq6txF7/VC/IXGcVYKPuw/DXm0a
+	 WeJ6Tdf2aK1UTwqdFdWAGawXdNqXBWgm2EeqL2uynAEOyvZ2D2WHb3JejyzPKNAOeTBBr
+	 o+55AKVPrrgKAM0hMmF+bHvwPXG7ggb4DqHJ7ms/wy+r91sJxrQNgRt361AASxmLjWlCf
+	 Hp8RXuyeeERZPyACGAOHPOU9uxG/jT975uMW2x8p+JVvEgGVVU9FFwHjkHcu73r67H6dJ
+	 31Nq1oXC/a4kpMC9Y4DYZFwJ7AHl2xvDyqcKBVyqYIWsHy4PUsjZcwQbpfN8BRbredw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=XEdljWnh;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UyL4AtdL;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36EF606A68C
-	for <ocfs2-devel@lists.linux.dev>; Mon, 28 Dec 2026 14:04:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E36EF606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4172F606A696
+	for <ocfs2-devel@lists.linux.dev>; Mon, 28 Dec 2026 14:26:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4172F606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=XEdljWnh
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c56bda4b531so82323866b.3
-        for <ocfs2-devel@lists.linux.dev>; Mon, 28 Dec 2026 06:04:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UyL4AtdL
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-953020da262so811682885a.2
+        for <ocfs2-devel@lists.linux.dev>; Mon, 28 Dec 2026 06:26:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798466683; x=1799071483; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ng6jlHtD+Sj6IMLqsdCI8tsM1axYHcN7mlUfh3qbO+k=;
-        b=XEdljWnhLUsr/qsHeYD29r2qsjGNxzNp6mBExj2bYq+pcInYD5VDF33Qla1L5Kchev
-         b8/8VBG3tt77KzDK4K8ZRsu2wrj8COP4h0KNMhdCVn+0egvyulbzPh85JQMVUQ4fthCj
-         ZE9C8ggYWsPU6Q66ylawxvzbBkmVXf0Q7O8QUeQwVCoWUlF2JV9rJzEMrJ+gMEsY6jxq
-         E1/9UNNmxR8tmkOuJmhI24vhPD7wpbA97tehuDZ2QYz5rFfAzz2DxnMVFUVGfj9Ivw/U
-         n741ElbqVCQVHSV5sXSckH/wMIkzPNqsk/t+ZH0WUYIjicBmSuSzbcP0npDLmNqfHDjF
-         pifw==
+        d=gmail.com; s=20260707; t=1798467987; x=1799072787; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+25qH9fjJERcanoMApszuyuu6nWPTUWmZERHUIoFYgU=;
+        b=UyL4AtdL8YSPL++SiaWSegOzYwB6rDyF9otRNeamtTr4qxW/BiVAJJWbStA7f5Fqko
+         HP5G6RyDeG3S4bCvB1XfeLsEriD4jczk9VdsvPZxXQKDHCbYzCJPd9Xvwybn2TZQgTdq
+         RJWtyfOu/maOKwquKF+f8BdbG+obu6fVMkcUMpW8GrdFVMzBYmz5LoNDBsc3NhrzHNsb
+         WnFADBDaTyEJ6p4sxJh9LYLp3c3hMWcdfia2TWawVPxfX4qwi94oCKtUv40moxNc/WdM
+         yrUNFUXhUr0hJcfAthpvnWDEpoS969oWzz+Br5XL89LxTjq+IyAsgqJ3qRie2Idk7KtN
+         h+wA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798466683; x=1799071483;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798467987; x=1799072787;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ng6jlHtD+Sj6IMLqsdCI8tsM1axYHcN7mlUfh3qbO+k=;
-        b=Nod6KJdyOK5Jkt84kzDTnzy24m0bBvTh4SBjyNcX2M8HfxU5Pt0lkZZfK3BCaDADFm
-         FIe7hzUkmt/mnOlLsT7Iseac0JlOcyNVOuwk6Z1eD2jL2/zVQWb17Qva6pcJ5Gp0kMWe
-         VCkbKCLv8XZaG3YL0Jm06DZwd7/sAfNrJiLWfM3Ie00BjvUh+bbLIK3KhUKpdJ4XfpeA
-         VbE+Kdd4Q7tfp59gkyRiv7SIB82IC5E9580w7kY9U7mFU7Kf2udXIJzvQUOLhdvZyfJT
-         ofiE5Cm3rTl78r4tJRoqtLad+CiV0hGckPiXDib/vtgBZYvDUBhe0NRCY4ENV5xz22Ir
-         kQTQ==
-X-Forwarded-Encrypted: i=1; AL+hErH9qo31D2D2WF9pg3+x9Kt12gSpz/kX0R6Ocue2WaHxzyCwE4nTi6fSKgJUZc+It8Cg8TdpRL/by4+lfA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFCTcg5eVw+Prx0qe5CJDYbRO1xDKxiZ7aNWhTi2UYjrsy0bSh0
-	Xm2TEFFXfm+r5uabfwIqR9M2AAbTUu8sOpjWw/vw8tVVvr34UJm203rnCy47I6DVtIo=
-X-Gm-Gg: AZFdTZcPIfgrynEMgj39cX4ZwMaXjp7YZFa1oyH2LyeuINVHEWgj2Uohizuf7elD0ny
-	SQCnqiOB4UbbRuk/PmSp67kVWHYRothge8pMXnlNN+SlXiNIk7A5dpWsZ0VygT1zCzeGgKhCULF
-	aNtuDj4cJL8Gdo65uEuVr6evBgrcxjl4E6mlG26hNSpzSe6HWYy05aS7lzipX1mXg3g1m/QUUGM
-	V9wE+0vyHBnC7J/hHWgNu67ti6BzXTC5w+9lJ9key6aNbW+4V8ORZwZ7hFXWcEUcWUFc7YNfGqT
-	9wYQSYhBWBU/SEbwDVvSIYrJKAwCtMt4XBcsPVjo2VLNeGQ+2I2TuBCLaytwZuH3h2ly4eKeDI2
-	+IHLtP11/meknCACkiPpjA2nezFcTlDA7AwPQ6GsPUySJKMpdUfBFCtktA0ED9XbFMBApQVUCWc
-	Z5VVNVrGOhMYsjBHb7Qe0kU+M2jaJmVXWXspoJYQzpL8B4p4GQRVsssxoSg+jyELUwaIgIvIBU3
-	uyXkRIHCP38jb+bUpcPFDttrSGAGnj4D+v9qABHxtJ7ZC5MdDbDvc7iDwyCU9r37qNATdGuNLY4
-	Qoxe/OTzkuR8h7WY16znQHh3+oku3Fnk1E0LOyMKpGf9XQ1oWjCWrV/pEtfKAdJRXNSofjHEQbU
-	EGw==
-X-Received: by 2002:a17:906:b1c6:b0:c56:c294:5360 with SMTP id a640c23a62f3a-c59ea7ce56fmr1181272866b.2.1798466680986;
-        Mon, 28 Dec 2026 06:04:40 -0800 (PST)
-Received: from [10.202.112.30] ([202.127.77.110])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246258b96sm20276288b3a.29.2026.12.28.06.04.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 06:04:40 -0800 (PST)
-Message-ID: <c97f748a-02a4-4aee-ba38-ca7fcb7c09a0@suse.com>
-Date: Mon, 28 Dec 2026 22:04:33 +0800
+        bh=+25qH9fjJERcanoMApszuyuu6nWPTUWmZERHUIoFYgU=;
+        b=NQRjvZXLKoVzhBhFtjByBg1nU0EWVv6RxZbtW7VwJBXvYtXNTm5o4gHV+52A7k+hS2
+         BmkRKgT46QIEnVwZlMDS6hZefflvocXacx03UBdSot759dyr90dTItNzaEO4Dq/h+C0Z
+         Bkq0aY5uXHHTp1138l+GhzAFSbcoB+XBFarzjevwEjGemsXtaXFevk8uVF1S/vpTu6f6
+         VLconrORJ788fPwcFUs4xro4cxhAWvcAnn+KBkPPny79mP9wV1Yka4vD/qBE/t/csNbK
+         mPWEXaGxoGUm4L8FmDspdWaa02Z937RsmnA6o+qZ62e5B7mJe//Kmn4ERmm/H2yotdd5
+         8R8Q==
+X-Gm-Message-State: AB4q+uFON4a/Z0X4Bgwvp8w2KXnou/Pk5Z2T+yKBl6wW3fQDBKwwXd1L
+	agkDh+oCsznahm7REdeD6Nh0va7WkjRWSkTDJdyiKtvt9N/g+UFbPhv+TZ+yUvvKyDs=
+X-Gm-Gg: AZFdTZeUedtiTmCXMLcXJq6H2A8Bkh8I7yZFHNyHYohHpTMk9sM3ifiPE8Bgy3XSqKX
+	cuYjHwkqEzjI/hIkIgEkQYYi/OMUvACc9IIWO8dr0Srb9GUH/SCWJS2enhv9IcSVbMk+FFUOIby
+	9HCe5f28x5XhLdCnq2DSfYyhM3c7NoirdbiO8SXEzE8+v6hY7FnoME3ksa98DfYZ/yJISBWuB7s
+	zbWS1MDWEZqfdJu4+OWisBF+h8MCkuYKK7eRSN1kQeSyiaxn77A3QpwGzZSvyKygV/AKNHALITJ
+	wlGSSud/EfAND2r1C4zQxbVV+/xLQQWoNDEjoxyAQknAE5N2DFYskneTH/VndUtd3thqtv+VWjQ
+	3gEoEhiDjiwbKLmZ0W7M2g/WZoarsXaCvtVHpxqPtY9GunBUKC3r71LU6arz+un9QH2SmFIOjAJ
+	QQBqc1IV8iKt7YOjSBINkszw8Sbue08rvWzyD/k273fYv4/P/Hy9rJYxvQNAF06how2520kAtjx
+	SWzXZtO/2umZhpsQ/x+uaPBbDc49mSyQ0up554vUV5SY5NJerGXRPmCKjgz4Ncgwk3Opxzyu6u8
+	+Y+QsHX44ooCjOEzBsoJJ/7Vp5GA9EGNJDYO9eD9ie5FSw6190/A0urDaejL46VshRCWt8ToprZ
+	sdztvraEjKE4aipf08meMO3Nk3wzXYjwg0z5B+KqeH8Q6zR7T9ZDfOv+k7g+FtFqMAtUIJaAJhk
+	Qz1yrHxN1YslNHmsDgpn4GGZBXyZwzPOP0rn0fOfPcIg==
+X-Received: by 2002:a05:620a:461e:b0:949:7acd:3c37 with SMTP id af79cd13be357-9562ba34309mr3630098185a.66.1798467987140;
+        Mon, 28 Dec 2026 06:26:27 -0800 (PST)
+Received: from t3-latman-hub.tail9874dc.ts.net (41.114.70.136.bc.googleusercontent.com. [136.70.114.41])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9525d587ff0sm2079881085a.21.2026.12.28.06.26.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 06:26:26 -0800 (PST)
+From: Michael Latman <mlatman@gmail.com>
+To: ocfs2-devel@lists.linux.dev,
+	Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Heming Zhao <heming.zhao@suse.com>,
+	Su Yue <glass.su@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	stable@vger.kernel.org
+Subject: [PATCH v3] ocfs2: skip reclaim for discontiguous suballocator groups
+Date: Mon, 28 Dec 2026 14:26:26 +0000
+Message-ID: <20261228142626.193626-1-mlatman@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -91,97 +99,81 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ocfs2: skip reclaim for discontiguous suballocator
- groups
-To: Michael Latman <mlatman@gmail.com>, ocfs2-devel@lists.linux.dev,
- Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Su Yue <glass.su@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- stable@vger.kernel.org
-References: <CAM6z+4LoV=yDCzetR394DWNJsf+gBdhiJEN0ChgbC1er1=1XVw@mail.gmail.com>
-From: Heming Zhao <heming.zhao@suse.com>
-Content-Language: en-US
-In-Reply-To: <CAM6z+4LoV=yDCzetR394DWNJsf+gBdhiJEN0ChgbC1er1=1XVw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/28/26 20:52, Michael Latman wrote:
-> _ocfs2_reclaim_suballoc_to_main() returns a single range of clusters
-> to the global bitmap starting at the group descriptor.  For a
-> discontiguous group, c_total includes blocks from all its extents.
-> Reclaim can therefore free live clusters between extents and leave
-> later extents allocated.  If the range crosses a bitmap group
-> boundary, the bounds check fails after the group has been detached
-> and OCFS2 can go read-only.
-> 
-> Skip discontiguous groups in _ocfs2_free_suballoc_bits() so the
-> suballocator can reuse them without queuing reclaim work.
-> 
-> Check the descriptor again in ocfs2_do_suballoc_reclaim().  A stale
-> work item identifies the group by block number, which may have been
-> reused for a discontiguous group in the same allocator.
-> 
-> OpenAI Codex assisted with log analysis, code, testing and the
-> changelog.
-> 
-> Fixes: 4a54331616b3 ("ocfs2: give ocfs2 the ability to reclaim
-> suballocator free bg")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Michael Latman <mlatman@gmail.com>
-> ---
-> Changes in v2:
-> - Skip discontiguous groups before queuing reclaim, as Heming Zhao
->    suggested.  Keep the worker check for stale work items.
-> - Shorten the diff hunk headers to avoid the line wrap seen in v1.
-> 
-> Tested in x86-64 QEMU guests on mainline a79543c10b20 and with a
-> backport to Ubuntu 7.0.0-1021-gcp, which reclaims synchronously.
-> 
-> On each kernel, fsck.ocfs2 reported 1024 CLUSTER_ALLOC_BIT errors in
-> each of three unpatched runs and none in three patched runs.  A
-> separate boundary test on each unpatched kernel left the file system
-> read-only with 1024 errors.  Both patched kernels stayed writable
-> with no bitmap errors.
-> 
->   fs/ocfs2/suballoc.c | 10 ++++++----
->   1 file changed, 6 insertions(+), 4 deletions(-)
-> 
-> diff --git a/fs/ocfs2/suballoc.c b/fs/ocfs2/suballoc.c
-> index 8c7e7b5..653e148 100644
-> --- a/fs/ocfs2/suballoc.c
-> +++ b/fs/ocfs2/suballoc.c
-> @@ -2955,6 +2955,10 @@ ocfs2_do_suballoc_reclaim()
->   	if (status < 0)
->   		goto out_alloc_unlock;
-> 
-> +	/* A stale work item may refer to a reused descriptor block. */
-> +	if (ocfs2_gd_is_discontig((struct ocfs2_group_desc *)group_bh->b_data))
-> +		goto out_group;
-> +
->   	main_bm_inode = ocfs2_get_system_file_inode(osb,
->   						    GLOBAL_BITMAP_SYSTEM_INODE,
->   						    OCFS2_INVALID_SLOT);
-> @@ -3119,11 +3123,9 @@ _ocfs2_free_suballoc_bits()
->   	fe->id1.bitmap1.i_used = cpu_to_le32(tmp_used - count);
->   	ocfs2_journal_dirty(handle, alloc_bh);
-> 
-> -	/*
-> -	 * Reclaim suballocator free space.
-> -	 * Bypass: global_bitmap, non empty rec, first rec in cl_recs[]
-> -	 */
-> +	/* Reclaim can only return a single contiguous range. */
+_ocfs2_reclaim_suballoc_to_main() returns a single range of clusters
+to the global bitmap starting at the group descriptor.  For a
+discontiguous group, c_total includes blocks from all its extents.
+Reclaim can therefore free live clusters between extents and leave
+later extents allocated.  If the range crosses a bitmap group
+boundary, the bounds check fails after the group has been detached
+and OCFS2 can go read-only.
 
-It's clearer to restore the original comments and add 'discontig bg.'
-Besides the Sashiko low issue, the rest looks good to me.
+Skip discontiguous groups in _ocfs2_free_suballoc_bits() so the
+suballocator can reuse them without queuing reclaim work.
 
-- Heming
+Check the descriptor again in ocfs2_do_suballoc_reclaim().  A stale
+work item identifies the group by block number, which may have been
+reused for a discontiguous group in the same allocator.
 
->   	if (ocfs2_is_cluster_bitmap(alloc_inode) ||
-> +	    ocfs2_gd_is_discontig(group) ||
->   	    (le32_to_cpu(rec->c_free) != (le32_to_cpu(rec->c_total) - 1)) ||
->   	    (le16_to_cpu(cl->cl_next_free_rec) == 1)) {
->   		goto bail;
-> 
-> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+OpenAI Codex assisted with log analysis, code, testing and the
+changelog.
 
+Fixes: 4a54331616b3 ("ocfs2: give ocfs2 the ability to reclaim suballocator free bg")
+Cc: stable@vger.kernel.org
+Signed-off-by: Michael Latman <mlatman@gmail.com>
+---
+Changes in v3:
+- Restore the reclaim comment and list discontiguous groups among
+  the exceptions, as Heming Zhao suggested.  No code changes.
+- Trying git send-email this time.  Hopefully the Fixes: trailer
+  stays on one line.
+
+Changes in v2:
+- Skip discontiguous groups before queuing reclaim, as Heming Zhao
+  suggested.  Keep the worker check for stale work items.
+- Shorten the diff hunk headers to avoid the line wrap seen in v1.
+
+Tested v2 in x86-64 QEMU guests on mainline a79543c10b20 and with a
+backport to Ubuntu 7.0.0-1021-gcp, which reclaims synchronously.
+
+On each kernel, fsck.ocfs2 reported 1024 CLUSTER_ALLOC_BIT errors in
+each of three unpatched runs and none in three patched runs.  A
+separate boundary test on each unpatched kernel left the file system
+read-only with 1024 errors.  Both patched kernels stayed writable
+with no bitmap errors.
+
+ fs/ocfs2/suballoc.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ocfs2/suballoc.c b/fs/ocfs2/suballoc.c
+index 8c7e7b5..3eed05d 100644
+--- a/fs/ocfs2/suballoc.c
++++ b/fs/ocfs2/suballoc.c
+@@ -2955,6 +2955,10 @@ ocfs2_do_suballoc_reclaim()
+ 	if (status < 0)
+ 		goto out_alloc_unlock;
+ 
++	/* A stale work item may refer to a reused descriptor block. */
++	if (ocfs2_gd_is_discontig((struct ocfs2_group_desc *)group_bh->b_data))
++		goto out_group;
++
+ 	main_bm_inode = ocfs2_get_system_file_inode(osb,
+ 						    GLOBAL_BITMAP_SYSTEM_INODE,
+ 						    OCFS2_INVALID_SLOT);
+@@ -3121,9 +3125,10 @@ _ocfs2_free_suballoc_bits()
+ 
+ 	/*
+ 	 * Reclaim suballocator free space.
+-	 * Bypass: global_bitmap, non empty rec, first rec in cl_recs[]
++	 * Bypass: global_bitmap, discontig bg, non-empty rec, sole chain rec
+ 	 */
+ 	if (ocfs2_is_cluster_bitmap(alloc_inode) ||
++	    ocfs2_gd_is_discontig(group) ||
+ 	    (le32_to_cpu(rec->c_free) != (le32_to_cpu(rec->c_total) - 1)) ||
+ 	    (le16_to_cpu(cl->cl_next_free_rec) == 1)) {
+ 		goto bail;
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.43.0
