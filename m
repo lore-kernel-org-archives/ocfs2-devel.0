@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798510695;
-	b=bfOucB3fC7QZUJOClJ8JNLw7zJRNgl5/W6X6tXamZeFFn9J6r0wt59K5IDruefMj6syA
-	 zK/WHLZkTNeSc7jbPmwwSBZmiSam/Bo513n+XPh1on+KkVUjfe4JA+WizQmIYozB6S3kI
-	 320px6edPJqFmc7zttUnYGKjVvke5gjmB35dNCyuhHPiel9zdpml44LSITaYFj1HO2gzr
-	 fEPedaiT9nGxHk6eC7qHWKnxAQByXwI2sPak555lOxrj6mb4G2Hay2RMVridDQNwjSyXa
-	 EzBzF0WzKFzhvSWqcB3TgR4XRVSuPiHpyWWJwo/0Fqsd2gKZiR2nh76qXj6L/6+/pbQ==
+	t=1798510696;
+	b=4l46N6pDyyWDcbe/Nj4zGRaeQCaPjAW9gL0lkgSNh68J7UjhH6RtAqXbXpLzz0tBDylz
+	 RZsquWiv6yLcpY6D4OVUm8CjvUrMgUvsiWZ1qkrwnVcmrbu8u8yndr2SpcF3jouIau2Fl
+	 crvq9KHjR5l92KRI8UCbRp+0JOgtrXYupJBto7E2p0tY7mtFuaYfCIXZGrVbBWcZC9rec
+	 fvwFgsPi61iYQavRB85D/wan8cueygDuP65USJOjyV33q5VNq+lFjkUQCJQ3puVaLU7DG
+	 x4u5mqQ6TYBIP8Fteauz5KNxhDTGwl46j2g8S+nCtSwgeZVFhJoaLJzEGlbUM/APizg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798510695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798510696;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=tNgh/eoh+p/u/kkL0JNBvCcEVvhlRmRNSUzshBix4vQ=;
-	b=YbaxsT6isfUEkiMC6q/dTYZlLvzCzC7pefyAUBAOWyKSbdRgakZS25MB+yZByO8Z+v3A
-	 fHnTTEZLxmaJVEArBE8xKzYBKPYSAjJ1zrWF1YrbHxZC8jvvRU41a2T38ODm2ramN94S7
-	 1A50NkCoNb0s0FJpBkW+0K9O0gW7WH7ULM8NWqMooNapiyIToi4L1Zp2iOHLjlhJC+C68
-	 FWYIAWap3YKvUCxSauFdSItyXhe9ygta1AgD0De8yyP5emgsIJjAxSPNbr7U1PJc2UscY
-	 xYWlVVKM6j9fy2UQP/jFx7S4fAGTwt3aRmvfIhxJoEPEw69Cd/H3juPXpf1fDzCap5g==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jCy/pU2Hf83BgcagJQGRVOLlg5zY6YmTVmwpZzAZoss=;
+	b=OL5sAWsmzVj9O84nz3/cmRjB+h7rVGatac4z9I94WvA80RNAVcaCqK2VQYYzWiylgC+V
+	 a+5lgZRhnLWACCBWwvaHH+Y268qcfgNGhrn54UJFg1CoFTzXKmXFC10xpY2EgdtiVNBDE
+	 Dy3q4nN8NxcnU9k7KgnvD/fev4nabmc/5YOsokETJ8BsH4HX2ise8jHL0545hRZ2eQAZ8
+	 6xUWs0C74MQnjvkXGu60bZ9Ii7ONfHEQu+y8J8ffa11jyxIL4+j5uecwRaqqEG7lbxLuH
+	 FPsv0dEkWYX8rGnLGJDPfnpccBYpI9Q0bPKU9LeUbnMqUdf18Fai+lbg44ZjqM6nB7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GExt/sHd";
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vfr6QLMc;
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA2F606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEB6B606A685
 	for <ocfs2-devel@lists.linux.dev>; Tue, 29 Dec 2026 02:18:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EA2F606A335
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEB6B606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GExt/sHd
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55eafee7931so83131441cf.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vfr6QLMc
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-930c0f9c1b1so799109685a.1
         for <ocfs2-devel@lists.linux.dev>; Mon, 28 Dec 2026 18:18:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798510694; x=1799115494; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tNgh/eoh+p/u/kkL0JNBvCcEVvhlRmRNSUzshBix4vQ=;
-        b=GExt/sHdPgeeqYMq89C+XZqv0s23gr6mbr+Rk1idSh4u1U4YAl38426o2mmPFpN28w
-         XwKvsKH+A9aGmOIQc3O6c/nlwOYTng36kVw6eHINN4n03JltM47sKYRmhcpl2s3uTasN
-         ljo3vflm4NN8y9Ct3W62062054dhtf4SeWYgrHeRrwfV6VbT1Q4xuYSmUF0uq3IXdEFd
-         gKOF5bL9wGZ8Slmeq/6c37FUp5Lx1S5S5LCC2+Nc1yXCDQjnjfirzkorsWTy7KCDdMFP
-         2q4OWETcXcHTodyZHwtG1wGQRRCV+/eXh7HoFidcjxYXINPnzIZy3Vra2CPjprTwQeYa
-         Xt9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798510694; x=1799115494;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798510695; x=1799115495; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tNgh/eoh+p/u/kkL0JNBvCcEVvhlRmRNSUzshBix4vQ=;
-        b=BbYZwkkVtS7pEUiqMuD8RYioiyobZuuk7BB+undYn7ZfabDN7krIT/Ykz/yLi7pLOG
-         ilvtmk2Se0bFZZq+eCKdDfqzp75IfX3NX0leiRAR4EZY4wdh559vjY6cUfb+5vfi6abt
-         ii/R1IFRd/LBA8JBFir5dn/H/FX8cZSzQioUfh5DmAe3CS9nCee3sZosYuIOPH6UxxhD
-         SbMyc1VBDb/RjDEmTpRCU1O70PloJVzKsc2A/6hzD3NR/cgHXB+tc1Uha/Js0unpHRLE
-         V7FbGwjhKrSOd4iRTKHQq6wRW3jHVMTFGgsUAwfSZZXb6PuP0jeDPOj2qLZblBPCXkkf
-         3qtQ==
-X-Gm-Message-State: AB4q+uFVNBb4K16aoTSrgpjbvfxCHBkyvAl2ZXLxJUJwUAhSk0pTCcAc
-	+NwXq+itYE2Ey47fKlFsIDVhwZEwdSdlRSULe/jx2o/KDv4Imll/CCsXbz+UjAFr
-X-Gm-Gg: AZFdTZdfwcPukkZo/fPs0WC9EmpTr60VqB/EB1keKeGc9s5LQ5GrJkRx61dluSDPExJ
-	l7CNzWVKOMn+mKRP2ZzWhmOVJ9M+rkW6B4029xbqgfhazVzBnoG8I0WL28NSvRP/Iajoa4bHxaJ
-	1b2PvPVvH1XIDDY98tHBC2vKDw+cb2ftHE67ovdiDcNKpwHvIs+0rDHQ/oehxaH8/823VFwnhUc
-	b/lM0xo9CPcTOzdo/BSZ5oAlDgxNSy3QY0D2TLJ6HQZtnvsj3eFTKJ1/2jDIaFsuM9Ca4JBopfj
-	+g6f6nLk9HQbZwygskoqjc509YZoxy+e6QeiI1k5lvCUWe6hpUMzbULPtaDyKK4Wvj1TlqbL6rV
-	Hbg+uiZ1f+Co6A1t703Qm2QIt15Xo/GIrScPCUeOr0oCLt6chG94c/8i2pnc/LMyKuTaypFMsew
-	4xC8vBm7dRtvhdZ3mNOeZ97ILBXa+OtZU53pdY54jZBGUUSOt3oi1FtVLD4h+Ebv3SbHGUn3C5n
-	FaG8bmSRQBEgXB/gBR/3dCuQRR8aD+7gUB4oyibde8fcwpwsemlCbrEEbgGmHjLcjWIkqVWvO+B
-	3byqt+Z4y6tvYG/h4xLlfR+WFpmzhtTtDLWa4tMMmKqZZcGJt5cbFz2Dhm4NDA1L4C1gwDjfQ0Q
-	mOCM2WXNnh0I5vFZkpLk+n35WLio90sCcHJAdgFTwH6QvTIj9HL4ZNKxv3Za207aM1ESMlX2z5+
-	cPAJU22FoHLKRfd6Zc1YON70jOAAsAtmXZYDH+64+frw==
-X-Received: by 2002:ac8:5f95:0:b0:560:1f68:e3e9 with SMTP id d75a77b69052e-5608f4d822fmr392469531cf.39.1798510694204;
+        bh=jCy/pU2Hf83BgcagJQGRVOLlg5zY6YmTVmwpZzAZoss=;
+        b=vfr6QLMcDtAfSfWpfJzlTyfA3QNWTzNvDEOJqIfYB4zWOgYEROcOZNi0UjHB29OPo3
+         r079J3GpyZIgnjyev85KNV9YsAO+9DLfxt+XKio+cDRvMD0HQVFF2bkqRsgv1oskcBf7
+         KhflzrWiOJM/A/rPgPW6AkEzAFpCRhGKkaRFr2X871LWIKFJ/3xYmUUxatYAdsDnuOuh
+         QaO4TW5nedW+iHKYmLB1at/pOM3+hjA0YeAz9dBtskELYA4MBb7aJYp7NYp0V0TLrtwB
+         k/OyHP37/mv3KhiBxjc1mnZOn403sGhxJli5H+0EfhKERk3weiV553DjLsaFGp++bCPD
+         7Rhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798510695; x=1799115495;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jCy/pU2Hf83BgcagJQGRVOLlg5zY6YmTVmwpZzAZoss=;
+        b=JXJ/WZl8UHza5BottBnKjqE0uX35EIiNgZz3mHT/X+Z/iokd3JjOMY7bVWv3MPqLxD
+         zpC9OXA+tbmysPOuZ3UK7Li9CyymMXMfMkzkCyRT8ytR/kHceIu26T95lyvSbNUDTSaL
+         mhRGONNq5tPN3ZbGcRq3CiROrDPj9bDfUi0kuvfqrZUAZe0meTRfOP0VD7+y0hjiHi4u
+         cy6AT8o20exw2bCJK1McpmLkwKhLsz+I3d6Hl3H9so1g5DuxQRTLZOvU7rR6Ng+ZItXS
+         ajDd48o3SGIiWR6Lz9/9tX5FRRf7OH+BJMS5/tZKI8QT0Bl5u+uMfgLu/mKk+XbxPoBJ
+         RXfA==
+X-Gm-Message-State: AB4q+uHBu0ddj1qnzcwSbVwiEg0jzqzWf4I0NIn9kiax/EUQNKEYSeQ9
+	OwDD9Q3YohNIaAz6YxqsdPY/ojiCDZoCSrtpIhEb+FykAC/qQqislxJXW7uJmMBQ
+X-Gm-Gg: AZFdTZf4B8FzWmZBPLPkzYKx7SHJf5p49WnKy1tGzzv7ZvoacQSadEBeTIr8D4FnN5l
+	dwmPP8996ncQUk+1tpE0XK/ja6lFcZqB/1L1bjxJgDEG65VwQRDP58s8MopJOzIu8/SIf3oMVA6
+	p1lg4YzdruA3+5NENit4ydM8ZKDCUhm1F/nf+z57qxX+tNAXEmRvFzt+in6Dz38bN0/Gcr7aFjO
+	D//wmgbPikambYhO8ypYHHhpovFbJ00gVh3K+joOr8wKK5GeGkXbNl2hE5PM705ZbWflcKW50h2
+	EW1MTPpk6Ig5fsaZerAFYOY2kKAaKszBNmryqwh1CD2BMowg80H7MlMim1o063hEe1uAyDKM2M+
+	hLe4UuhdUd5/2FqpWgxw72f4cJLrBK8jLuNQ77nVtSF7Q/jReeMHyZGHSqQpjjf3cbGwqXlmeX2
+	/pH6kunEhmgn4bCADaFmKB5tMo0kkR5BwMHam8xGKnTAFhAknWixpvmk70ypFzubOqFKsdvtqPw
+	nKUQ0Kw2rpvCsLTrvsy7S3nw0gKiusgwgrtrdu9hJverd8zQ9Cp2B9+l4tf7qayh3p7A2T+uu/R
+	WL1XqIOTQmLunCwc67PeM52scSNRoh275WvGpvGFMeXvaGcsHMdfmf2uIzL/lntvVWRcS9RkQSm
+	cW6hCWk4LOt9CTgZwWYYmK1SM7IQQR/rZw6P+vx78jRKR9b5Br5GbotAApWS0gORalskLZzzj6o
+	WrRZjZf3B9xheHx6Fsi/XA
+X-Received: by 2002:ac8:5e47:0:b0:560:4aa9:ad41 with SMTP id d75a77b69052e-5608f526058mr365090261cf.65.1798510694904;
         Mon, 28 Dec 2026 18:18:14 -0800 (PST)
 Received: from t3-latman-hub.tail9874dc.ts.net (41.114.70.136.bc.googleusercontent.com. [136.70.114.41])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a66c3c0sm247700911cf.21.2026.12.28.18.18.13
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a66c3c0sm247700911cf.21.2026.12.28.18.18.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 18:18:13 -0800 (PST)
+        Mon, 28 Dec 2026 18:18:14 -0800 (PST)
 From: Michael Latman <mlatman@gmail.com>
 To: ocfs2-devel@lists.linux.dev,
 	Joseph Qi <joseph.qi@linux.alibaba.com>
@@ -86,10 +88,12 @@ Cc: Mark Fasheh <mark@fasheh.com>,
 	Su Yue <glass.su@suse.com>,
 	Andrew Morton <akpm@linux-foundation.org>,
 	stable@vger.kernel.org
-Subject: [PATCH v4 0/2] ocfs2: skip reclaim for discontiguous suballocator groups
-Date: Tue, 29 Dec 2026 02:18:11 +0000
-Message-ID: <20261229021813.506729-1-mlatman@gmail.com>
+Subject: [PATCH v4 1/2] ocfs2: skip reclaim for discontiguous suballocator groups
+Date: Tue, 29 Dec 2026 02:18:12 +0000
+Message-ID: <20261229021813.506729-2-mlatman@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261229021813.506729-1-mlatman@gmail.com>
+References: <20261229021813.506729-1-mlatman@gmail.com>
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -101,51 +105,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Joseph and Heming,
+_ocfs2_reclaim_suballoc_to_main() returns a single range of clusters
+to the global bitmap starting at the group descriptor.  For a
+discontiguous group, c_total includes blocks from all its extents.
+Reclaim can therefore free live clusters between extents and leave
+later extents allocated.  If the range crosses a bitmap group
+boundary, the bounds check fails after the group has been detached
+and OCFS2 can go read-only.
 
-Thanks for the reviews.  As Joseph suggested, I've split v3 into two
-patches so stable kernels that reclaim groups inline can take patch 1
-alone.  Patch 2 is for kernels that defer reclaim to a worker.
+Skip discontiguous groups in _ocfs2_free_suballoc_bits() so the
+suballocator can reuse their free blocks in place.
 
-The combined diff is identical to v3.  I've carried over Heming's
-Reviewed-by for both patches.
+OpenAI Codex assisted with log analysis, code, testing and the
+changelog.
 
-I checked that patch 1 applies before b4cc0016f8ea and to the Ubuntu
-7.0.0-1021-gcp source.  I also built suballoc.o after each patch.
+Fixes: 4a54331616b3 ("ocfs2: give ocfs2 the ability to reclaim suballocator free bg")
+Cc: stable@vger.kernel.org
+Reviewed-by: Heming Zhao <heming.zhao@suse.com>
+Signed-off-by: Michael Latman <mlatman@gmail.com>
+---
+ fs/ocfs2/suballoc.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-I tested v2 in x86-64 QEMU guests on mainline a79543c10b20 and with
-a backport to Ubuntu 7.0.0-1021-gcp.  On each kernel, fsck.ocfs2
-reported 1024 CLUSTER_ALLOC_BIT errors in each of three unpatched
-runs and none in three patched runs.  A separate boundary test left
-both unpatched file systems read-only with 1024 errors each.  Both
-patched file systems stayed writable with no bitmap errors.  These
-tests did not exercise descriptor reuse by stale work.
-
-Changes in v4:
-- Split the two checks and give each its own Fixes tag.
-
-Changes in v3:
-- Restore the reclaim comment and list discontiguous groups.
-- Use git send-email to preserve the Fixes line.
-
-Changes in v2:
-- Skip discontiguous groups before queuing work as well as in the
-  worker.
-
-v3: https://lore.kernel.org/r/20261228142626.193626-1-mlatman@gmail.com
-
-OpenAI Codex assisted with the code, testing and submission text.
-
-Thanks,
-Michael
-
-Michael Latman (2):
-  ocfs2: skip reclaim for discontiguous suballocator groups
-  ocfs2: recheck group layout in the reclaim worker
-
- fs/ocfs2/suballoc.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+diff --git a/fs/ocfs2/suballoc.c b/fs/ocfs2/suballoc.c
+index 8c7e7b5..00a82bd 100644
+--- a/fs/ocfs2/suballoc.c
++++ b/fs/ocfs2/suballoc.c
+@@ -3121,9 +3121,10 @@ _ocfs2_free_suballoc_bits()
+ 
+ 	/*
+ 	 * Reclaim suballocator free space.
+-	 * Bypass: global_bitmap, non empty rec, first rec in cl_recs[]
++	 * Bypass: global_bitmap, discontig bg, non-empty rec, sole chain rec
+ 	 */
+ 	if (ocfs2_is_cluster_bitmap(alloc_inode) ||
++	    ocfs2_gd_is_discontig(group) ||
+ 	    (le32_to_cpu(rec->c_free) != (le32_to_cpu(rec->c_total) - 1)) ||
+ 	    (le16_to_cpu(cl->cl_next_free_rec) == 1)) {
+ 		goto bail;
 -- 
 2.43.0
