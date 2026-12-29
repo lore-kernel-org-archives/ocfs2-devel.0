@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549526;
-	b=0+wEplzxQO2mgDmQxmxf2HnZFvwXBrwrfDd4pCgUtJnuz8eJ/wb8I+iaa+HrUQoUJAhp
-	 1ulhMOrgrLWXOps/BDZASkdjnyAMAbVWmtGmnO2KPS/6xpn4TIZeOyuFeDwa8FQHcOTr1
-	 CLNZVIarrHeBqgUqqa3Zaz7QnOD0vAJ+Ur3Tqd2z7uAxb3kafnQ3MVRZc2LML+iK1rcfu
-	 7gCx9LTxwWLQrn6nj8rHk2LEtOaQ/j5aNYQL5b+u3kKTq43jQ8KIZ+nhxPmzMT8RwPf52
-	 LFGm6EqehiRL9zP3v2u63PXk0AzAcBiwu2rCaug9LWVJGMKigT+v4NcZqECDc4pAguw==
+	t=1798553214;
+	b=iS4Y5T1yBNI/ADjy/hcFQ5JnyxYrbuA4RsSxmmPBDONu1LUb2naTq0O119vROx9Geq2g
+	 bzpdPLJF0vNV0raZk5fhY6z4mhz3y2qfvya1y3b8DBIsPgbZoyk6JuWiMIoN7cEicOTyS
+	 Gp18bpYN/+969qBGN9nbQCDpzyepdv3xFqVvjqLgCrYKEyn9+mAxeEletKsuVmOdfIODL
+	 o3PUYjpkcBfidu6zjROaJb1YJ9VoaZr5jJe4+ne8X9k3GS7ruWv0BPNla0vuF4+zYwKV9
+	 LMwOVAcGB2/losrScLih8ANRiL2FUeIicgoHnZVnuJx2IZnPXzLAZA1aXmXhJK4zxmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549526;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=MlVLyKB+rHWsW8LQe5kRpIUUYdLt0siN0kMz/j4HV3M=;
-	b=5k1CbxOcWzu+YNzbxeJpNX4gCn5YCDY2YUXksGvntUFrYvVMMa2HxTJASN16Fc9mx4I0
-	 ANH6Gr+/SRH7jA07+TghspxhJ4z0P9SF25OYgRRMVO5felkIV46/eYJsvqFGB/1bI1GFa
-	 2sAmXa+WL5bqPXWjvPzOJpO+NlbzzBYHcUEz9C4R5fRrdk1IJ5y6G/OU7A/ha+AfIcTyZ
-	 z1KP8Glbou8W51tKnKdzNk82dRMnx8g1QOdVt9qhh9VXJYfhRQIE2UqhLgU2pDNZaLpFb
-	 gx9A6tA33icWaazs9zCvrk0vEWS6UqDZxL5JNWO5f/veEsaSmpRh8dyOG1TCFO88jyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798553214;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=b2I+H+EpNi6qIc9HxC2bUDTwda8dhKukWkXj9XVkbYc=;
+	b=w8GcAzsQ/cNSrYWgZ6HhfNsvpvjWoPpg0HU2x8m3pABV6zj/YqyTofoXA1aYl0nAg0Ml
+	 MqB3ap9X5WCoB4e4YB/1C3GfFSAyruVCaz6r0p7m7AIvKn43E5/LTtpuPdZhuv2Q6tFnf
+	 KUYAUIQK+BxjIWD7pZw9HjKGw+A4MAtmgd3uQ+GMqsNnfJw7CjWCx3V5AugOYT66Rk2dc
+	 6PXf8gupn5O3ZfCHfKtAfkPKqTtvMMib36oQl2jNjZTHiOeyGINDuVVK7J047Yai/+xO3
+	 DQp8uYxCZ5kss2rFTO1rWWth1JLv7IWi7AI8J/ZVxlqAwpO3PnWbwr/JUL2jEvuuEnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbiHpXeO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEAA6606A31F
-	for <ocfs2-devel@lists.linux.dev>; Tue, 29 Dec 2026 13:05:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbiHpXeO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 462731F000DD;
-	Tue, 29 Dec 2026 13:05:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798549525;
-	bh=MlVLyKB+rHWsW8LQe5kRpIUUYdLt0siN0kMz/j4HV3M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VbiHpXeO4yx7CmN9B7G10wEouTb1xgxlzn2tIc39aAXCx5uMVtmUgaLEFap+j7TFh
-	 QmF6cUqQTtF6ZGgh32pPwyIkJm6XDb5tblkb7Pmi4RaO6QPZE1pbF9VXSVoYungkK9
-	 dTttkQjvuHDsejGu3C6gHeHFIsvEYJOmtmdbxDyqrDWQTdMrvKb94eBkWQVxqND1q4
-	 vG3o7D07o4KYcw81L8T5roHjmq9xcqcKFjcdzh/S5Ob8jXcCKMySzXxZyMZCU8FCWB
-	 IkSO7rbS40oryUBHmyWAMWeY3Dn/XSeBejKFm5wPtVbikk4+yEHKP4n0LMRMZqOHfM
-	 rGxgTu1qQazpA==
-Message-ID: <sashiko-outbox-291558@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ocfs2: validate group descriptors read by the move
- extents ioctl
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shahak Morag" <smorag@akamai.com>
-Cc: ocfs2-devel@lists.linux.dev, "Mark Fasheh" <mark@fasheh.com>, "Joel
- Becker" <jlbec@evilplan.org>, "Joseph Qi" <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261229-p-31-v1-1-2b53900cc62e@akamai.com>
-References: <20261229-p-31-v1-1-2b53900cc62e@akamai.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2951606A31F
+	for <ocfs2-devel@lists.linux.dev>; Tue, 29 Dec 2026 14:06:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2951606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-51cddc2451aso1789435b6e.0
+        for <ocfs2-devel@lists.linux.dev>; Tue, 29 Dec 2026 06:06:53 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798553212; x=1799158012;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=b2I+H+EpNi6qIc9HxC2bUDTwda8dhKukWkXj9XVkbYc=;
+        b=ydRw2sY97d2kmWS7aUB4Wybxr9vdt8iuxvKLjhTcUpG1w+zskUxHAsP7EmNUOXWORS
+         iKcwmD0XT5vXUs+kMKt2c24N0rMDCFNkE4xO8Tow4g7tCXejgfmF8bH+fo2aJRCHBoEu
+         HD13GOTH2cKeLWBYDG1/OhCm7cvK2Gs3upJME70ocC+hQ/FNdc584fg7Xw/3VxVGVw43
+         NBls6PjkRrvHv+4LgOdVCxj1OE6Oodh32sMBWkh9oCYP+svdxAQl9gT5VkDW8vP6ZFct
+         hTENgZ9D0aOUVn4VMjjAtID3GPO/TuVQKgM5poE9n2AuZPeb+Jo5IqCdRqfI3U83aE1W
+         Tdmg==
+X-Forwarded-Encrypted: i=1; AL+hErFMGdPDty6PQdbXvgl+7aVV4k35+onZFn9jtRcFZ3HQMscM/DO1vS3yNvkUGyGxLsCfpTm2MBmfXqY/IQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHgSOZP3925u259fWw6rfxLt6UrSqrhxoiesID/H5dOzBEqY5Qe
+	YBM7c3nnyyHBidmqcV9CdX6S1NwiNi90VVjxgrLgd9ykoifEifCI+70NykTWzW69sAemRIZjEpU
+	1vy2WE/OAeU7hE2nRH49Cy8/0jVoxOZ7ihmVbOX7XjG8xCiz3ND0YVDVKI3Q=
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -61,104 +58,156 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 13:05:24 +0000
+X-Received: by 2002:a05:6808:171a:b0:572:f1d1:d6c3 with SMTP id
+ 5614622812f47-589a376b781mr18186017b6e.41.1798553212494; Tue, 29 Dec 2026
+ 06:06:52 -0800 (PST)
+Date: Tue, 29 Dec 2026 06:06:52 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b33be7c.00b9346b.be1cf.0768.GAE@google.com>
+Subject: [syzbot] [ocfs2?] memory leak in o2nm_cluster_group_make_group
+From: syzbot <syzbot+f82ca7054cc97044011f@syzkaller.appspotmail.com>
+To: akpm@linux-foundation.org, ericterminal@gmail.com, heming.zhao@suse.com, 
+	jlbec@evilplan.org, joseph.qi@linux.alibaba.com, kurt.hackel@oracle.com, 
+	linux-kernel@vger.kernel.org, mark.fasheh@oracle.com, mark@fasheh.com, 
+	ocfs2-devel@lists.linux.dev, syzkaller-bugs@googlegroups.com, 
+	zzzccc427@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ocfs2: unlocked ocfs2_read_group_descriptor() in move_extents
-  poisons cache
-- [Medium] ocfs2: global ip_io_mutex contention in
-  ocfs2_validate_and_adjust_move_goal()
---
+Hello,
 
-commit 9cc13b69ad50c5519367240dfac721b0ea6fda32
-Author: Shahak Morag <smorag@akamai.com>
+syzbot found the following issue on:
 
-ocfs2: validate group descriptors read by the move extents ioctl
+HEAD commit:    19ccdec18fd3 Merge tag 'for-v7.5' of git://git.kernel.org/..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=14ccffbb580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=4f1796844377b032
+dashboard link: https://syzkaller.appspot.com/bug?extid=f82ca7054cc97044011f
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=11275723580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15275723580000
 
-This patch changes ocfs2_find_victim_alloc_group() to look up the allocator
-system file inode and read group descriptors with
-ocfs2_read_group_descriptor() instead of ocfs2_read_blocks_sync() so that
-group descriptor validation runs.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/28846ea9807c/disk-19ccdec1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/d4237c335592/vmlinux-19ccdec1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/a5d96221a77c/bzImage-19ccdec1.xz
 
-> diff --git a/fs/ocfs2/move_extents.c b/fs/ocfs2/move_extents.c
-> index 93b45531bf7d8..62d9e592d786b 100644
-> --- a/fs/ocfs2/move_extents.c
-> +++ b/fs/ocfs2/move_extents.c
+The issue was bisected by AI to:
 
-[ ... ]
+commit a7f6a5fb4bde142b622706e2006ba33f793e13ed
+Author: Mark Fasheh <mark.fasheh@oracle.com>
+Date:   Thu Dec 15 22:31:23 2005 +0000
 
-> @@ -431,7 +438,13 @@ static int ocfs2_find_victim_alloc_group(struct inod=
-e *inode,
->  				gd_bh =3D NULL;
->  			}
-> =20
-> -			ret =3D ocfs2_read_blocks_sync(osb, blkno, 1, &gd_bh);
-> +			/*
-> +			 * The descriptor's bg_bits bounds the bitmap probe and
-> +			 * the bit updates done by the caller, so it must go
-> +			 * through the group descriptor validator.
-> +			 */
-> +			ret =3D ocfs2_read_group_descriptor(alloc_inode, ac_dinode,
-> +							  blkno, &gd_bh);
->  			if (ret) {
->  				mlog_errno(ret);
->  				goto out;
+    [PATCH] OCFS2: The Second Oracle Cluster Filesystem
 
-[Severity: High]
-Can calling ocfs2_read_group_descriptor() here poison
-INODE_CACHE(alloc_inode) when the caller does not hold the cluster lock on
-alloc_inode?
+reasoning:      https://syzkaller.appspot.com/ai_job?id=3933b40c-0fc3-49f7-ae10-d19324801403
 
-ocfs2_validate_and_adjust_move_goal() calls ocfs2_find_victim_alloc_group()
-without holding inode_lock(alloc_inode) or ocfs2_inode_lock(alloc_inode).
-On a clustered mount, an unlocked read can race with a cluster lock
-upconvert because ocfs2_metadata_cache_purge() takes ip_lock rather than
-ip_io_mutex:
+AI-generated root cause summary:
+When an OCFS2 cluster directory is created under configfs,
+`o2nm_cluster_group_make_group()` separately heap-allocates `struct
+o2nm_cluster`, `struct o2nm_node_group`, and (via `o2hb_alloc_hb_set()`) `struct
+o2hb_heartbeat_group`, adding the latter two as default groups on the cluster.
+When the cluster is removed via `rmdir`, `o2nm_cluster_group_drop_item()` calls
+`configfs_remove_default_groups()`, which drops the final config_item references
+and invokes `config_item_cleanup()`, clearing `ci_name` to NULL and calling
+`ct_item_ops->release()` if present. However, `o2hb_heartbeat_group_type`
+defines no `ct_item_ops` or `.release` callback, so `o2hb_free_hb_set()` is only
+ever called on the allocation error path and the `struct o2hb_heartbeat_group`
+object (192-byte slab) is permanently leaked. The sibling `struct
+o2nm_node_group` suffers from the exact same defect because
+`o2nm_node_group_type` also lacks a `.ct_item_ops->release` callback.
 
-CPU0 (Node A, move_extents)       CPU1 (Node A, allocator)
-ocfs2_validate_and_adjust_move_goal()
-  ocfs2_find_victim_alloc_group()
-    ocfs2_read_group_descriptor()
-      ocfs2_read_blocks()
-        [reads stale group G]
-                                  (Node B commits G, drops lock)
-                                  ocfs2_inode_lock(gb_inode, ...)
-                                    ocfs2_metadata_cache_purge()
-                                      [takes ip_lock only]
-        ocfs2_set_buffer_uptodate()  <-- inserts stale G
-                                  ocfs2_read_group_descriptor()
-                                    [hits stale G in cache]
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=f82ca7054cc97044011f
 
-Subsequent allocations on Node A then use the stale descriptor from cache
-and can double-allocate clusters already claimed by Node B.
+AI patch candidate, your feedback is welcome:
+ocfs2/cluster: free default configfs groups on release
+https://lore.kernel.org/all/d76fc987-f751-46ef-93fb-3ee761b31f25@mail.kernel.org/T/
 
-Additionally, during a concurrent online resize in ocfs2_group_add(),
-cl->cl_next_free_rec is incremented and the new cr->c_blkno is zeroed
-in-place before being populated; an unlocked reader can pass that zeroed
-blkno or an out-of-sync ac_dinode to ocfs2_read_group_descriptor(),
-triggering ocfs2_error() and remounting a healthy filesystem read-only.
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+f82ca7054cc97044011f@syzkaller.appspotmail.com
 
-Like ocfs2_info_freefrag_scan_chain(), this path needs either the allocator
-inode and cluster locks held across the scan, or a sync read validated
-without inserting into INODE_CACHE(alloc_inode).
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: a7f6a5fb4bde ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
 
-[Severity: Medium]
-Does switching the chain scan in ocfs2_find_victim_alloc_group() to
-ocfs2_read_group_descriptor() introduce global ip_io_mutex contention
-across synchronous disk reads?
+2026/12/25 06:49:21 executed programs: 5
+BUG: memory leak
+unreferenced object 0xffff888127826540 (size 192):
+  comm "syz.0.19", pid 5990, jiffies 4294942323
+  hex dump (first 32 bytes):
+    00 00 00 00 00 00 00 00 68 65 61 72 74 62 65 61  ........heartbea
+    74 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  t...............
+  backtrace (crc aaf079a5):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4783 [inline]
+    slab_alloc_node mm/slub.c:5093 [inline]
+    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
+    _kmalloc_noprof include/linux/slab.h:984 [inline]
+    _kzalloc_noprof include/linux/slab.h:1305 [inline]
+    o2hb_alloc_hb_set+0x20/0x60 fs/ocfs2/cluster/heartbeat.c:2390
+    o2nm_cluster_group_make_group fs/ocfs2/cluster/nodemanager.c:709 [inline]
+    o2nm_cluster_group_make_group+0x82/0x1e0 fs/ocfs2/cluster/nodemanager.c:695
+    configfs_mkdir+0x2b4/0x6f0 fs/configfs/dir.c:1376
+    vfs_mkdir_no_perm fs/namei.c:4266 [inline]
+    vfs_mkdir_no_perm fs/namei.c:4248 [inline]
+    vfs_mkdir+0x186/0x400 fs/namei.c:5534
+    filename_mkdirat+0x298/0x330 fs/namei.c:5563
+    __do_sys_mkdir fs/namei.c:5590 [inline]
+    __se_sys_mkdir fs/namei.c:5587 [inline]
+    __x64_sys_mkdir+0x35/0x50 fs/namei.c:5587
+    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
+    entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-ocfs2_read_blocks() acquires OCFS2_I(alloc_inode)->ip_io_mutex via
-ocfs2_metadata_cache_io_lock() and holds it across bh_submit() and
-wait_on_buffer().  Any unprivileged user with write permission on a regular
-file can trigger goal-directed OCFS2_IOC_MOVE_EXT, causing
-ocfs2_validate_and_adjust_move_goal() to scan uncached global bitmap group
-descriptors while holding that mutex.
+BUG: memory leak
+unreferenced object 0xffff8881125e0b40 (size 192):
+  comm "syz.0.21", pid 6041, jiffies 4294942862
+  hex dump (first 32 bytes):
+    00 00 00 00 00 00 00 00 68 65 61 72 74 62 65 61  ........heartbea
+    74 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  t...............
+  backtrace (crc fb83d723):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4783 [inline]
+    slab_alloc_node mm/slub.c:5093 [inline]
+    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
+    _kmalloc_noprof include/linux/slab.h:984 [inline]
+    _kzalloc_noprof include/linux/slab.h:1305 [inline]
+    o2hb_alloc_hb_set+0x20/0x60 fs/ocfs2/cluster/heartbeat.c:2390
+    o2nm_cluster_group_make_group fs/ocfs2/cluster/nodemanager.c:709 [inline]
+    o2nm_cluster_group_make_group+0x82/0x1e0 fs/ocfs2/cluster/nodemanager.c:695
+    configfs_mkdir+0x2b4/0x6f0 fs/configfs/dir.c:1376
+    vfs_mkdir_no_perm fs/namei.c:4266 [inline]
+    vfs_mkdir_no_perm fs/namei.c:4248 [inline]
+    vfs_mkdir+0x186/0x400 fs/namei.c:5534
+    filename_mkdirat+0x298/0x330 fs/namei.c:5563
+    __do_sys_mkdir fs/namei.c:5590 [inline]
+    __se_sys_mkdir fs/namei.c:5587 [inline]
+    __x64_sys_mkdir+0x35/0x50 fs/namei.c:5587
+    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
+    entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-Because __ocfs2_journal_access() also takes ip_io_mutex while holding an
-active JBD2 handle, this stalls concurrent cluster allocations, frees, and
-journal commits across the filesystem.
+connection error: failed to recv *flatrpc.ExecutorMessageRawT: EOF
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-p-31-v1-1-=
-2b53900cc62e@akamai.com?part=3D1
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
