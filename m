@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798512946;
-	b=z7fHZnV5ZTqRk+19NT/ZdYBzAB2DU2A7YYQrWn3amDQ4fPjswc0XH6ra4FRGfKw6AgsJ
-	 IdxsuprmT3tbHwVQ8pFfx11Sf7QyfAyhuRb1tXEa55G1W+V3AUuzV8ZH7mhJborJs4ZOk
-	 x3BOOlrXKGgDwvR/SwbX6DZP7eHJ3N92qHl13ftPs564+H+TrwZjb0SfL/IbS7qucG6Yx
-	 gIlVQHS6hHn9CdRtLFuUOyuoVsm0MZy/lswZxb1YHtclGnzyJzk1jozVxSsQcUnM6o1UH
-	 s3wFjYA/iCy6vCq20mSzsT0sCdfouOQpum3f/1ky7TaTwB/u9KQZfZWByCEGZaLbSng==
+	t=1798512976;
+	b=zW/w/YXSFwsROdLomNRoKsqfMq0XvvetlHJhYCHbbTHsDmMOupLOVaITf0EvNLkbXArd
+	 OmVSBRIasF9lpOmvbHq6cRPII7ppxCv8I0tr125vlRNbI8vfE+1VKcb7c91KVxstDWVGi
+	 +oAv+AxD8oIF3WgTk4/cOG8alns+131+IErNQWKI4vlAXmyDjKUa17ZvTrIYYZ8/bpUdO
+	 l2O9A0P1d+qgx/P0s3p2vxKvxh0q6zyCQoYKjncfwPytHAIytBc7tGLJEQVLp8H4O22nT
+	 2QWr3U62JHNJZguXkczU7HAvof7WtJmmAqL+u+kGaH7Eb30dGQEJbZQL/YhpQEv58ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798512946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798512976;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=kjvy5EhDs4HdX/LIRiWSPy7zHlN49R6CvHD0FPlgl+M=;
-	b=Lmh80ksINne5/KWZ9u+btkEkerQfxbahx9W0cj96J1awAe+ntoX33jSgT0aQLBQxBy6x
-	 18BbLn+vWDP9WiJeEocTjKHMlB7K0FSQ/ZC6totnJ1UEnJpupl44QWMVgrx0QhfTu8Vks
-	 AWVNStszjQ9ViHWxrHFZ6Yv+4rQKBSpy3cTqsR+UfPNDgS15Y7z3RVTBYg7zIN/Lh9Y6k
-	 v/sr+/FMvvVwmx6/fIexRwo32r2ZioBqSJNe5J6K1e9y2Vmn5Rr1m6BIAqowizXW7gMeZ
-	 MymO5YHjyqTdsCI9DPnebplcsrn6DCqw5Dxybzg9qofWnxtcW8Euxca+XTYlpB8WnrA==
+	bh=Tcayy2QPSi5S7kq6QVAhVy1YuMuad+ODKZlg3tioev4=;
+	b=TmiOaaWp5CarE+8IVoKKGv/vktbH1j9cAKpS2/ZaJlct2diRbg8Pz3ETNQ8rpBIWB1JE
+	 1XaQViSMkWaDbC2IkCSQUWvxwg3/+Sik5MLfzKJQO504Edel0KudlvP83GHx0ogMyk7N6
+	 iiCCxmdwvwlirku8PergNMEcbJaIWaJhbSIWNJVLIC8POUJ+EEFD37Jp12SEhHMXHkbbC
+	 089+4DDNK/cOljqI30Om+/JIDU5Sbe5rgAnIw94OmnsxW5n3B33QZJhMdBZjSXhqDOHmu
+	 3FXASo+KWw+cgmkIxeOeKUZbbSnISfAsRfTGfEu/ycNwUAGQuMJJqTftsZfeyzjq2dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="Yy4P/X1t";
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vNkZP7Sx;
+	arc=none smtp.remote-ip=115.124.30.113
+Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B8C606A335
-	for <ocfs2-devel@lists.linux.dev>; Tue, 29 Dec 2026 02:55:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6B8C606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12852606A31F
+	for <ocfs2-devel@lists.linux.dev>; Tue, 29 Dec 2026 02:56:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12852606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Yy4P/X1t
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vNkZP7Sx
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798512943; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=kjvy5EhDs4HdX/LIRiWSPy7zHlN49R6CvHD0FPlgl+M=;
-	b=Yy4P/X1t7I4H7iqi/2ZYZx3OluTjHxhOxphPgw7eV5b8CJ4UDuOD6FwqLaoRcq2HBhn/EkraF30Pjn72cM2Xl9vJLqbgE+gIitGNCUHqKOuDzLNcN78XBrJWBiemK7deBNyoNJBDmvPbV2JWnsHw03gmIqyA3SEoPjGoJmk3u0Y=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XJ-uSJy_1798512941;
-Received: from 30.221.145.188(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XJ-uSJy_1798512941 cluster:ay36)
+	t=1798512968; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=Tcayy2QPSi5S7kq6QVAhVy1YuMuad+ODKZlg3tioev4=;
+	b=vNkZP7SxMBXtK8VKYJdeGmaJXGiADeJ6+isiN6fKcYR+DmkJlKJbba4C8QtA/CBOIRaDTzRDQ7dv4qxJeDs8FP3Flnx4D1lAtAxuNZjeuACualyTIBp26UhhT9/fcgnKrpZy5EqyNHIt73t9mbpYIw+Y6U7EaECP3PCsVut3pgI=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068066194;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XJ-pzFy_1798512967;
+Received: from 30.221.145.188(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XJ-pzFy_1798512967 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 29 Dec 2026 10:55:42 +0800
-Message-ID: <bdf9a6e8-cde8-4eae-b49d-e394d6a8c202@linux.alibaba.com>
-Date: Tue, 29 Dec 2026 10:55:40 +0800
+          Tue, 29 Dec 2026 10:56:07 +0800
+Message-ID: <347fc0b2-c63a-4882-9a5f-0e8b9bc33c91@linux.alibaba.com>
+Date: Tue, 29 Dec 2026 10:56:07 +0800
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -54,61 +54,59 @@ List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] ocfs2: skip reclaim for discontiguous suballocator
- groups
+Subject: Re: [PATCH v4 2/2] ocfs2: recheck group layout in the reclaim worker
 To: Michael Latman <mlatman@gmail.com>,
  Andrew Morton <akpm@linux-foundation.org>
 Cc: ocfs2-devel@lists.linux.dev, Mark Fasheh <mark@fasheh.com>,
  Joel Becker <jlbec@evilplan.org>, Heming Zhao <heming.zhao@suse.com>,
  Su Yue <glass.su@suse.com>, stable@vger.kernel.org
 References: <20261229021813.506729-1-mlatman@gmail.com>
- <20261229021813.506729-2-mlatman@gmail.com>
+ <20261229021813.506729-3-mlatman@gmail.com>
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261229021813.506729-2-mlatman@gmail.com>
+In-Reply-To: <20261229021813.506729-3-mlatman@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
 On 12/29/26 10:18 AM, Michael Latman wrote:
-> _ocfs2_reclaim_suballoc_to_main() returns a single range of clusters
-> to the global bitmap starting at the group descriptor.  For a
-> discontiguous group, c_total includes blocks from all its extents.
-> Reclaim can therefore free live clusters between extents and leave
-> later extents allocated.  If the range crosses a bitmap group
-> boundary, the bounds check fails after the group has been detached
-> and OCFS2 can go read-only.
+> A queued reclaim request identifies a group by allocator inode and
+> block number.  If a group is freed, reused and freed again before
+> the worker runs, two requests can refer to the same block.
 > 
-> Skip discontiguous groups in _ocfs2_free_suballoc_bits() so the
-> suballocator can reuse their free blocks in place.
+> After the first request reclaims the group, the allocator can reuse
+> the descriptor block for a discontiguous group.  The second request
+> can then find the new group on the chain and mistake it for the old
+> one.  Reclaiming it as a single range can free unrelated clusters.
 > 
-> OpenAI Codex assisted with log analysis, code, testing and the
-> changelog.
+> Check the current descriptor under the allocator lock and skip
+> discontiguous groups before taking the global bitmap lock.
 > 
-> Fixes: 4a54331616b3 ("ocfs2: give ocfs2 the ability to reclaim suballocator free bg")
+> OpenAI Codex assisted with the code, testing and changelog.
+> 
+> Fixes: b4cc0016f8ea ("ocfs2: defer suballocator block group reclaim to workqueue")
 > Cc: stable@vger.kernel.org
 > Reviewed-by: Heming Zhao <heming.zhao@suse.com>
 > Signed-off-by: Michael Latman <mlatman@gmail.com>
 
 Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 > ---
->  fs/ocfs2/suballoc.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+>  fs/ocfs2/suballoc.c | 4 ++++
+>  1 file changed, 4 insertions(+)
 > 
 > diff --git a/fs/ocfs2/suballoc.c b/fs/ocfs2/suballoc.c
-> index 8c7e7b5..00a82bd 100644
+> index 00a82bd..3eed05d 100644
 > --- a/fs/ocfs2/suballoc.c
 > +++ b/fs/ocfs2/suballoc.c
-> @@ -3121,9 +3121,10 @@ _ocfs2_free_suballoc_bits()
+> @@ -2955,6 +2955,10 @@ ocfs2_do_suballoc_reclaim()
+>  	if (status < 0)
+>  		goto out_alloc_unlock;
 >  
->  	/*
->  	 * Reclaim suballocator free space.
-> -	 * Bypass: global_bitmap, non empty rec, first rec in cl_recs[]
-> +	 * Bypass: global_bitmap, discontig bg, non-empty rec, sole chain rec
->  	 */
->  	if (ocfs2_is_cluster_bitmap(alloc_inode) ||
-> +	    ocfs2_gd_is_discontig(group) ||
->  	    (le32_to_cpu(rec->c_free) != (le32_to_cpu(rec->c_total) - 1)) ||
->  	    (le16_to_cpu(cl->cl_next_free_rec) == 1)) {
->  		goto bail;
+> +	/* A stale work item may refer to a reused descriptor block. */
+> +	if (ocfs2_gd_is_discontig((struct ocfs2_group_desc *)group_bh->b_data))
+> +		goto out_group;
+> +
+>  	main_bm_inode = ocfs2_get_system_file_inode(osb,
+>  						    GLOBAL_BITMAP_SYSTEM_INODE,
+>  						    OCFS2_INVALID_SLOT);
 
