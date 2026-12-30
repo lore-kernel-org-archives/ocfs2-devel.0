@@ -1,54 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798553214;
-	b=iS4Y5T1yBNI/ADjy/hcFQ5JnyxYrbuA4RsSxmmPBDONu1LUb2naTq0O119vROx9Geq2g
-	 bzpdPLJF0vNV0raZk5fhY6z4mhz3y2qfvya1y3b8DBIsPgbZoyk6JuWiMIoN7cEicOTyS
-	 Gp18bpYN/+969qBGN9nbQCDpzyepdv3xFqVvjqLgCrYKEyn9+mAxeEletKsuVmOdfIODL
-	 o3PUYjpkcBfidu6zjROaJb1YJ9VoaZr5jJe4+ne8X9k3GS7ruWv0BPNla0vuF4+zYwKV9
-	 LMwOVAcGB2/losrScLih8ANRiL2FUeIicgoHnZVnuJx2IZnPXzLAZA1aXmXhJK4zxmw==
+	t=1798602784;
+	b=hK9Mt8Rvj+4vchtefHZM+pdMTOmgfFxcV8ued5mk7mkpD5/frLxvHTiPxkiRjTCfAi8/
+	 bwvIanBQGs78tV6VYRywdRg2x7ndpJfpiLQluBFDILoBzXrAAQEUkesprAdYeYXR+s+oZ
+	 mywfouOqU4KltM+lZZyuTdV24oIZLKQCvmBl4ONWhvJw6eDcLSDmJ033/rkpeVvK6GlOV
+	 G/giQEh/8gjlCgR8vv7vn53wHR4nsa+Pe9wkijk2t0bLINbJzzDr1eScW8QU7Qha9Z9/A
+	 R48+inVCrnUILDNGsPRgrGeK4qFyLHB/3KXCDRq2dSNbjVDWISCRmjafa6gbJ2EcXlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798553214;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=b2I+H+EpNi6qIc9HxC2bUDTwda8dhKukWkXj9XVkbYc=;
-	b=w8GcAzsQ/cNSrYWgZ6HhfNsvpvjWoPpg0HU2x8m3pABV6zj/YqyTofoXA1aYl0nAg0Ml
-	 MqB3ap9X5WCoB4e4YB/1C3GfFSAyruVCaz6r0p7m7AIvKn43E5/LTtpuPdZhuv2Q6tFnf
-	 KUYAUIQK+BxjIWD7pZw9HjKGw+A4MAtmgd3uQ+GMqsNnfJw7CjWCx3V5AugOYT66Rk2dc
-	 6PXf8gupn5O3ZfCHfKtAfkPKqTtvMMib36oQl2jNjZTHiOeyGINDuVVK7J047Yai/+xO3
-	 DQp8uYxCZ5kss2rFTO1rWWth1JLv7IWi7AI8J/ZVxlqAwpO3PnWbwr/JUL2jEvuuEnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798602784;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+XDeQsYHVdro+8paapFSoECuut3GPUiqXVA3qTRytfc=;
+	b=CXeW7teUHBvg8fZLHT3wyUImMfCrt5KxD6kjcQbnrvDteUPaIXaSgIXsjI9+f5qYjO8N
+	 F6ImCKdB/ZxsN94ovfnM2LLcKs0WSkagsGVh52kjs5cWbjn+SpYnFVhjEyk8SManujnta
+	 7ao//q7WLCnDcKh2D6VRpNMJxVJqZ9nHWppR8gXIN6kYyWMKX3oPmrfJWbwLBc9UqDkHj
+	 81su8+Qs3m0oxK/vrXPx2XLi3THkwlP8Vu3VOYoaAapsSh5LgV6blbw6WhOt3dKjtbPcT
+	 UwxpGWVv7nej0XS/rlqPz5Hag2qszEh1ZgyYpjiea/tX497Lq4tM8p3hG5POxnW7Zkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.200
-Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="Kg+ItbB/";
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2951606A31F
-	for <ocfs2-devel@lists.linux.dev>; Tue, 29 Dec 2026 14:06:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2951606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-51cddc2451aso1789435b6e.0
-        for <ocfs2-devel@lists.linux.dev>; Tue, 29 Dec 2026 06:06:53 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78661606A31F
+	for <ocfs2-devel@lists.linux.dev>; Wed, 30 Dec 2026 03:53:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78661606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Kg+ItbB/
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdc2ff310eso5791385e9.3
+        for <ocfs2-devel@lists.linux.dev>; Tue, 29 Dec 2026 19:53:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1798602783; x=1799207583; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+XDeQsYHVdro+8paapFSoECuut3GPUiqXVA3qTRytfc=;
+        b=Kg+ItbB/ZkXcTXJhdN0GN1MyYK0/+4+u4kHdYPqiDt0pOEI2CEm69eR16L54CA7pAH
+         Xh+Pd+V/0n4bLw8M8R5kUTovybK7xfv/VqlBEh9iuFHXTHqu1LqD8de4wOqwReDsurP3
+         OtlPxLpBa9H71Yfso4nBZ9l/bVhaI32ODf00S3JOEkoziqLkSyJ9n8MtA+haVPBw8XHY
+         rtjLyfqWnwkG8s738IaOsqQFR75wr3ZCVFArKqmMouUshNvZ3iDvaIw8JrXAwW/SHXkq
+         D0VKO/fTPyChvaWm1BXej6rNO/jRyBj2hck6q6Dlu8li/6VJZ6bvdMnBK8MlXb8bBhSG
+         0pXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798553212; x=1799158012;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b2I+H+EpNi6qIc9HxC2bUDTwda8dhKukWkXj9XVkbYc=;
-        b=ydRw2sY97d2kmWS7aUB4Wybxr9vdt8iuxvKLjhTcUpG1w+zskUxHAsP7EmNUOXWORS
-         iKcwmD0XT5vXUs+kMKt2c24N0rMDCFNkE4xO8Tow4g7tCXejgfmF8bH+fo2aJRCHBoEu
-         HD13GOTH2cKeLWBYDG1/OhCm7cvK2Gs3upJME70ocC+hQ/FNdc584fg7Xw/3VxVGVw43
-         NBls6PjkRrvHv+4LgOdVCxj1OE6Oodh32sMBWkh9oCYP+svdxAQl9gT5VkDW8vP6ZFct
-         hTENgZ9D0aOUVn4VMjjAtID3GPO/TuVQKgM5poE9n2AuZPeb+Jo5IqCdRqfI3U83aE1W
-         Tdmg==
-X-Forwarded-Encrypted: i=1; AL+hErFMGdPDty6PQdbXvgl+7aVV4k35+onZFn9jtRcFZ3HQMscM/DO1vS3yNvkUGyGxLsCfpTm2MBmfXqY/IQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHgSOZP3925u259fWw6rfxLt6UrSqrhxoiesID/H5dOzBEqY5Qe
-	YBM7c3nnyyHBidmqcV9CdX6S1NwiNi90VVjxgrLgd9ykoifEifCI+70NykTWzW69sAemRIZjEpU
-	1vy2WE/OAeU7hE2nRH49Cy8/0jVoxOZ7ihmVbOX7XjG8xCiz3ND0YVDVKI3Q=
+        d=1e100.net; s=20260707; t=1798602783; x=1799207583;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+XDeQsYHVdro+8paapFSoECuut3GPUiqXVA3qTRytfc=;
+        b=VLK8s544q6tvtzg5ozPW0UB4zg99iXh3rv5GV7bJC6xxzZVaqiFMM5+jyBnz+3twWi
+         6w6dALX794bAt+zadNV97Hq5bRJz+jogBjxIkqG/gAvqwsAQafz+ulnQdHkoDpVN0Emg
+         8fdrXnE9thoK44rnLXGlIu98y1vquRhjqRQLcddO93l0hUYA3YTDf2O3v0gFWN+FaWIs
+         5f6EvBR0hZRAFlJXr4T/YXUnvZ0lgrua+wygC2lc8cwepoKCtCT5xP4+p9UVljpzFeg4
+         G4Pec7c3uiTLY0qAakB+HJvXRrN+enkaIzcFL6872OIJlYc3Zwwhk/xAQAbhCJsOdJRZ
+         Nmew==
+X-Forwarded-Encrypted: i=1; AL+hErEPISPlMrhPfvilYfWg29+2GE4w7E0cb91uF0zpf/FWrwuZGl9GCYevEMhmTK22vkAD4RZIZaxP8aIY2w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGGXOaf9ok4RAYqZ9ThoJs1HsK3bkJ6OQfOBT1POfvUkJodjVsH
+	qnAKj4e3g51c99HCIqKneiHtBwT6D6zaBRRVQOwS2J/PeuflUtUZFURTyq8NtS6GHd8=
+X-Gm-Gg: AZFdTZe3FzHjF/P8AkiNncr62+DXFYRyu8+QFchWUZnGuD3P+3TXnbTqOVNgdL8Lxdx
+	/KzrJLiHiHiPID3PP+RxWdspTbLx0v9Z4ZTxh3onOf5tiyYQ/G92BYsRcsbj3ws9xX7ONCEEs6l
+	5K25SEvCMNQrk51yCRvttfuKrrwJBX6rVccTXoUMWdVRsYjwIKR1N6P6+hZVn9FdWe765kZHGeD
+	19R5U+VMHvHEUu5w42gC1phUm934dRWh98M3LVl1sMeUe+voxfLXTZSkYJhheTiYRX8BFEjcxO5
+	EjWrVwdt9qLCFx2I5i33PHSTK2fxfa3zSDIjxuqwGBroVhVvnOMK0pYnAMC0EjfKot37DjpdGjs
+	SGWYA3xUkXRsmyEvhkf1ZhmnIhn0VvfVd5QAbK1B3FczJK4m+NxQmNVrImUSehc5jw1rtdI161o
+	dz7LoFXcfiw6yWfRdxOSpXuu0/9vZH/j11faZHo8ygsDHb4FNVzqk6b0cRpjS4RdMi9jEKgkAh0
+	50NUJGyG4dwVBWJPOgRyP/80O/eZsTcXPM5YKjIraNpol8s1uFwqM12Rp/aATToK+d4noaKu09O
+	dmanqmJsU+/L2xkVUu0Gm6rjmdqCRxTbDA/pD14r7M03amftKweQrokqrRusIf4I
+X-Received: by 2002:a05:600c:2188:b0:4bb:b884:7ec6 with SMTP id 5b1f17b1804b1-4bdcf80d573mr291787995e9.0.1798602782887;
+        Tue, 29 Dec 2026 19:53:02 -0800 (PST)
+Received: from localhost.localdomain ([202.127.77.110])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7b6f4b66esm114113005ad.7.2026.12.29.19.52.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 19:53:01 -0800 (PST)
+From: Heming Zhao <heming.zhao@suse.com>
+To: joseph.qi@linux.alibaba.com,
+	mark@fasheh.com,
+	jlbec@evilplan.org
+Cc: Heming Zhao <heming.zhao@suse.com>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	syzbot+9920ce8b8f9a33afffaa@syzkaller.appspotmail.com
+Subject: [PATCH] ocfs2/cluster: free default configfs groups on release
+Date: Wed, 30 Dec 2026 11:52:43 +0800
+Message-ID: <20261230035246.8183-1-heming.zhao@suse.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -58,156 +98,131 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:171a:b0:572:f1d1:d6c3 with SMTP id
- 5614622812f47-589a376b781mr18186017b6e.41.1798553212494; Tue, 29 Dec 2026
- 06:06:52 -0800 (PST)
-Date: Tue, 29 Dec 2026 06:06:52 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b33be7c.00b9346b.be1cf.0768.GAE@google.com>
-Subject: [syzbot] [ocfs2?] memory leak in o2nm_cluster_group_make_group
-From: syzbot <syzbot+f82ca7054cc97044011f@syzkaller.appspotmail.com>
-To: akpm@linux-foundation.org, ericterminal@gmail.com, heming.zhao@suse.com, 
-	jlbec@evilplan.org, joseph.qi@linux.alibaba.com, kurt.hackel@oracle.com, 
-	linux-kernel@vger.kernel.org, mark.fasheh@oracle.com, mark@fasheh.com, 
-	ocfs2-devel@lists.linux.dev, syzkaller-bugs@googlegroups.com, 
-	zzzccc427@gmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+When a cluster directory is created in configfs,
+o2nm_cluster_group_make_group() dynamically allocates both a struct
+o2nm_node_group and a struct o2hb_heartbeat_group (via o2hb_alloc_hb_set())
+and attaches them as default subgroups of cluster->cl_group. When the
+cluster directory is removed, or when configfs_mkdir() unwinds after
+link_group(), o2nm_cluster_group_drop_item() calls
+configfs_remove_default_groups() to drop the default groups' references.
+However, neither o2hb_heartbeat_group_type nor o2nm_node_group_type defines
+ct_item_ops with a release callback, so config_item_cleanup() clears
+ci_name and returns without freeing either object. As a result, both
+allocations are leaked on cluster teardown, triggering kmemleak reports of
+unreferenced objects allocated in o2hb_alloc_hb_set() via
+o2nm_cluster_group_make_group().
 
-syzbot found the following issue on:
+Add static const struct configfs_item_operations tables with release
+callbacks to both default group types. In fs/ocfs2/cluster/heartbeat.c,
+define o2hb_heartbeat_group_release() calling the existing
+o2hb_free_hb_set() helper and assign it via
+o2hb_heartbeat_group_type.ct_item_ops. In fs/ocfs2/cluster/nodemanager.c,
+re-enable to_o2nm_node_group() by removing its #if 0 guard, define
+o2nm_node_group_release() to kfree() the struct o2nm_node_group, and assign
+it via o2nm_node_group_type.ct_item_ops. Also initialize ns->ns_group with
+config_group_init_type_name() before calling configfs_add_default_group()
+in o2nm_cluster_group_make_group().
 
-HEAD commit:    19ccdec18fd3 Merge tag 'for-v7.5' of git://git.kernel.org/..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=14ccffbb580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=4f1796844377b032
-dashboard link: https://syzkaller.appspot.com/bug?extid=f82ca7054cc97044011f
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=11275723580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15275723580000
+Freeing each default group from its own release callback rather than from
+o2nm_cluster_release() ensures each allocation is freed only once its own
+config_item reference count drops to zero, avoiding premature frees if
+another reference outlives the parent cluster. o2hb_free_hb_set() remains
+unchanged because o2nm_cluster_group_make_group() still calls it on its
+pre-registration allocation failure path.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/28846ea9807c/disk-19ccdec1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/d4237c335592/vmlinux-19ccdec1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/a5d96221a77c/bzImage-19ccdec1.xz
-
-The issue was bisected by AI to:
-
-commit a7f6a5fb4bde142b622706e2006ba33f793e13ed
-Author: Mark Fasheh <mark.fasheh@oracle.com>
-Date:   Thu Dec 15 22:31:23 2005 +0000
-
-    [PATCH] OCFS2: The Second Oracle Cluster Filesystem
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=3933b40c-0fc3-49f7-ae10-d19324801403
-
-AI-generated root cause summary:
-When an OCFS2 cluster directory is created under configfs,
-`o2nm_cluster_group_make_group()` separately heap-allocates `struct
-o2nm_cluster`, `struct o2nm_node_group`, and (via `o2hb_alloc_hb_set()`) `struct
-o2hb_heartbeat_group`, adding the latter two as default groups on the cluster.
-When the cluster is removed via `rmdir`, `o2nm_cluster_group_drop_item()` calls
-`configfs_remove_default_groups()`, which drops the final config_item references
-and invokes `config_item_cleanup()`, clearing `ci_name` to NULL and calling
-`ct_item_ops->release()` if present. However, `o2hb_heartbeat_group_type`
-defines no `ct_item_ops` or `.release` callback, so `o2hb_free_hb_set()` is only
-ever called on the allocation error path and the `struct o2hb_heartbeat_group`
-object (192-byte slab) is permanently leaked. The sibling `struct
-o2nm_node_group` suffers from the exact same defect because
-`o2nm_node_group_type` also lacks a `.ct_item_ops->release` callback.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=f82ca7054cc97044011f
-
-AI patch candidate, your feedback is welcome:
-ocfs2/cluster: free default configfs groups on release
-https://lore.kernel.org/all/d76fc987-f751-46ef-93fb-3ee761b31f25@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+f82ca7054cc97044011f@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
 Fixes: a7f6a5fb4bde ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+Assisted-by: Gemini
+Reported-by: syzbot+9920ce8b8f9a33afffaa@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=9920ce8b8f9a33afffaa
+Signed-off-by: Heming Zhao <heming.zhao@suse.com>
+---
+This patch was generated by syzbot[1], I reviewed the code.
 
-2026/12/25 06:49:21 executed programs: 5
-BUG: memory leak
-unreferenced object 0xffff888127826540 (size 192):
-  comm "syz.0.19", pid 5990, jiffies 4294942323
-  hex dump (first 32 bytes):
-    00 00 00 00 00 00 00 00 68 65 61 72 74 62 65 61  ........heartbea
-    74 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  t...............
-  backtrace (crc aaf079a5):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4783 [inline]
-    slab_alloc_node mm/slub.c:5093 [inline]
-    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
-    _kmalloc_noprof include/linux/slab.h:984 [inline]
-    _kzalloc_noprof include/linux/slab.h:1305 [inline]
-    o2hb_alloc_hb_set+0x20/0x60 fs/ocfs2/cluster/heartbeat.c:2390
-    o2nm_cluster_group_make_group fs/ocfs2/cluster/nodemanager.c:709 [inline]
-    o2nm_cluster_group_make_group+0x82/0x1e0 fs/ocfs2/cluster/nodemanager.c:695
-    configfs_mkdir+0x2b4/0x6f0 fs/configfs/dir.c:1376
-    vfs_mkdir_no_perm fs/namei.c:4266 [inline]
-    vfs_mkdir_no_perm fs/namei.c:4248 [inline]
-    vfs_mkdir+0x186/0x400 fs/namei.c:5534
-    filename_mkdirat+0x298/0x330 fs/namei.c:5563
-    __do_sys_mkdir fs/namei.c:5590 [inline]
-    __se_sys_mkdir fs/namei.c:5587 [inline]
-    __x64_sys_mkdir+0x35/0x50 fs/namei.c:5587
-    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
-    entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-BUG: memory leak
-unreferenced object 0xffff8881125e0b40 (size 192):
-  comm "syz.0.21", pid 6041, jiffies 4294942862
-  hex dump (first 32 bytes):
-    00 00 00 00 00 00 00 00 68 65 61 72 74 62 65 61  ........heartbea
-    74 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  t...............
-  backtrace (crc fb83d723):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4783 [inline]
-    slab_alloc_node mm/slub.c:5093 [inline]
-    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
-    _kmalloc_noprof include/linux/slab.h:984 [inline]
-    _kzalloc_noprof include/linux/slab.h:1305 [inline]
-    o2hb_alloc_hb_set+0x20/0x60 fs/ocfs2/cluster/heartbeat.c:2390
-    o2nm_cluster_group_make_group fs/ocfs2/cluster/nodemanager.c:709 [inline]
-    o2nm_cluster_group_make_group+0x82/0x1e0 fs/ocfs2/cluster/nodemanager.c:695
-    configfs_mkdir+0x2b4/0x6f0 fs/configfs/dir.c:1376
-    vfs_mkdir_no_perm fs/namei.c:4266 [inline]
-    vfs_mkdir_no_perm fs/namei.c:4248 [inline]
-    vfs_mkdir+0x186/0x400 fs/namei.c:5534
-    filename_mkdirat+0x298/0x330 fs/namei.c:5563
-    __do_sys_mkdir fs/namei.c:5590 [inline]
-    __se_sys_mkdir fs/namei.c:5587 [inline]
-    __x64_sys_mkdir+0x35/0x50 fs/namei.c:5587
-    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
-    entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-connection error: failed to recv *flatrpc.ExecutorMessageRawT: EOF
-
+[1]:
+- https://lore.kernel.org/syzbot/d76fc987-f751-46ef-93fb-3ee761b31f25@mail.kernel.org/T/#u
+- https://lore.kernel.org/ocfs2-devel/6b33be7c.00b9346b.be1cf.0768.GAE@google.com/T/#u
 
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ fs/ocfs2/cluster/heartbeat.c   | 10 ++++++++++
+ fs/ocfs2/cluster/nodemanager.c | 18 ++++++++++++++----
+ 2 files changed, 24 insertions(+), 4 deletions(-)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+diff --git a/fs/ocfs2/cluster/heartbeat.c b/fs/ocfs2/cluster/heartbeat.c
+index 77e3dec0609b..0fbc2a17dbbc 100644
+--- a/fs/ocfs2/cluster/heartbeat.c
++++ b/fs/ocfs2/cluster/heartbeat.c
+@@ -2374,7 +2374,17 @@ static const struct configfs_group_operations o2hb_heartbeat_group_group_ops = {
+ 	.drop_item	= o2hb_heartbeat_group_drop_item,
+ };
+ 
++static void o2hb_heartbeat_group_release(struct config_item *item)
++{
++	o2hb_free_hb_set(to_config_group(item));
++}
++
++static const struct configfs_item_operations o2hb_heartbeat_group_item_ops = {
++	.release	= o2hb_heartbeat_group_release,
++};
++
+ static const struct config_item_type o2hb_heartbeat_group_type = {
++	.ct_item_ops	= &o2hb_heartbeat_group_item_ops,
+ 	.ct_group_ops	= &o2hb_heartbeat_group_group_ops,
+ 	.ct_attrs	= o2hb_heartbeat_group_attrs,
+ 	.ct_owner	= THIS_MODULE,
+diff --git a/fs/ocfs2/cluster/nodemanager.c b/fs/ocfs2/cluster/nodemanager.c
+index 91f8fcc6193f..0389966a634e 100644
+--- a/fs/ocfs2/cluster/nodemanager.c
++++ b/fs/ocfs2/cluster/nodemanager.c
+@@ -419,14 +419,12 @@ struct o2nm_node_group {
+ 	/* some stuff? */
+ };
+ 
+-#if 0
+ static struct o2nm_node_group *to_o2nm_node_group(struct config_group *group)
+ {
+ 	return group ?
+ 		container_of(group, struct o2nm_node_group, ns_group)
+ 		: NULL;
+ }
+-#endif
+ 
+ static ssize_t o2nm_cluster_attr_write(const char *page, ssize_t count,
+                                        unsigned int *val)
+@@ -652,7 +650,19 @@ static const struct configfs_group_operations o2nm_node_group_group_ops = {
+ 	.drop_item	= o2nm_node_group_drop_item,
+ };
+ 
++static void o2nm_node_group_release(struct config_item *item)
++{
++	struct o2nm_node_group *ns = to_o2nm_node_group(to_config_group(item));
++
++	kfree(ns);
++}
++
++static const struct configfs_item_operations o2nm_node_group_item_ops = {
++	.release	= o2nm_node_group_release,
++};
++
+ static const struct config_item_type o2nm_node_group_type = {
++	.ct_item_ops	= &o2nm_node_group_item_ops,
+ 	.ct_group_ops	= &o2nm_node_group_group_ops,
+ 	.ct_owner	= THIS_MODULE,
+ };
+@@ -712,10 +722,10 @@ static struct config_group *o2nm_cluster_group_make_group(struct config_group *g
+ 
+ 	config_group_init_type_name(&cluster->cl_group, name,
+ 				    &o2nm_cluster_type);
+-	configfs_add_default_group(&ns->ns_group, &cluster->cl_group);
+-
+ 	config_group_init_type_name(&ns->ns_group, "node",
+ 				    &o2nm_node_group_type);
++
++	configfs_add_default_group(&ns->ns_group, &cluster->cl_group);
+ 	configfs_add_default_group(o2hb_group, &cluster->cl_group);
+ 
+ 	rwlock_init(&cluster->cl_nodes_lock);
+-- 
+2.55.0
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
