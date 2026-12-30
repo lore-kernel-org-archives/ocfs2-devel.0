@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798642059;
-	b=N31qnWILx9H2uaCFJPgVLNEVvA5/QjZPl7i4aVBbTSNKHRuDAlghNb9GXiyO4E0MV4it
-	 2LsyaT+37zTATtXESIWviKwH+hBTGeDEl9jMKKYYvjrmJE/6aD+unjZ6DbnYFEwGwImo5
-	 mPkLsIadcLPaGHPq47pNjAZ8PVg0NxzZ4AoXJIpXkvx5qd3wJeJE0ovzKLfEgwxiqkDge
-	 6/rbZ8V3OXx0KswrE82cnFuobExY0klChOnY7COOhMHoFJh1sDzFHJXMps277rpLWy/4E
-	 sRzTG9F+GlzuMjxIdPwKO6gGNXPd6thsCl0Z8NOTfUhaFLQUBlgI9uN7Vc32ytGIpvg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798642059;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VXdkTBz892zNTRDWZrzp6zf+CIoADf1b9tkaSE/DCF0=;
-	b=RmCgqXxzoIqFU+OzjSiPiR9HaDm1zg2BXZEVc3+iKdbKIdf3ytuzL5wncOlk9Xj9Q+q/
-	 7rygN5yRZd+N3MDIbyIb2MpN9L4MbYfzJIxdMQvIi41ReyijGfuiTLkYYQLV7WD4YeZFP
-	 AUUDcQJUrtUN50Gozh/7QJ+lzGKcBSfF6aCGR02UFaPYLvRHmrC9KxqvET31yTJNwfcWo
-	 ptVYcnLNvg4n54cerzLrfPRvgvFT/NdbpxQ/tMBZz+6Yp+ZD8VeNeVPRPbcwmaD3kMzwH
-	 n1uAlZSbLsjaLwsjklPh8ZQug7eToyQ339Xun4GFZm7tSi3o2HN4RFFRNEmu0RKDSQA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mqpu5JmB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415D1606A31F;
-	Wed, 30 Dec 2026 14:47:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mqpu5JmB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798642058;
-	b=qeq+Kn0n77qxexT2wkxzAHVApzWicG6K+vuFbdlnr1p6UzFNPNW2GipKGoYdTDLCtx33
-	 CKnRNq26dXjkSBj+tD389zJG1e5Dg3NJ3kBHNZgO7bvaVReRXiiIat0ZcgVoEd60pKpT6
-	 Md4Vwplw088/ZHuTWhPEpf4Fa0R4O58fR/o3gHnQ+fSflCm0B0wR58Z6S6og9BQnZgvXH
-	 CqNCZYRvGBTA0Ni6iEwUYhNJUPveDwlixIxemBaOIyBJNb9FtG/qCSdPHd2VBUadT7O69
-	 BFLAZ4qPDq9R91pPuLZSWwlejElnSnv8M9idRXbU916i8KkXoykCkPwUBY/erXVHGNg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798642058;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VXdkTBz892zNTRDWZrzp6zf+CIoADf1b9tkaSE/DCF0=;
-	b=DzfjNv1kzdyKjomnnbl/W82imx4rPX3vsRrISAUIS25XSSH/wbtKF7RZu3y0xqRbXeBd
-	 u5b8OPeRnEydcqmsdMZcLVB1dba17UxNNrN/+L9fYeVPPIKNNITbys9RkTvEE//ncZAjs
-	 BuiJMDdfNfb2nKOPkyBxxDmyPrCSfYBltA8TsrUKbOjigAeSQmsWsI5VEgQac3QtLMeq7
-	 P25e13XJ36I18h/OHpTg5BrDkTYtsOVebDRKzcqRRUei5hG1y9S/DbtdMDtfATAq0pHmu
-	 9KFKcGP9lQRQQ6vYCOuBL+inxyAlCJYa9uMec56PZZh19olABgwjkTPNFkL/8MRudww==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798642083;
+	b=j57qcqX1RUWKtqPz8g5Q8rAEcLhm7SSsOT83Zw143Rb5/cN5Uen4hSB0QIxqw3ry/Ifr
+	 UCahog+734WeR0SblF6oorUo0AD8Co4LkjguesDMWaH2KAc9F/Fa8jkE3nJJF2DEgMJzo
+	 9+NQu8hYdel2H8JRcht6GOGVTZwm1d9OitUCFg695dQsUtT+GoYKth5pYbKr1kXh5kTUN
+	 7JZ099BwSJSO2sUk1jwpoQPkSbr72MOhVg+4EcWAyN7KaoCtEHoHmPDtbYDdIoaWVrpAQ
+	 MfWgEGpGbIqGmP8M2wwajcg7CEdQMqvHYTc4vGj3SxRUc8ZvL6BLoTSwBBbIui1sE8Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798642083;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=jYxwmk7tKnB2Gt9n0z42HzlFQqeyrUxWnjh2AOwEpgs=;
+	b=4tVbQTvhKk43VGqKU5rgLw//TbpfgTyfMs+nsf70meSJ0skAG16e8SFSOT9oq5aI6wT9
+	 TZjAnRHgbKlq0xnLqyvfm/g6EIQmXA4YUJuAEPUot3vaV6qCN7iEjOoNW3UOSCIyNCThK
+	 N+lhXAPCU1dcfNk2p3+DhySO4eoCN7GdhnJitCs/rXrJ6yOWSS50gx0U4WhF7OviNVjnT
+	 S1iwU5RRa2VsDlzTQyhC2RnHdRY78YEy9RnYrr2qtttNfVhGFPdG7WgqxViFtq4dJ89gj
+	 SikttLr3fQ171dwpSE9S5U7bC85hKS5TpYL4gMGfQuARtX7mJ3vhgR8+dFp+BIY6d8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 18D641F000D9;
-	Wed, 30 Dec 2026 14:47:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798642058;
-	bh=VXdkTBz892zNTRDWZrzp6zf+CIoADf1b9tkaSE/DCF0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=mqpu5JmB9hVs5dwSFiBlEOlXrqOZLU0Dq6c/EzNQJFrSUpzrLD92ctvrFc8b0BMKX
-	 5rNl+LNwzVu8IVF6Q72FhBrJyPepXCPPMl0achvaMuVT0nWeHvcv0S3rSiXuDC/WtD
-	 /M4SFSDYcQyxwZSuMjXXyJP7UNp0Mx1t5Q9hoAMbnNc0zHSDeaJryhB5elmiEmfCe3
-	 XKyODFPdT9WdtoOGVonLmx9jhUucj6fdkprsAd+iHd/aJHuRb8AZbVb4PX0ij9Qont
-	 3dZxELWKUQ/mQj7kp8OkCGIv95B2XX6tj13Z+5YL4QEFPhWzHER0WvOlC3JgLnH7q1
-	 21fqtCPK/fJbw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9A27158B5D;
-	Wed, 30 Dec 2026 14:47:37 +0000 (UTC)
-From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Wed, 30 Dec 2026 16:47:37 +0200
-Subject: [PATCH v2] ocfs2: validate group descriptors read by the move
- extents ioctl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D030A606A31F
+	for <ocfs2-devel@lists.linux.dev>; Wed, 30 Dec 2026 14:48:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D030A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8687729f360so1706219a34.1
+        for <ocfs2-devel@lists.linux.dev>; Wed, 30 Dec 2026 06:48:02 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798642082; x=1799246882;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=jYxwmk7tKnB2Gt9n0z42HzlFQqeyrUxWnjh2AOwEpgs=;
+        b=W0jH0zqZqS3mrnQyoZ1zpr3ILwSVBEe+gkQypuvMKrEThXYU4/ltaE0dZTw8/86uOr
+         ojseE/64mydCvVbUKGk6WPs5lS//WkPumBwj97hsdc9FncH1NqfjlowC3910uvaMAXnI
+         r75SvddiJTm0FeYn+aV6gX/GKyDpdKKHO2HiYFLFhmBuu8BOKauI+LEn1VNp5Wy7qfna
+         T5bR12qq5JTcHahptQ1oUHtmQCJJY6LoNtCaz0iLppl3J7DWP8pGygAPL00f1unaXyEl
+         oCtrh7pgQXpo5x4RjosyDxTXgpO/KS9uhRnAIj8lAIi6ya4rocHVqaVbUBycKToO3wKB
+         3yig==
+X-Forwarded-Encrypted: i=1; AL+hErF2pCuRW0jINuMY5UlJZmnAK9z2UDI47dMkts+ygUi4y4+cCPFugcTD25FeTwns+1RyDuX/XB5Wu3zTNQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEAENLb05wq04kX6gSTqnRKGkVDCCRbSIH7nIOPecgJ8TmNurpD
+	vpmBwoK9qR3BWbDdm3kt8+bs9A7KdwkArncepA4qEMB/Uz35UOBf6ZiK4UdTYIGgz0wFl99OqDh
+	XHPBDBKcwOR1QupJ6z+Hc0QBaPN1ddGpZxhgq6vSrvuv8ol0prPsOskgGIeo=
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -83,242 +58,211 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-p-31-v2-1-3ec8c77be9c7@akamai.com>
-X-B4-Tracking: v=1; b=H4sIAIgZNWsC/zWNyw6CMBBFf4XM2pp2ULSs/A/DopSpjAZKWiQa0
- n+XR1ye5NxzZ4gUmCKU2QyBJo7s+wXwkIFtTf8gwc3CgBILhXgVg8iVcO7UFNoYTXSBRR0COf5
- smXu1c3zXT7Ljul2NluPow3f7mdTq/ZN6T05KKIH1OddSWlsg3czLdIaP1ndQpZR+cWi7GKsAA
- AA=
-X-Change-ID: 20261228-p-31-ff4d69aa9ee7
-To: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
- Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
- Tristan Ye <tristan.ye@oracle.com>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: ocfs2-devel@lists.linux.dev, Arad Cohen <arcohen@akamai.com>, 
- stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798642056; l=7333;
- i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=RBZjFVrUsy+t/UrggrbgU/A9MxKWm8AmKU+m/gXIaN8=;
- b=FwDouGWgTAvLesYJ5cII5r/C2f/HPr/jO5xGv/tX0/DcOJM/klMPYkvILqwqZJ4bV7tutKDnC
- xhkCJBx+Z65CaZC4QE//vj+q1TVDFiEKH0ueU7EHvSPzBke+EpofHJQ
-X-Developer-Key: i=smorag@akamai.com; a=ed25519;
- pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
-X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
- auth_id=2027
-X-Original-From: Shahak Morag <smorag@akamai.com>
-Reply-To: smorag@akamai.com
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:670d:b0:586:59a8:f47d with SMTP id
+ 5614622812f47-5899d3b1b44mr22307687b6e.39.1798642081858; Wed, 30 Dec 2026
+ 06:48:01 -0800 (PST)
+Date: Wed, 30 Dec 2026 06:48:01 -0800
+In-Reply-To: <20261223115636.275396-1-yebin@huaweicloud.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b3519a1.00b9346b.be1cf.0774.GAE@google.com>
+Subject: [syzbot ci] Re: quota: fix dquot lookup and acquisition against freezing
+From: syzbot ci <syzbot+cif7de03378082d3a2@syzkaller.appspotmail.com>
+To: adilger.kernel@dilger.ca, akpm@linux-foundation.org, 
+	baolin.wang@linux.alibaba.com, chao@kernel.org, david@kernel.org, 
+	hch@infradead.org, heming.zhao@suse.com, hughd@google.com, jack@suse.cz, 
+	jaegeuk@kernel.org, jfs-discussion@lists.sourceforge.net, jlbec@evilplan.org, 
+	joseph.qi@linux.alibaba.com, linux-ext4@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net, linux-fsdevel@vger.kernel.org, 
+	linux-mm@kvack.org, mark@fasheh.com, ocfs2-devel@lists.linux.dev, 
+	ojaswin@linux.ibm.com, ritesh.list@gmail.com, shaggy@kernel.org, 
+	tytso@mit.edu, viro@zeniv.linux.org.uk, yebin@huaweicloud.com
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Shahak Morag <smorag@akamai.com>
+syzbot ci has tested the following series
 
-ocfs2_find_victim_alloc_group(), used by the goal-directed
-OCFS2_IOC_MOVE_EXT path, reads each global bitmap group descriptor
-with ocfs2_read_blocks_sync(). That bypasses
-ocfs2_validate_group_descriptor() and the bitmap size check in
-ocfs2_validate_gd_parent().
+[v4] quota: fix dquot lookup and acquisition against freezing
+https://lore.kernel.org/all/20261223115636.275396-1-yebin@huaweicloud.com
+* [PATCH v4 01/12] quota: pass read-only flag to ->acquire_dquot()
+* [PATCH v4 02/12] shmem: support read-only dquot lookup
+* [PATCH v4 03/12] ext4: use read-only dquot lookup in ext4_statfs_project()
+* [PATCH v4 04/12] f2fs: use read-only dquot lookup in f2fs_statfs_project()
+* [PATCH v4 05/12] f2fs: protect dquot acquisition against freezing
+* [PATCH v4 06/12] quota: serialize dq_dqb initialization in qtree_read_dquot()
+* [PATCH v4 07/12] ocfs2: support read-only dquot lookup in ->acquire_dquot()
+* [PATCH v4 08/12] jfs: protect dquot acquisition against freezing
+* [PATCH v4 09/12] ext2: protect dquot acquisition against freezing
+* [PATCH v4 10/12] quota: use read-only dquot lookup for quota queries
+* [PATCH v4 11/12] quota: wait for thaw for Q_SYNC
+* [PATCH v4 12/12] ext4: protect ext4_acquire_dquot against freezing
 
-The descriptor's bg_bits then bounds the bitmap walk in
-ocfs2_probe_alloc_group() and the bit updates and
-ocfs2_find_max_contig_free_bits() walk in
-ocfs2_block_group_set_bits(). A crafted descriptor claiming more bits
-than fit in its block makes them read and write past the end of the
-descriptor block.
+and found the following issue:
+possible deadlock in jbd2_log_wait_commit
 
-Read the descriptors with ocfs2_read_group_descriptor(), which validates
-them. It uses the metadata cache of the global bitmap inode, so the
-cluster lock on that inode must be held. ocfs2_move_extent() already
-holds it. Take it in ocfs2_validate_and_adjust_move_goal() as well, and
-use the dinode that comes with the lock instead of reading it from disk
-again.
+Full report is available here:
+https://ci.syzbot.org/series/326f28fa-0a33-4d4f-a4ff-646f89fb3fda
 
-Found with an AI-assisted code review. The fix and this message were
-written with AI assistance.
+***
 
-Fixes: 1c06b9126130 ("Ocfs2/move_extents: find the victim alloc group, where the given #blk fits.")
-Cc: stable@vger.kernel.org
-Co-developed-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Shahak Morag <smorag@akamai.com>
----
-Tested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM) with local
-mounts only, not in a cluster. The crafted image gives KASAN reports
-without the patch and is rejected with it. On a healthy 512 MB volume,
-with and without metaecc, 40 goal-directed moves, all to goals beyond
-the first cluster group, give the same result as without the patch (35
-succeed, 5 fail with ENOSPC) and fsck.ocfs2 finds no errors.
-A reproducer is available to the maintainers on request.
+possible deadlock in jbd2_log_wait_commit
 
-Please do not apply v1. The goal check now also reads the group
-descriptors one by one with the global bitmap locked, as
-ocfs2_move_extent() already did. As I can only test local mounts, a look
-from someone with a cluster would help.
+tree:      mm-new
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/akpm/mm.git
+base:      1d13ac1521613f14596217d28de93389b3cd2924
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/858c866c-95f8-4bdb-8439-9866d36ec28a/config
 
-Changes in v2:
-- take the cluster lock on the global bitmap for the goal check, because
-  ocfs2_read_group_descriptor() uses its metadata cache (Sashiko)
-- use the dinode that comes with the lock instead of reading it again
-- Link to v1: https://patch.msgid.link/20261229-p-31-v1-1-2b53900cc62e@akamai.com
----
- fs/ocfs2/move_extents.c | 77 +++++++++++++++++++++++++++----------------------
- 1 file changed, 42 insertions(+), 35 deletions(-)
+loop5: detected capacity change from 0 to 4096
+EXT4-fs warning (device sda1): verify_group_input:180: Cannot read last block (266218)
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Not tainted
+------------------------------------------------------
+syz.5.3996/6913 is trying to acquire lock:
+ffff88810f858950 (jbd2_handle){++++}-{0:0}, at: jbd2_log_wait_commit+0x16c/0x4d0
 
-diff --git a/fs/ocfs2/move_extents.c b/fs/ocfs2/move_extents.c
-index 93b45531bf7d..e7fbd87d6968 100644
---- a/fs/ocfs2/move_extents.c
-+++ b/fs/ocfs2/move_extents.c
-@@ -362,46 +362,31 @@ static int ocfs2_defrag_extent(struct ocfs2_move_extents_context *context,
- }
- 
- /*
-- * find the victim alloc group, where #blkno fits.
-+ * Find the global bitmap group that #vict_blkno fits in. The caller holds the
-+ * cluster lock on gb_inode, and gb_bh is the dinode it got with that lock.
-  */
--static int ocfs2_find_victim_alloc_group(struct inode *inode,
-+static int ocfs2_find_victim_alloc_group(struct inode *gb_inode,
-+					 struct buffer_head *gb_bh,
- 					 u64 vict_blkno,
--					 int type, int slot,
- 					 int *vict_bit,
- 					 struct buffer_head **ret_bh)
- {
--	int ret, i, len, bits_per_unit = 0;
-+	int ret, i, bits_per_unit;
- 	u64 blkno;
--	char namebuf[40];
- 
--	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
--	struct buffer_head *ac_bh = NULL, *gd_bh = NULL;
-+	struct ocfs2_super *osb = OCFS2_SB(gb_inode->i_sb);
-+	struct buffer_head *gd_bh = NULL;
- 	struct ocfs2_chain_list *cl;
- 	struct ocfs2_chain_rec *rec;
- 	struct ocfs2_dinode *ac_dinode;
- 	struct ocfs2_group_desc *bg;
- 
--	len = ocfs2_sprintf_system_inode_name(namebuf, sizeof(namebuf), type, slot);
--	ret = ocfs2_lookup_ino_from_name(osb->sys_root_inode, namebuf, len, &blkno);
--
--	if (ret) {
--		ret = -ENOENT;
--		goto out;
--	}
--
--	ret = ocfs2_read_blocks_sync(osb, blkno, 1, &ac_bh);
--	if (ret) {
--		mlog_errno(ret);
--		goto out;
--	}
--
--	ac_dinode = (struct ocfs2_dinode *)ac_bh->b_data;
-+	ac_dinode = (struct ocfs2_dinode *)gb_bh->b_data;
- 	cl = &(ac_dinode->id2.i_chain);
- 	rec = &(cl->cl_recs[0]);
- 
--	if (type == GLOBAL_BITMAP_SYSTEM_INODE)
--		bits_per_unit = osb->s_clustersize_bits -
--					inode->i_sb->s_blocksize_bits;
-+	bits_per_unit = osb->s_clustersize_bits -
-+				gb_inode->i_sb->s_blocksize_bits;
- 	/*
- 	 * 'vict_blkno' was out of the valid range.
- 	 */
-@@ -431,7 +416,13 @@ static int ocfs2_find_victim_alloc_group(struct inode *inode,
- 				gd_bh = NULL;
- 			}
- 
--			ret = ocfs2_read_blocks_sync(osb, blkno, 1, &gd_bh);
-+			/*
-+			 * The descriptor's bg_bits bounds the bitmap probe and
-+			 * the bit updates done by the caller, so it must go
-+			 * through the group descriptor validator.
-+			 */
-+			ret = ocfs2_read_group_descriptor(gb_inode, ac_dinode,
-+							  blkno, &gd_bh);
- 			if (ret) {
- 				mlog_errno(ret);
- 				goto out;
-@@ -457,8 +448,6 @@ static int ocfs2_find_victim_alloc_group(struct inode *inode,
- 
- 	ret = -EINVAL;
- out:
--	brelse(ac_bh);
--
- 	/*
- 	 * caller has to release the gd_bh properly.
- 	 */
-@@ -473,7 +462,8 @@ static int ocfs2_validate_and_adjust_move_goal(struct inode *inode,
- {
- 	int ret, goal_bit = 0;
- 
--	struct buffer_head *gd_bh = NULL;
-+	struct inode *gb_inode;
-+	struct buffer_head *gb_bh = NULL, *gd_bh = NULL;
- 	struct ocfs2_group_desc *bg;
- 	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
- 	int c_to_b = 1 << (osb->s_clustersize_bits -
-@@ -484,13 +474,27 @@ static int ocfs2_validate_and_adjust_move_goal(struct inode *inode,
- 	 */
- 	range->me_goal = ocfs2_block_to_cluster_start(inode->i_sb,
- 						      range->me_goal);
-+
-+	gb_inode = ocfs2_get_system_file_inode(osb, GLOBAL_BITMAP_SYSTEM_INODE,
-+					       OCFS2_INVALID_SLOT);
-+	if (!gb_inode) {
-+		mlog(ML_ERROR, "unable to get global_bitmap inode\n");
-+		return -EIO;
-+	}
-+
-+	inode_lock(gb_inode);
-+
-+	ret = ocfs2_inode_lock(gb_inode, &gb_bh, 0);
-+	if (ret) {
-+		mlog_errno(ret);
-+		goto out_unlock_gb_inode;
-+	}
-+
- 	/*
- 	 * validate goal sits within global_bitmap, and return the victim
- 	 * group desc
- 	 */
--	ret = ocfs2_find_victim_alloc_group(inode, range->me_goal,
--					    GLOBAL_BITMAP_SYSTEM_INODE,
--					    OCFS2_INVALID_SLOT,
-+	ret = ocfs2_find_victim_alloc_group(gb_inode, gb_bh, range->me_goal,
- 					    &goal_bit, &gd_bh);
- 	if (ret)
- 		goto out;
-@@ -521,6 +525,11 @@ static int ocfs2_validate_and_adjust_move_goal(struct inode *inode,
- 
- out:
- 	brelse(gd_bh);
-+	ocfs2_inode_unlock(gb_inode, 0);
-+out_unlock_gb_inode:
-+	inode_unlock(gb_inode);
-+	brelse(gb_bh);
-+	iput(gb_inode);
- 
- 	return ret;
- }
-@@ -655,9 +664,7 @@ static int ocfs2_move_extent(struct ocfs2_move_extents_context *context,
- 	}
- 
- 	new_phys_blkno = ocfs2_clusters_to_blocks(inode->i_sb, *new_phys_cpos);
--	ret = ocfs2_find_victim_alloc_group(inode, new_phys_blkno,
--					    GLOBAL_BITMAP_SYSTEM_INODE,
--					    OCFS2_INVALID_SLOT,
-+	ret = ocfs2_find_victim_alloc_group(gb_inode, gb_bh, new_phys_blkno,
- 					    &goal_bit, &gd_bh);
- 	if (ret) {
- 		mlog_errno(ret);
+but task is already holding lock:
+ffff88810f858168 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_lock_updates+0x2cc/0x370
+
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #5 (&journal->j_barrier){+.+.}-{4:4}:
+       __mutex_lock+0x197/0x15a0
+       jbd2_journal_lock_updates+0x2cc/0x370
+       __ocfs2_flush_truncate_log+0x2b3/0x1230
+       ocfs2_flush_truncate_log+0x4f/0x70
+       ocfs2_sync_fs+0x11c/0x340
+       sync_filesystem+0x21c/0x280
+       generic_shutdown_super+0x7a/0x2d0
+       kill_block_super+0x44/0xa0
+       deactivate_locked_super+0xbe/0x110
+       cleanup_mnt+0x204/0x2a0
+       task_work_run+0x1d9/0x260
+       exit_to_user_mode_loop+0x204/0x770
+       do_syscall_64+0x336/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #4 (&ocfs2_sysfile_lock_key[TRUNCATE_LOG_SYSTEM_INODE]){+.+.}-{4:4}:
+       down_write+0x91/0x200
+       ocfs2_xattr_set+0xc96/0x13f0
+       __vfs_setxattr+0x507/0x560
+       __vfs_setxattr_noperm+0x12a/0x660
+       vfs_setxattr+0x151/0x370
+       ovl_get_workdir+0xd29/0x1ac0
+       ovl_fill_super+0x1a89/0x4d60
+       get_tree_nodev+0xbe/0x150
+       vfs_get_tree+0x92/0x2a0
+       do_new_mount+0x319/0xc10
+       __se_sys_mount+0x31d/0x420
+       do_syscall_64+0x171/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #3 (&ocfs2_quota_ip_alloc_sem_key){++++}-{4:4}:
+       down_read+0x45/0x320
+       ocfs2_lock_global_qf+0x260/0x400
+       ocfs2_acquire_dquot+0x2ad/0xd80
+       __dqget+0x7a9/0xcd0
+       dquot_get_next_dqblk+0xb7/0x150
+       quota_getnextquota+0x2d7/0x4e0
+       __se_sys_quotactl+0x703/0x820
+       do_syscall_64+0x171/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #2 (&dquot->dq_lock){+.+.}-{4:4}:
+       __mutex_lock+0x197/0x15a0
+       __dqget+0x706/0xcd0
+       dquot_transfer+0x446/0x660
+       ext4_setattr+0x8be/0x1550
+       notify_change+0xd76/0x10a0
+       chown_common+0x45e/0x6e0
+       ksys_fchown+0xe9/0x160
+       __x64_sys_fchown+0x7a/0x90
+       do_syscall_64+0x171/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #1 (&ei->xattr_sem){++++}-{4:4}:
+       down_write+0x91/0x200
+       ext4_xattr_set_handle+0x198/0x15f0
+       ext4_xattr_set+0x257/0x340
+       __vfs_setxattr+0x507/0x560
+       __vfs_setxattr_noperm+0x12a/0x660
+       vfs_setxattr+0x151/0x370
+       file_setxattr+0x1d9/0x2b0
+       __se_sys_fsetxattr+0x331/0x370
+       do_syscall_64+0x171/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #0 (jbd2_handle){++++}-{0:0}:
+       __lock_acquire+0x164c/0x2de0
+       lock_acquire+0x115/0x350
+       jbd2_log_wait_commit+0x182/0x4d0
+       jbd2_journal_flush+0x224/0xd40
+       ext4_ioctl_group_add+0x231/0x430
+       ext4_ioctl+0x2286/0x4ba0
+       __se_sys_ioctl+0xfc/0x170
+       do_syscall_64+0x171/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+Chain exists of:
+  jbd2_handle --> &ocfs2_sysfile_lock_key[TRUNCATE_LOG_SYSTEM_INODE] --> &journal->j_barrier
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  lock(&journal->j_barrier);
+                               lock(&ocfs2_sysfile_lock_key[TRUNCATE_LOG_SYSTEM_INODE]);
+                               lock(&journal->j_barrier);
+  lock(jbd2_handle);
+
+ *** DEADLOCK ***
+
+locks held by syz.5.3996/6913: 2, on CPU#0:
+ #0: ffff88810f842478 (sb_writers#4){.+.+}-{0:0}, at: mnt_want_write_file+0x60/0x250
+ #1: ffff88810f858168 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_lock_updates+0x2cc/0x370
+
+stack backtrace:
+CPU: 0 UID: 0 PID: 6913 Comm: syz.5.3996 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ print_circular_bug+0x2e2/0x300
+ check_noncircular+0x12f/0x150
+ __lock_acquire+0x164c/0x2de0
+ lock_acquire+0x115/0x350
+ jbd2_log_wait_commit+0x182/0x4d0
+ jbd2_journal_flush+0x224/0xd40
+ ext4_ioctl_group_add+0x231/0x430
+ ext4_ioctl+0x2286/0x4ba0
+ __se_sys_ioctl+0xfc/0x170
+ do_syscall_64+0x171/0x540
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7ff1af5a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ff1b0464028 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 00007ff1af835fa0 RCX: 00007ff1af5a9c99
+RDX: 0000200000000300 RSI: 0000000040286608 RDI: 0000000000000003
+RBP: 00007ff1af63b203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007ff1af836038 R14: 00007ff1af835fa0 R15: 00007ffed5d56418
+ </TASK>
+kcov: kcov_task_exit: t = ffff88810e3d9e40, kcov->t = ffff88810e3d9e40
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
 
 ---
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261228-p-31-ff4d69aa9ee7
-
-Best regards,
---  
-Shahak Morag <smorag@akamai.com>
-
-
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
