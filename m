@@ -1,49 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798615077;
-	b=B80aFrHjBfWgBZtWnQht3HqB1noc9IvtedUW6TaXGmsTKOCWnK4R9OGMs+52coY4PMi/
-	 X1vp5LzHF/w/sioKXSmQI5ErTja1U8WOIs+GtCfexnogHpCL8O6OvHxzEOPY4UTs1G3Se
-	 qpirivd6u1yKTTzo7iKYmvtbzpEcOXG+6l5g9liErAN4jKdmDqqsdC6VAkOSYM5T9IMFL
-	 vBYM/YLRHJ3YI1OD+2iTVw1Xbnz22YigweHxxc4pHd5y6a+JvVPkJAY32fCLDQX3aPskL
-	 o5XFbUDh1wk0WkTKGT5uikXYPDGk5Z+bDnMY+3gtB6yLALED1SFp+X9tZuB13DD/X1A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798615077;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=AUn8JK5odQAFLpsT3wIdCOfA+7WV345tCRjbP3TADTo=;
-	b=AD7SQM0sCv494iq+NMPgHBbuEW6hJ4MFqX8S/nay6JyUUqcm4CNjjsiKFLoKu42ohOpj
-	 hpi8uGj0Hl5YeEiBcu2xbMS7er8yKdxOxy9/T74wTReCJUy4q5eBBEbgQZzwM/NGAuuob
-	 2bHOlhTkIcrlCQiNKIxmqy9f+mR/EU7E09nx9/wzywzU/IttEd7KWHvTV++QybvthhnD0
-	 abqF+5zrzACDgzhIAFs68V3xAS6MqGFMALxTB2pnDVsxMrOp4umtNjmhUjV7FNvPQpEzj
-	 ZNPN3rej3HkOPSwro9h8gy9Z0cRQ2LEq7rnOQRFBTiHpPglEIoanvof3xtj5cCDlhmg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=TcmspQ82;
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798642059;
+	b=N31qnWILx9H2uaCFJPgVLNEVvA5/QjZPl7i4aVBbTSNKHRuDAlghNb9GXiyO4E0MV4it
+	 2LsyaT+37zTATtXESIWviKwH+hBTGeDEl9jMKKYYvjrmJE/6aD+unjZ6DbnYFEwGwImo5
+	 mPkLsIadcLPaGHPq47pNjAZ8PVg0NxzZ4AoXJIpXkvx5qd3wJeJE0ovzKLfEgwxiqkDge
+	 6/rbZ8V3OXx0KswrE82cnFuobExY0klChOnY7COOhMHoFJh1sDzFHJXMps277rpLWy/4E
+	 sRzTG9F+GlzuMjxIdPwKO6gGNXPd6thsCl0Z8NOTfUhaFLQUBlgI9uN7Vc32ytGIpvg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798642059;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VXdkTBz892zNTRDWZrzp6zf+CIoADf1b9tkaSE/DCF0=;
+	b=RmCgqXxzoIqFU+OzjSiPiR9HaDm1zg2BXZEVc3+iKdbKIdf3ytuzL5wncOlk9Xj9Q+q/
+	 7rygN5yRZd+N3MDIbyIb2MpN9L4MbYfzJIxdMQvIi41ReyijGfuiTLkYYQLV7WD4YeZFP
+	 AUUDcQJUrtUN50Gozh/7QJ+lzGKcBSfF6aCGR02UFaPYLvRHmrC9KxqvET31yTJNwfcWo
+	 ptVYcnLNvg4n54cerzLrfPRvgvFT/NdbpxQ/tMBZz+6Yp+ZD8VeNeVPRPbcwmaD3kMzwH
+	 n1uAlZSbLsjaLwsjklPh8ZQug7eToyQ339Xun4GFZm7tSi3o2HN4RFFRNEmu0RKDSQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mqpu5JmB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415D1606A31F;
+	Wed, 30 Dec 2026 14:47:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mqpu5JmB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798642058;
+	b=qeq+Kn0n77qxexT2wkxzAHVApzWicG6K+vuFbdlnr1p6UzFNPNW2GipKGoYdTDLCtx33
+	 CKnRNq26dXjkSBj+tD389zJG1e5Dg3NJ3kBHNZgO7bvaVReRXiiIat0ZcgVoEd60pKpT6
+	 Md4Vwplw088/ZHuTWhPEpf4Fa0R4O58fR/o3gHnQ+fSflCm0B0wR58Z6S6og9BQnZgvXH
+	 CqNCZYRvGBTA0Ni6iEwUYhNJUPveDwlixIxemBaOIyBJNb9FtG/qCSdPHd2VBUadT7O69
+	 BFLAZ4qPDq9R91pPuLZSWwlejElnSnv8M9idRXbU916i8KkXoykCkPwUBY/erXVHGNg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798642058;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VXdkTBz892zNTRDWZrzp6zf+CIoADf1b9tkaSE/DCF0=;
+	b=DzfjNv1kzdyKjomnnbl/W82imx4rPX3vsRrISAUIS25XSSH/wbtKF7RZu3y0xqRbXeBd
+	 u5b8OPeRnEydcqmsdMZcLVB1dba17UxNNrN/+L9fYeVPPIKNNITbys9RkTvEE//ncZAjs
+	 BuiJMDdfNfb2nKOPkyBxxDmyPrCSfYBltA8TsrUKbOjigAeSQmsWsI5VEgQac3QtLMeq7
+	 P25e13XJ36I18h/OHpTg5BrDkTYtsOVebDRKzcqRRUei5hG1y9S/DbtdMDtfATAq0pHmu
+	 9KFKcGP9lQRQQ6vYCOuBL+inxyAlCJYa9uMec56PZZh19olABgwjkTPNFkL/8MRudww==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 073E5606A31F
-	for <ocfs2-devel@lists.linux.dev>; Wed, 30 Dec 2026 07:17:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 073E5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=TcmspQ82
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798615067; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=AUn8JK5odQAFLpsT3wIdCOfA+7WV345tCRjbP3TADTo=;
-	b=TcmspQ82+T5FxNQToJNGjups1w20bt2W7UO8ooEXoy6KCMrqGedqNWJdfrc66RQoLydwK35ri6X5LBWroBsF6JnB/p3N+dFSqgW4kuusgtY76qk4AgUP0PwvNboGaQUVtYYDqeoSmCIgxEKrDrTtNtfUswkUxIOeNu+nP6jVkjQ=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XJ4kZJz_1798615065;
-Received: from 30.246.104.171(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XJ4kZJz_1798615065 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 30 Dec 2026 15:17:46 +0800
-Message-ID: <237d2591-2a3b-4ccd-b191-e6f0674e310b@linux.alibaba.com>
-Date: Wed, 30 Dec 2026 15:17:44 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 18D641F000D9;
+	Wed, 30 Dec 2026 14:47:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798642058;
+	bh=VXdkTBz892zNTRDWZrzp6zf+CIoADf1b9tkaSE/DCF0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=mqpu5JmB9hVs5dwSFiBlEOlXrqOZLU0Dq6c/EzNQJFrSUpzrLD92ctvrFc8b0BMKX
+	 5rNl+LNwzVu8IVF6Q72FhBrJyPepXCPPMl0achvaMuVT0nWeHvcv0S3rSiXuDC/WtD
+	 /M4SFSDYcQyxwZSuMjXXyJP7UNp0Mx1t5Q9hoAMbnNc0zHSDeaJryhB5elmiEmfCe3
+	 XKyODFPdT9WdtoOGVonLmx9jhUucj6fdkprsAd+iHd/aJHuRb8AZbVb4PX0ij9Qont
+	 3dZxELWKUQ/mQj7kp8OkCGIv95B2XX6tj13Z+5YL4QEFPhWzHER0WvOlC3JgLnH7q1
+	 21fqtCPK/fJbw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9A27158B5D;
+	Wed, 30 Dec 2026 14:47:37 +0000 (UTC)
+From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
+Date: Wed, 30 Dec 2026 16:47:37 +0200
+Subject: [PATCH v2] ocfs2: validate group descriptors read by the move
+ extents ioctl
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -53,134 +83,242 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ocfs2/cluster: free default configfs groups on release
-To: Heming Zhao <heming.zhao@suse.com>,
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-p-31-v2-1-3ec8c77be9c7@akamai.com>
+X-B4-Tracking: v=1; b=H4sIAIgZNWsC/zWNyw6CMBBFf4XM2pp2ULSs/A/DopSpjAZKWiQa0
+ n+XR1ye5NxzZ4gUmCKU2QyBJo7s+wXwkIFtTf8gwc3CgBILhXgVg8iVcO7UFNoYTXSBRR0COf5
+ smXu1c3zXT7Ljul2NluPow3f7mdTq/ZN6T05KKIH1OddSWlsg3czLdIaP1ndQpZR+cWi7GKsAA
+ AA=
+X-Change-ID: 20261228-p-31-ff4d69aa9ee7
+To: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
+ Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
+ Tristan Ye <tristan.ye@oracle.com>, 
  Andrew Morton <akpm@linux-foundation.org>
-Cc: mark@fasheh.com, jlbec@evilplan.org, ocfs2-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org,
- syzbot+9920ce8b8f9a33afffaa@syzkaller.appspotmail.com
-References: <20261230070347.10241-1-heming.zhao@suse.com>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261230070347.10241-1-heming.zhao@suse.com>
-Content-Type: text/plain; charset=UTF-8
+Cc: ocfs2-devel@lists.linux.dev, Arad Cohen <arcohen@akamai.com>, 
+ stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798642056; l=7333;
+ i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
+ bh=RBZjFVrUsy+t/UrggrbgU/A9MxKWm8AmKU+m/gXIaN8=;
+ b=FwDouGWgTAvLesYJ5cII5r/C2f/HPr/jO5xGv/tX0/DcOJM/klMPYkvILqwqZJ4bV7tutKDnC
+ xhkCJBx+Z65CaZC4QE//vj+q1TVDFiEKH0ueU7EHvSPzBke+EpofHJQ
+X-Developer-Key: i=smorag@akamai.com; a=ed25519;
+ pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
+X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
+ auth_id=2027
+X-Original-From: Shahak Morag <smorag@akamai.com>
+Reply-To: smorag@akamai.com
 Content-Transfer-Encoding: 7bit
 
+From: Shahak Morag <smorag@akamai.com>
 
+ocfs2_find_victim_alloc_group(), used by the goal-directed
+OCFS2_IOC_MOVE_EXT path, reads each global bitmap group descriptor
+with ocfs2_read_blocks_sync(). That bypasses
+ocfs2_validate_group_descriptor() and the bitmap size check in
+ocfs2_validate_gd_parent().
 
-On 12/30/26 3:03 PM, Heming Zhao wrote:
-> When a cluster directory is created in configfs,
-> o2nm_cluster_group_make_group() dynamically allocates both a struct
-> o2nm_node_group and a struct o2hb_heartbeat_group (via o2hb_alloc_hb_set())
-> and attaches them as default subgroups of cluster->cl_group. When the
-> cluster directory is removed, or when configfs_mkdir() unwinds after
-> link_group(), o2nm_cluster_group_drop_item() calls
-> configfs_remove_default_groups() to drop the default groups' references.
-> However, neither o2hb_heartbeat_group_type nor o2nm_node_group_type defines
-> ct_item_ops with a release callback, so config_item_cleanup() clears
-> ci_name and returns without freeing either object. As a result, both
-> allocations are leaked on cluster teardown, triggering kmemleak reports of
-> unreferenced objects allocated in o2hb_alloc_hb_set() via
-> o2nm_cluster_group_make_group().
-> 
-> To fix this, Add release callbacks for o2hb_heartbeat_group_type and
-> o2nm_node_group_type, so both default groups are freed when their
-> config_item reference count drops to zero. Also initialise the node
-> group before linking it as a default group, so the item is fully set
-> up before it becomes reachable.
-> 
-> Fixes: a7f6a5fb4bde ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-> Assisted-by: Gemini
-> Reported-by: syzbot+9920ce8b8f9a33afffaa@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=9920ce8b8f9a33afffaa
-> Signed-off-by: Heming Zhao <heming.zhao@suse.com>
+The descriptor's bg_bits then bounds the bitmap walk in
+ocfs2_probe_alloc_group() and the bit updates and
+ocfs2_find_max_contig_free_bits() walk in
+ocfs2_block_group_set_bits(). A crafted descriptor claiming more bits
+than fit in its block makes them read and write past the end of the
+descriptor block.
 
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-> ---
-> This patch was generated by syzbot[1], I reviewed the code.
-> 
-> [1]:
-> - https://lore.kernel.org/syzbot/d76fc987-f751-46ef-93fb-3ee761b31f25@mail.kernel.org/T/#u
-> - https://lore.kernel.org/ocfs2-devel/6b33be7c.00b9346b.be1cf.0768.GAE@google.com/T/#u
-> 
-> v1->v2: revise the commit log to remove redundant content.
-> ---
->  fs/ocfs2/cluster/heartbeat.c   | 10 ++++++++++
->  fs/ocfs2/cluster/nodemanager.c | 18 ++++++++++++++----
->  2 files changed, 24 insertions(+), 4 deletions(-)
-> 
-> diff --git a/fs/ocfs2/cluster/heartbeat.c b/fs/ocfs2/cluster/heartbeat.c
-> index 77e3dec0609b..0fbc2a17dbbc 100644
-> --- a/fs/ocfs2/cluster/heartbeat.c
-> +++ b/fs/ocfs2/cluster/heartbeat.c
-> @@ -2374,7 +2374,17 @@ static const struct configfs_group_operations o2hb_heartbeat_group_group_ops = {
->  	.drop_item	= o2hb_heartbeat_group_drop_item,
->  };
->  
-> +static void o2hb_heartbeat_group_release(struct config_item *item)
-> +{
-> +	o2hb_free_hb_set(to_config_group(item));
-> +}
-> +
-> +static const struct configfs_item_operations o2hb_heartbeat_group_item_ops = {
-> +	.release	= o2hb_heartbeat_group_release,
-> +};
-> +
->  static const struct config_item_type o2hb_heartbeat_group_type = {
-> +	.ct_item_ops	= &o2hb_heartbeat_group_item_ops,
->  	.ct_group_ops	= &o2hb_heartbeat_group_group_ops,
->  	.ct_attrs	= o2hb_heartbeat_group_attrs,
->  	.ct_owner	= THIS_MODULE,
-> diff --git a/fs/ocfs2/cluster/nodemanager.c b/fs/ocfs2/cluster/nodemanager.c
-> index 91f8fcc6193f..0389966a634e 100644
-> --- a/fs/ocfs2/cluster/nodemanager.c
-> +++ b/fs/ocfs2/cluster/nodemanager.c
-> @@ -419,14 +419,12 @@ struct o2nm_node_group {
->  	/* some stuff? */
->  };
->  
-> -#if 0
->  static struct o2nm_node_group *to_o2nm_node_group(struct config_group *group)
->  {
->  	return group ?
->  		container_of(group, struct o2nm_node_group, ns_group)
->  		: NULL;
->  }
-> -#endif
->  
->  static ssize_t o2nm_cluster_attr_write(const char *page, ssize_t count,
->                                         unsigned int *val)
-> @@ -652,7 +650,19 @@ static const struct configfs_group_operations o2nm_node_group_group_ops = {
->  	.drop_item	= o2nm_node_group_drop_item,
->  };
->  
-> +static void o2nm_node_group_release(struct config_item *item)
-> +{
-> +	struct o2nm_node_group *ns = to_o2nm_node_group(to_config_group(item));
-> +
-> +	kfree(ns);
-> +}
-> +
-> +static const struct configfs_item_operations o2nm_node_group_item_ops = {
-> +	.release	= o2nm_node_group_release,
-> +};
-> +
->  static const struct config_item_type o2nm_node_group_type = {
-> +	.ct_item_ops	= &o2nm_node_group_item_ops,
->  	.ct_group_ops	= &o2nm_node_group_group_ops,
->  	.ct_owner	= THIS_MODULE,
->  };
-> @@ -712,10 +722,10 @@ static struct config_group *o2nm_cluster_group_make_group(struct config_group *g
->  
->  	config_group_init_type_name(&cluster->cl_group, name,
->  				    &o2nm_cluster_type);
-> -	configfs_add_default_group(&ns->ns_group, &cluster->cl_group);
-> -
->  	config_group_init_type_name(&ns->ns_group, "node",
->  				    &o2nm_node_group_type);
-> +
-> +	configfs_add_default_group(&ns->ns_group, &cluster->cl_group);
->  	configfs_add_default_group(o2hb_group, &cluster->cl_group);
->  
->  	rwlock_init(&cluster->cl_nodes_lock);
+Read the descriptors with ocfs2_read_group_descriptor(), which validates
+them. It uses the metadata cache of the global bitmap inode, so the
+cluster lock on that inode must be held. ocfs2_move_extent() already
+holds it. Take it in ocfs2_validate_and_adjust_move_goal() as well, and
+use the dinode that comes with the lock instead of reading it from disk
+again.
+
+Found with an AI-assisted code review. The fix and this message were
+written with AI assistance.
+
+Fixes: 1c06b9126130 ("Ocfs2/move_extents: find the victim alloc group, where the given #blk fits.")
+Cc: stable@vger.kernel.org
+Co-developed-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Shahak Morag <smorag@akamai.com>
+---
+Tested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM) with local
+mounts only, not in a cluster. The crafted image gives KASAN reports
+without the patch and is rejected with it. On a healthy 512 MB volume,
+with and without metaecc, 40 goal-directed moves, all to goals beyond
+the first cluster group, give the same result as without the patch (35
+succeed, 5 fail with ENOSPC) and fsck.ocfs2 finds no errors.
+A reproducer is available to the maintainers on request.
+
+Please do not apply v1. The goal check now also reads the group
+descriptors one by one with the global bitmap locked, as
+ocfs2_move_extent() already did. As I can only test local mounts, a look
+from someone with a cluster would help.
+
+Changes in v2:
+- take the cluster lock on the global bitmap for the goal check, because
+  ocfs2_read_group_descriptor() uses its metadata cache (Sashiko)
+- use the dinode that comes with the lock instead of reading it again
+- Link to v1: https://patch.msgid.link/20261229-p-31-v1-1-2b53900cc62e@akamai.com
+---
+ fs/ocfs2/move_extents.c | 77 +++++++++++++++++++++++++++----------------------
+ 1 file changed, 42 insertions(+), 35 deletions(-)
+
+diff --git a/fs/ocfs2/move_extents.c b/fs/ocfs2/move_extents.c
+index 93b45531bf7d..e7fbd87d6968 100644
+--- a/fs/ocfs2/move_extents.c
++++ b/fs/ocfs2/move_extents.c
+@@ -362,46 +362,31 @@ static int ocfs2_defrag_extent(struct ocfs2_move_extents_context *context,
+ }
+ 
+ /*
+- * find the victim alloc group, where #blkno fits.
++ * Find the global bitmap group that #vict_blkno fits in. The caller holds the
++ * cluster lock on gb_inode, and gb_bh is the dinode it got with that lock.
+  */
+-static int ocfs2_find_victim_alloc_group(struct inode *inode,
++static int ocfs2_find_victim_alloc_group(struct inode *gb_inode,
++					 struct buffer_head *gb_bh,
+ 					 u64 vict_blkno,
+-					 int type, int slot,
+ 					 int *vict_bit,
+ 					 struct buffer_head **ret_bh)
+ {
+-	int ret, i, len, bits_per_unit = 0;
++	int ret, i, bits_per_unit;
+ 	u64 blkno;
+-	char namebuf[40];
+ 
+-	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
+-	struct buffer_head *ac_bh = NULL, *gd_bh = NULL;
++	struct ocfs2_super *osb = OCFS2_SB(gb_inode->i_sb);
++	struct buffer_head *gd_bh = NULL;
+ 	struct ocfs2_chain_list *cl;
+ 	struct ocfs2_chain_rec *rec;
+ 	struct ocfs2_dinode *ac_dinode;
+ 	struct ocfs2_group_desc *bg;
+ 
+-	len = ocfs2_sprintf_system_inode_name(namebuf, sizeof(namebuf), type, slot);
+-	ret = ocfs2_lookup_ino_from_name(osb->sys_root_inode, namebuf, len, &blkno);
+-
+-	if (ret) {
+-		ret = -ENOENT;
+-		goto out;
+-	}
+-
+-	ret = ocfs2_read_blocks_sync(osb, blkno, 1, &ac_bh);
+-	if (ret) {
+-		mlog_errno(ret);
+-		goto out;
+-	}
+-
+-	ac_dinode = (struct ocfs2_dinode *)ac_bh->b_data;
++	ac_dinode = (struct ocfs2_dinode *)gb_bh->b_data;
+ 	cl = &(ac_dinode->id2.i_chain);
+ 	rec = &(cl->cl_recs[0]);
+ 
+-	if (type == GLOBAL_BITMAP_SYSTEM_INODE)
+-		bits_per_unit = osb->s_clustersize_bits -
+-					inode->i_sb->s_blocksize_bits;
++	bits_per_unit = osb->s_clustersize_bits -
++				gb_inode->i_sb->s_blocksize_bits;
+ 	/*
+ 	 * 'vict_blkno' was out of the valid range.
+ 	 */
+@@ -431,7 +416,13 @@ static int ocfs2_find_victim_alloc_group(struct inode *inode,
+ 				gd_bh = NULL;
+ 			}
+ 
+-			ret = ocfs2_read_blocks_sync(osb, blkno, 1, &gd_bh);
++			/*
++			 * The descriptor's bg_bits bounds the bitmap probe and
++			 * the bit updates done by the caller, so it must go
++			 * through the group descriptor validator.
++			 */
++			ret = ocfs2_read_group_descriptor(gb_inode, ac_dinode,
++							  blkno, &gd_bh);
+ 			if (ret) {
+ 				mlog_errno(ret);
+ 				goto out;
+@@ -457,8 +448,6 @@ static int ocfs2_find_victim_alloc_group(struct inode *inode,
+ 
+ 	ret = -EINVAL;
+ out:
+-	brelse(ac_bh);
+-
+ 	/*
+ 	 * caller has to release the gd_bh properly.
+ 	 */
+@@ -473,7 +462,8 @@ static int ocfs2_validate_and_adjust_move_goal(struct inode *inode,
+ {
+ 	int ret, goal_bit = 0;
+ 
+-	struct buffer_head *gd_bh = NULL;
++	struct inode *gb_inode;
++	struct buffer_head *gb_bh = NULL, *gd_bh = NULL;
+ 	struct ocfs2_group_desc *bg;
+ 	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
+ 	int c_to_b = 1 << (osb->s_clustersize_bits -
+@@ -484,13 +474,27 @@ static int ocfs2_validate_and_adjust_move_goal(struct inode *inode,
+ 	 */
+ 	range->me_goal = ocfs2_block_to_cluster_start(inode->i_sb,
+ 						      range->me_goal);
++
++	gb_inode = ocfs2_get_system_file_inode(osb, GLOBAL_BITMAP_SYSTEM_INODE,
++					       OCFS2_INVALID_SLOT);
++	if (!gb_inode) {
++		mlog(ML_ERROR, "unable to get global_bitmap inode\n");
++		return -EIO;
++	}
++
++	inode_lock(gb_inode);
++
++	ret = ocfs2_inode_lock(gb_inode, &gb_bh, 0);
++	if (ret) {
++		mlog_errno(ret);
++		goto out_unlock_gb_inode;
++	}
++
+ 	/*
+ 	 * validate goal sits within global_bitmap, and return the victim
+ 	 * group desc
+ 	 */
+-	ret = ocfs2_find_victim_alloc_group(inode, range->me_goal,
+-					    GLOBAL_BITMAP_SYSTEM_INODE,
+-					    OCFS2_INVALID_SLOT,
++	ret = ocfs2_find_victim_alloc_group(gb_inode, gb_bh, range->me_goal,
+ 					    &goal_bit, &gd_bh);
+ 	if (ret)
+ 		goto out;
+@@ -521,6 +525,11 @@ static int ocfs2_validate_and_adjust_move_goal(struct inode *inode,
+ 
+ out:
+ 	brelse(gd_bh);
++	ocfs2_inode_unlock(gb_inode, 0);
++out_unlock_gb_inode:
++	inode_unlock(gb_inode);
++	brelse(gb_bh);
++	iput(gb_inode);
+ 
+ 	return ret;
+ }
+@@ -655,9 +664,7 @@ static int ocfs2_move_extent(struct ocfs2_move_extents_context *context,
+ 	}
+ 
+ 	new_phys_blkno = ocfs2_clusters_to_blocks(inode->i_sb, *new_phys_cpos);
+-	ret = ocfs2_find_victim_alloc_group(inode, new_phys_blkno,
+-					    GLOBAL_BITMAP_SYSTEM_INODE,
+-					    OCFS2_INVALID_SLOT,
++	ret = ocfs2_find_victim_alloc_group(gb_inode, gb_bh, new_phys_blkno,
+ 					    &goal_bit, &gd_bh);
+ 	if (ret) {
+ 		mlog_errno(ret);
+
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261228-p-31-ff4d69aa9ee7
+
+Best regards,
+--  
+Shahak Morag <smorag@akamai.com>
+
 
