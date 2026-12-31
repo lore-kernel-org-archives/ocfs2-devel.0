@@ -1,49 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798684112;
-	b=hfFMx5Bdr/HoNoYFbRneCdZnRb9OXp0xioirpYHAIbeoGSfM1Lb5m6pqoC111YZDWjew
-	 xbVK7Vl6nD6ZxJxt2c9tsTS3Plvbl1VX5ehzWaP5yG4L0iEBLYx2rsGoeoWHccdTg6NKN
-	 LkGh9B3/l0WtT62EEkcDy+DHqfjc7RipSRjB/fr0qztDBm2a6WWd3KPFhov7tA0U0pN6U
-	 IwXQK4rKle20fmGwCgOY9Iy9Y1O9S9N9YjER5SJh1kNvOGtcwnoncf6dfd1P1ADTniQ+J
-	 IPbWbNJrjXAsIr6Ai1euktn7uBKhwMzxMmLypwuNqgibxAonJmbAeCs852f/4l7M4gQ==
+	t=1798686085;
+	b=XnqA3IUB0GzM7saUJ2hKYPcfD/C5KI+mtsmvwTxbwNvUwOhMBeAwndBILxi58WMZ3r83
+	 +l+KqVGklZcMhbzHk2Q/02uYA9BNMjuna2t+0xmX7MvsFgaUhBY3zI6x1xnSXQxILBulQ
+	 6ne3ELO2AhT4uMcaSyaAzz46asBBj0HpCtHOWhFmBaDDcVExTasLYFCQBO8cH3+iiH2Qg
+	 JYa4eqQBEiSP5TNwPKN0RTN/5OQ3BsCXGuyZEbriGSXTLMtgYZWgTA6V6sLMY2AbYwqPY
+	 eTIWpbAhn4OIBqtetpKsAoxyB7vcF7Ih2TBY5kAUoGxh6flUdnWhCYRZ92UMq9bMQTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798684112;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=yYcoV3dAqjlvSjFy0ocMAnnCN5xurEkoZh9DoOQ/gG4=;
-	b=KBpehlUrANuRPXVg7En3UoyZ7yoBIbHLpitEFe+PwvxfBsBx1fbeX4X/jGU2ukRe+UFZ
-	 PXyUXxBi4Mn2vS/qQtGUxLbr5SlN8pKIq4QzXEWMyzQgLmJS0B9SZr5t3dRlLLeQ+fA6G
-	 sUEr3sKgWaWPjjFCC0EENFxXAjso+Jtuj5Mizd653/ZIaP/idqyxkO99CMIqVw0GIkKvg
-	 FktFWQPihQhC60doAwwBwH5pmHuXe7OGGpxDjPEWmiQWEZmuts1nLw43yCjxy/6oscXIP
-	 uOflQfJaM7OgwfaOJs05D2OWiuDuVKRn3nWLEahzgyhMWOp8D1Pg75RU9J0DDS4VakQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798686085;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/yzhqs1wkNbr/ufrHnlwjXUpn7wxOfRo4TiDyThyAJA=;
+	b=BF+QFxhL1L/qgO8xsEc1sCB/DevwSN9K8Cl2jNAlxFsfXO7Fm5cRMPXV7fkjpFQWGB4F
+	 qf6o6qd/wHZdbwmXV9IEcXRjRjMX2bPvoDAaaFquVB4jLE08LOImv8poiNoAtHX4EOtnO
+	 D41bnhYWpf0+8jj4SZ8mjNjCeptW6oyvOYhTPFzsTz+/9wRMqJyUeVmUCGjPk1SKjy8FK
+	 NgvzYEFOlGWm8kMGbGvErotIcosRUNDNUyKheWWyGUkz9bWcc84nli1RvUXV1RA+Jr1MT
+	 0IwotgpJOD70nGuMO9on+nUeTSyu6/MeyX9ApRzeuyQk+auP1SDk3gO963MsOha1jcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pN+Xk+yW;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=NypbGDGU;
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E1E5606A31F;
-	Thu, 31 Dec 2026 02:28:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E1E5606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9363D606A683
+	for <ocfs2-devel@lists.linux.dev>; Thu, 31 Dec 2026 03:01:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9363D606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pN+Xk+yW
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=NypbGDGU
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798684108; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=yYcoV3dAqjlvSjFy0ocMAnnCN5xurEkoZh9DoOQ/gG4=;
-	b=pN+Xk+yWMjJvxq2X5kwC82tupEtIoqsXRKm/M0rJAfBjVyFzhQE6Vb57QJA8DEVp217IHSkgFIKmh8+hy5oYZH6hXSvvjxXeD18MbP24mTWKBYVkZJX12shQex5/kqseqrwZ3fqtiNZZXSN0PPJGFa59zzvSvvoat2knbDhn6fU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XJ6jw86_1798684107;
-Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XJ6jw86_1798684107 cluster:ay36)
+	t=1798686082; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=/yzhqs1wkNbr/ufrHnlwjXUpn7wxOfRo4TiDyThyAJA=;
+	b=NypbGDGU/qxUaSHaFJacaiZOW8Z4dQvEOEgESTaNvzg7PCJssvvucbp9w55TpXFFmxVBzSrjnjN3002wEwimzTqUnPYF9IyouM3DnbgnM/nnuqRInOmcQV72DKEb3QKGQ5N1szG+Un+cvQuXYFV1Taa15yvmqCXjjqLMhzShZ5Y=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XJ6k5u6_1798686081;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XJ6k5u6_1798686081 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 31 Dec 2026 10:28:28 +0800
-Message-ID: <cf33ae12-162b-4ed4-a38d-c71ea7ea2924@linux.alibaba.com>
-Date: Thu, 31 Dec 2026 10:28:26 +0800
+          Thu, 31 Dec 2026 11:01:21 +0800
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Heming Zhao <heming.zhao@suse.com>
+Cc: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Yifan Deng <cucdylandeng@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ocfs2: don't retry an indexed xattr set after value growth failed
+Date: Thu, 31 Dec 2026 11:01:16 +0800
+Message-Id: <20261231030116.1879066-1-joseph.qi@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.3
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -53,134 +65,92 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] jbd2: use BH_Verified instead of NULL j_sb_buffer for
- superblock validity
-To: sashiko-reviews@lists.linux.dev, Jan Kara <jack@suse.cz>
-Cc: linux-ext4@vger.kernel.org, ocfs2-devel@lists.linux.dev, tytso@mit.edu,
- Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Andrew Morton <akpm@linux-foundation.org>, Heming Zhao <heming.zhao@suse.com>
-References: <20261231013641.1686263-1-joseph.qi@linux.alibaba.com>
- <sashiko-outbox-293475@kernel.org>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <sashiko-outbox-293475@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+ocfs2_xa_prepare_entry() sets ctxt->set_abort when it cannot grow an
+external xattr value, so that the caller does not try the set again with
+an allocation context that has already been partly consumed.
+ocfs2_xattr_block_set() and __ocfs2_xattr_set_handle() honour the flag,
+but the two indexed helpers only test for -ENOSPC and retry anyway.
 
+The first attempt can legitimately claim some clusters and then fail.
+ocfs2_reserve_suballoc_bits() validates the reservation against the
+allocator's i_total - i_used, while each candidate bit is also filtered
+through ocfs2_test_bg_bit_allocatable(), which rejects bits still present
+in jbd2's b_committed_data.  With min_bits of 1 a short claim is allowed,
+so on a nearly full filesystem the value growth claims part of what it
+asked for and then returns -ENOSPC.  ac_bits_given is never rolled back,
+and ocfs2_xa_cleanup_value_truncate() deliberately leaves the claimed
+clusters alone.
 
-On 12/31/26 9:46 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] jbd2: BH_Verified on superblock aliases ext4 metadata causing
->   OOB read
-> - [Low] jbd2: unconditional -EIO overwrite of writeback err in
->   jbd2_journal_destroy()
-> - [Low] jbd2: inaccurate commit message rationale for superblock writer
->   guards
-> --
-> 
-> commit 3d13539b196a515bcf4160a96c4c7e056068ce07
-> Author: Joseph Qi <joseph.qi@linux.alibaba.com>
-> 
-> jbd2: use BH_Verified instead of NULL j_sb_buffer for superblock validity
-> 
-> This commit replaces the NULL j_sb_buffer sentinel with the BH_Verified
-> buffer bit to track whether the journal superblock passed validation,
-> guarding superblock writes and teardown with buffer_verified().
-> 
->> The other two writers only run on a loaded journal, and
->> jbd2_journal_destroy() already checks the bit before calling
->> jbd2_mark_journal_empty(), so they need no extra guard.
-> 
-> [Severity: Low]
-> Is this rationale accurate for jbd2_mark_journal_empty() and
-> jbd2_journal_update_sb_log_tail()?
-> 
-> jbd2_journal_wipe() calls jbd2_mark_journal_empty() while asserting
-> !(journal->j_flags & JBD2_LOADED), and journal_reset() calls
-> jbd2_journal_update_sb_log_tail() during jbd2_journal_load() before
-> JBD2_LOADED is set.  They remain safe because jbd2_journal_wipe() runs
-> before journal_reset() can fail and journal_reset() returns -EINVAL
-> before updating the log tail, not because they only run on a loaded
-> journal.
-> 
->> diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
->> index 1351d6d012cc5..7833c62aadfad 100644
->> --- a/fs/jbd2/journal.c
->> +++ b/fs/jbd2/journal.c
-> 
-> [ ... ]
-> 
->> @@ -1492,6 +1491,7 @@ static int journal_load_superblock(journal_t *journal)
->>  		journal_fail_superblock(journal);
->>  		return err;
->>  	}
->> +	set_buffer_verified(bh);
->>  
->>  	journal->j_tail_sequence = be32_to_cpu(sb->s_sequence);
->>  	journal->j_tail = be32_to_cpu(sb->s_start);
-> 
-> [Severity: High]
-> Can setting BH_Verified on the journal superblock buffer bypass ext4
-> metadata verification and cause an out-of-bounds read?
-> 
-> For an internal ext4 journal, jbd2_journal_init_inode() shares
-> sb->s_bdev's buffer cache with ext4, where BH_Verified is already used as
-> an untyped flag indicating a block passed ext4 metadata checks (in
-> __read_extent_tree_block(), ext4_validate_block_bitmap(),
-> __ext4_read_dirblock(), and ext4_xattr_check_block()).
-> 
-> On a corrupted image whose journal inode extent tree has a second index
-> entry pointing to the journal superblock physical block,
-> ext4_setup_system_zone() -> ext4_protect_reserved_inode() maps that block
-> via __read_extent_tree_block(), sees buffer_verified(bh) set, and skips
-> __ext4_ext_check().  ext4_ext_binsearch() then interprets bytes 2..3 of
-> JBD2_MAGIC_NUMBER (0xc03b3998) as eh_entries = 0x9839 (38,969) and reads
-> ~228 KB past the 4 KB buffer.
-> 
-> Conversely, ext4 paths calling clear_buffer_verified() on an aliased
-> buffer will cause subsequent jbd2_write_superblock() calls to fail with
-> -EIO.  Tracking superblock validity in a journal->j_flags bit instead of
-> BH_Verified would avoid cross-layer aliasing.
-> 
+ocfs2_xattr_set_entry_bucket() then defragments the bucket and calls
+ocfs2_xa_set() again, and ocfs2_xattr_set_entry_index_block() adds a
+bucket and calls the bucket helper again.  Because
+ocfs2_add_clusters_in_btree() passes the requested length straight to
+__ocfs2_claim_clusters() without clamping it to the reservation
+remainder, the retry asks for the full length again and trips
 
-This looks real, and seems we can't reuse BH_Verified here.
-Or we can introduce a new jbd2 flag, e.g. JBD2_SB_VERIFIED(0x040) to do
-this job.
-Hi Jan, what's your opinion?
+  kernel BUG at fs/ocfs2/suballoc.c:2084!
+  BUG_ON(bits_wanted > (ac->ac_bits_wanted - ac->ac_bits_given))
+  ocfs2_claim_suballoc_bits
+  __ocfs2_claim_clusters
+  ocfs2_add_clusters_in_btree
+  ocfs2_xattr_value_truncate
+  ocfs2_xa_value_truncate
+  ocfs2_xa_set
+  ocfs2_xattr_set_entry_bucket
+  ocfs2_xattr_set_entry_index_block
+  ocfs2_xattr_block_set
+  __ocfs2_xattr_set_handle
+  ocfs2_xattr_set
 
-Thanks,
-Joseph
+With a 16 KiB value on a 4096 byte block and cluster size the reservation
+is six clusters; three get claimed, and the retry asks for four against a
+remainder of three.
 
-> [ ... ]
-> 
->> @@ -2186,7 +2193,8 @@ int jbd2_journal_destroy(journal_t *journal)
->>  	}
->>  
->>  	if (journal->j_sb_buffer) {
->> -		if (!is_journal_aborted(journal)) {
->> +		if (!is_journal_aborted(journal) &&
->> +		    buffer_verified(journal->j_sb_buffer)) {
->>  			mutex_lock_io(&journal->j_checkpoint_mutex);
->>  
->>  			write_lock(&journal->j_state_lock);
-> 
-> [Severity: Low]
-> Does keeping journal->j_sb_buffer non-NULL make the else branch
-> unconditionally overwrite err with -EIO?
-> 
-> Since journal_fail_superblock() no longer clears journal->j_sb_buffer,
-> journal->j_sb_buffer is always non-NULL here.  When
-> jbd2_check_fs_dev_write_error() returns a non-zero error right above this
-> block, it calls jbd2_journal_abort() and sets err = ret, so the else
-> branch always runs and overwrites err (such as -ENOSPC or -EROFS) with
-> -EIO, making err = ret dead code.
-> 
-> Also, after a journal_reset() failure with no writeback error,
-> jbd2_journal_destroy() now returns -EIO instead of 0, which is not
-> mentioned in the commit message.  Guarding the assignment with
-> "if (!err) err = -EIO;" would preserve the original writeback or
-> checkpoint error.
-> 
+Honour set_abort in both gates.  Both are needed: with only the bucket
+gate fixed, the index helper still adds a bucket, which spends another
+cluster, and its retry re-enters the bucket helper whose first
+ocfs2_xa_set() asks for the full length again.  With only the index gate
+fixed, the panic above still happens inside the first bucket call, before
+that gate is reached.
+
+Bailing out early is safe.  ocfs2_xa_cleanup_value_truncate() has already
+restored the value, no new bucket or cluster has been allocated, and
+-ENOSPC propagates to ocfs2_xattr_set(), which commits the transaction and
+frees both allocation contexts.
+
+Reported-by: Yifan Deng <cucdylandeng@gmail.com>
+Closes: https://lore.kernel.org/ocfs2-devel/20261230155512.2852332-1-cucdylandeng@gmail.com/
+Fixes: 5f5261acb059 ("ocfs2: Don't retry xattr set in case value extension fails.")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+---
+ fs/ocfs2/xattr.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
+index 571830c64b07..24bdf9a021d1 100644
+--- a/fs/ocfs2/xattr.c
++++ b/fs/ocfs2/xattr.c
+@@ -6302,7 +6302,7 @@ static int ocfs2_xattr_set_entry_bucket(struct inode *inode,
+ 		xs->here = loc.xl_entry;
+ 		goto out;
+ 	}
+-	if (ret != -ENOSPC) {
++	if ((ret != -ENOSPC) || ctxt->set_abort) {
+ 		mlog_errno(ret);
+ 		goto out;
+ 	}
+@@ -6380,7 +6380,7 @@ static int ocfs2_xattr_set_entry_index_block(struct inode *inode,
+ 	ret = ocfs2_xattr_set_entry_bucket(inode, xi, xs, ctxt);
+ 	if (!ret)
+ 		goto out;
+-	if (ret != -ENOSPC) {
++	if ((ret != -ENOSPC) || ctxt->set_abort) {
+ 		mlog_errno(ret);
+ 		goto out;
+ 	}
+-- 
+2.39.3
 
