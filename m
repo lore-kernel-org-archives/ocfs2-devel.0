@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663958;
-	b=C4bZU/FJGQ14bldD4roU8D8YkIjvPaCuYwxqswtuiI4rzWtG7DB/Oe1ZLoDy64QEBh9a
-	 tdN8s1jtF4OBGMBtRfyRjGMX3XbscCTjmaT1JpPhRaYt8JmGyEWnimKoKMXR8Z19AC1qo
-	 wsNl+PJkU57BqRFbKmmbaY13NQrMJcGoMmDWdovp1KbqUOBlEB2LdePPjo/Od32m2qZHV
-	 xsjgHfnebzZ3F3kZhUbbhnoCTE8YViFZkqU7mD1tn7utM/ENk9CleSw2ImOIrXTrKbNzW
-	 3CX11qFxgO+sj8l6QhSqyVo5lqoHVIRzs8c2pIyI2cuwcBons4LPW5c7OHQ0hTzOnKQ==
+	t=1798681022;
+	b=Z+X8cJ2zFjGY1OWJ56haySxrhu1JoEIeiVGZCQGca8p++zVZi6YLdam2mlxA7oNhWt5b
+	 OHCDbz7RBMbiFuvQIICLcdVlhAVoLnz8GA9mFhdiyAxRTURIcxRUHDHMwXkt7r+KRKO2L
+	 miL+eAeOQ0lxs7aZVgj0GURIP1qZFHmxBEw3ugHK7PDVzVIeaIqtt1nb22NU0OACgWivm
+	 La2+E+4uOeiaLchMvZqF7BTS8w/vTgQdRWNf60Js1ZySPgey3g3L8C84OAyV8owEAxCn9
+	 zJscYDAIPk4EJR+aBU5EDxKdopTyTNRQfOWk78TcG+/IIa2C2e1FwhXkZn+dWakjO7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663958;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RhzzHEyn4lBwp/jcZMhPoNvNe2NXfvp7Jqq2OX3xZiM=;
-	b=ESAiQTVmb9+T4iUGJV5eS2NHSKCrpMBngnB6W8zUPemMCRIh0d4c7yHbiVHBvlMPRLgb
-	 M0ww9wXb1wPKHQ1pKrBGkmhJSly4J1h9gl9rB2WyYivFdvlHx5pHluYnUYz6Qu6Xl6d4o
-	 AYCXVX5ZjCdMcLaX627lKuLgANIqBDzgcGUJUNdudYuQH5Ef5DTqGYc7drQvudrxdxizG
-	 zCR3jzPZgTrJJCWlOo9VClvpg8iYlyuTIG4GVzhwEVNS8qoS6PWUVDVarT6AROmqZxA2Z
-	 pSNKa9QiS8grxgzLttClA57nIIIbl/tLwmYp5Lzx4ODU1OW5o27gT6q36ihrFT8qe2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798681022;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7BlTJFLpNbuXMUaObCDOdVSCl7xxSxGTPzw+7PC3hcs=;
+	b=P3ZrdjBlrc3qCk7/ArsOekhB2MsH7zDww5mtUS+MvItvzE+XwCeLdrM0RDpXS3doxiy4
+	 Uy9hlapsvoVmaTLojul5ulckhHm6IwttPlFUyemelFYv9ysqCzwbk23OdKHdten+qV3go
+	 zvTPClf4qLDw1HSVoghb1nJ67gRNWhXHifwzVV+P973yV7O5Nz6oWvjH1hWM8E9rtnZPr
+	 fsVQyPJ7swenoWtE/genqH7LzcD35N/lClwLivXao+/vJtWmidkq9IvECOcX4fJP9J+4l
+	 gQrk4HB+4rCO9DaGMKV6TsOf7kWjMM22mQJBXOrogkT4EBigfXk7U0gu+PyfP+SaS8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxyVD+8m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=TusNuuCE;
+	arc=none smtp.remote-ip=115.124.30.124
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4713E606A31F
-	for <ocfs2-devel@lists.linux.dev>; Wed, 30 Dec 2026 20:52:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C23606A683
+	for <ocfs2-devel@lists.linux.dev>; Thu, 31 Dec 2026 01:37:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3C23606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxyVD+8m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E93FD1F000DA;
-	Wed, 30 Dec 2026 20:52:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798663958;
-	bh=RhzzHEyn4lBwp/jcZMhPoNvNe2NXfvp7Jqq2OX3xZiM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kxyVD+8mD9biq/xVRt2ZW9m0WzJOQgnbvRy6ujy0iodzV8cV1Aa04w9dQ82SQzSOc
-	 NUD35DSYwnJpIasUfU/v0fhKtq1AJHLa72MfypmgO0db5M/8E9L1e4uNxX5PLxxbkn
-	 Yk46k9BxUrk0+XjPYnwIb+6qK41zEBFcVwp1vhpcc7dSij9ZKZhXU9QB6oEt+9dZ30
-	 gTiGG/hZg8KTHmJG/6QUxckL8LF17PYh8I8SXyyg/eykmB1SFNRR7r/3q5BrHA6Z+x
-	 YVGqq7p1Xtb/hPqxZ9/vNExiDuEw7rP3lXs8UiznbvrqLpbp6X4pEKTKXRbbfcRTfv
-	 bV2G1TAwBxGtw==
-Message-ID: <sashiko-outbox-293304@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ocfs2/dlm: don't BUG() on a lock without an LVB in a
- migration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sasha Levin" <sashal@kernel.org>
-Cc: ocfs2-devel@lists.linux.dev, "Mark Fasheh" <mark@fasheh.com>, "Joel
- Becker" <jlbec@evilplan.org>, "Joseph Qi" <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261230204332.4149380-1-sashal@kernel.org>
-References: <20261230204332.4149380-1-sashal@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=TusNuuCE
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798681014; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=7BlTJFLpNbuXMUaObCDOdVSCl7xxSxGTPzw+7PC3hcs=;
+	b=TusNuuCEYrBBVl+2QK1QfV2RFptPr6qbUsszN0eS07X0w+0jwHclj5mD6vu7Nv+V80sC2mSlfUdc+yPr0EgNW26j8JuUhwajNo2EplcbM+Z+dGTBTm8Xo44OekImRbBrTq367ND3v/radYYWtxz8VSIfJyBTbNbhNJMgS9k/KLE=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032031034;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XJ6XnBp_1798681012;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XJ6XnBp_1798681012 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 31 Dec 2026 09:36:53 +0800
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+To: Theodore Ts'o <tytso@mit.edu>,
+	Jan Kara <jack@suse.cz>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Heming Zhao <heming.zhao@suse.com>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	linux-ext4@vger.kernel.org,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Joseph Qi <joseph.qi@linux.alibaba.com>
+Subject: [PATCH] jbd2: use BH_Verified instead of NULL j_sb_buffer for superblock validity
+Date: Thu, 31 Dec 2026 09:36:41 +0800
+Message-Id: <20261231013641.1686263-1-joseph.qi@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.3
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -61,33 +66,133 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 20:52:37 +0000
+Content-Transfer-Encoding: 8bit
 
-> A node that leaves an o2dlm domain, as ocfs2 does on unmount, can hit
-> the BUG() in dlm_prepare_lvb_for_migration() ("Mismatched lvb"). If it
-> stays up, the lock resource stays in the migrating state, and tasks on
-> other nodes can hang waiting for their locks on it.
->=20
-> A node that becomes master through recovery or migration rebuilds the
-> locks of the other nodes in dlm_process_recovery_data(). It saves the LVB
-> that came with them in the lock resource but, unless the holder was
-> writing it, not in the rebuilt locks. A PR lock that it grants later gets
-> the LVB from the lock resource. If a rebuilt PR lock then waits for EX on
-> the converting list and the master leaves, the migration looks at the
-> granted lock with the LVB first, and then at the rebuilt one without.
-> Removing a dlmfs directory in that state gives
->=20
->  kernel BUG at fs/ocfs2/dlm/dlmrecovery.c:1200!
-> [ ... ]
-> Found while analysing a report from slockdep, a static lock-order checker.
->=20
-> Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem=
-")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+Replace the NULL j_sb_buffer sentinel with the existing jbd2 BH_Verified
+buffer bit ("metadata block has been verified ok"), as suggested by Jan
+Kara.  journal_load_superblock() sets BH_Verified once the superblock
+passes journal_check_superblock(); journal_fail_superblock() clears it
+but keeps the buffer instead of dropping it and NULLing j_sb_buffer.
 
-Sashiko has reviewed this patch and found no issues.
+jbd2_write_superblock() now refuses to write an unverified buffer, which
+covers the I/O side for all callers.  It cannot cover the in-memory side:
+jbd2_journal_update_sb_errno(), jbd2_journal_update_sb_log_tail() and
+jbd2_mark_journal_empty() all modify the superblock before calling it.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230204332.4149=
-380-1-sashal@kernel.org?part=3D1
+jbd2_journal_update_sb_errno() is the one that can run on an unverified
+buffer.  jbd2_journal_load() clears JBD2_ABORT before calling
+journal_reset(), so if reset fails because the journal is too short,
+BH_Verified is clear while the journal is not aborted.  A subsequent
+jbd2_journal_destroy() that finds a writeback error on the filesystem
+device then calls jbd2_journal_abort() -> jbd2_journal_update_sb_errno().
+Without a check there, s_errno would be updated in the cached buffer while
+jbd2_write_superblock() returns -EIO before recomputing s_checksum, and
+brelse() leaves that buffer uptodate.  A later read would see a superblock
+whose checksum no longer matches.
+
+So replace the old NULL check with a buffer_verified() check taken after
+lock_buffer() and before s_errno is modified, rather than dropping it.
+The other two writers only run on a loaded journal, and
+jbd2_journal_destroy() already checks the bit before calling
+jbd2_mark_journal_empty(), so they need no extra guard.
+
+jbd2_journal_destroy() marks the journal empty only when the buffer is
+verified, and still releases it; the init error path
+(journal_init_common()) releases the buffer instead of
+journal_fail_superblock().
+
+Centralizing the validity check in the writer is more robust than
+NULL-checking j_sb_buffer in every consumer, which is how the original
+NULL dereference slipped through.
+
+Suggested-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+---
+ fs/jbd2/journal.c | 32 ++++++++++++++++++++------------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
+
+diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+index 1351d6d012cc..7833c62aadfa 100644
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -1304,15 +1304,14 @@ static unsigned long jbd2_journal_shrink_count(struct shrinker *shrink,
+ }
+ 
+ /*
+- * If the journal init or create aborts, we need to mark the journal
+- * superblock as being NULL to prevent the journal destroy from writing
+- * back a bogus superblock.
++ * Mark the journal superblock buffer as unverified so jbd2_write_superblock()
++ * and jbd2_journal_destroy() will not write back a bogus superblock.  Keep the
++ * buffer itself: it is released by the init error path or jbd2_journal_destroy().
+  */
+ static void journal_fail_superblock(journal_t *journal)
+ {
+-	struct buffer_head *bh = journal->j_sb_buffer;
+-	brelse(bh);
+-	journal->j_sb_buffer = NULL;
++	if (journal->j_sb_buffer)
++		clear_buffer_verified(journal->j_sb_buffer);
+ }
+ 
+ /*
+@@ -1492,6 +1491,7 @@ static int journal_load_superblock(journal_t *journal)
+ 		journal_fail_superblock(journal);
+ 		return err;
+ 	}
++	set_buffer_verified(bh);
+ 
+ 	journal->j_tail_sequence = be32_to_cpu(sb->s_sequence);
+ 	journal->j_tail = be32_to_cpu(sb->s_start);
+@@ -1623,6 +1623,7 @@ static journal_t *journal_init_common(struct block_device *bdev,
+ 	kfree(journal->j_wbuf);
+ 	jbd2_journal_destroy_revoke(journal);
+ 	journal_fail_superblock(journal);
++	brelse(journal->j_sb_buffer);
+ 	lockdep_unregister_key(&journal->jbd2_trans_commit_key);
+ 	kfree(journal);
+ 	return ERR_PTR(err);
+@@ -1801,7 +1802,7 @@ static int jbd2_write_superblock(journal_t *journal, blk_opf_t write_flags)
+ 	int ret = 0;
+ 
+ 	/* Buffer got discarded which means block device got invalidated */
+-	if (!buffer_mapped(bh)) {
++	if (!buffer_mapped(bh) || !buffer_verified(bh)) {
+ 		unlock_buffer(bh);
+ 		return -EIO;
+ 	}
+@@ -2053,11 +2054,17 @@ void jbd2_journal_update_sb_errno(journal_t *journal)
+ 	journal_superblock_t *sb = journal->j_superblock;
+ 	int errcode;
+ 
+-	/* j_sb_buffer is NULL after journal_fail_superblock(); nothing to write */
+-	if (!journal->j_sb_buffer)
+-		return;
+-
+ 	lock_buffer(journal->j_sb_buffer);
++
++	/*
++	 * Do not touch a superblock that failed verification: the write
++	 * would be refused and the buffer would keep a modified s_errno
++	 * with a stale checksum.
++	 */
++	if (!buffer_verified(journal->j_sb_buffer)) {
++		unlock_buffer(journal->j_sb_buffer);
++		return;
++	}
+ 	errcode = journal->j_errno;
+ 	if (errcode == -ESHUTDOWN)
+ 		errcode = 0;
+@@ -2186,7 +2193,8 @@ int jbd2_journal_destroy(journal_t *journal)
+ 	}
+ 
+ 	if (journal->j_sb_buffer) {
+-		if (!is_journal_aborted(journal)) {
++		if (!is_journal_aborted(journal) &&
++		    buffer_verified(journal->j_sb_buffer)) {
+ 			mutex_lock_io(&journal->j_checkpoint_mutex);
+ 
+ 			write_lock(&journal->j_state_lock);
+-- 
+2.39.3
+
