@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798681372;
-	b=mOZUixvsC4ZfxNc3b/2XXXi3knEgVYsTtMGf2GnjsBOTb9lmjgve6FZZHPlOwwujm6oY
-	 7o1gkobJotSyEDOsnX8sk7JLZopWKuYOi65/aD1Me3IKvoH3p11Q73lMX7Y1uNGFHzOAW
-	 6HSVMBj+NQ07cf0W1BmJe0g+ie0ftT+tF0R1BonneNZtJEiJK1Aon53kmszLz2SWtlSPk
-	 +fnWaC0xJNvx6EQ2a26+UpI9jYn3CGmZR3ikTri7JntGvCO3j15Tcn2zcAXgwWv4Viy4a
-	 o6ipfUEUZnNLmgyqFXXlvPZobdcnS1hvXMaXi5KjVykXqVZuDKvX8/3TlKN+6rjyF2g==
+	t=1798681620;
+	b=HJV/YFHMvUpluu6mPXXw/HhqjDnNZ1Bxg5lOc9zojx8A757UfxfOecmPOig3tdNE4IEV
+	 adrWHFdv57tDOW/zAfGdjLmdAPn0mlx5jwS43mFaCch6tXXLJn1ztfiKM0sESywwFxCZT
+	 +Vb6rhtc8Wyyjj20+yQ72I4AcWX8KF7fldxxxtSVBbzTYan/UmSPkbpW7VFZPYZXOHf9e
+	 V76Q8Qaf0Pn9kT8wXc84ncGI899cfhhT/E50nPcLvWeDmd69rrR9D1VbYfBFGJlZRmaZb
+	 vbwp3KoV768LhN7ct5st/mS8dcq5RF7gQ9FfOxaWQIDEtsSs02lG1YlZ5oEwvvUsWjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798681372;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=iLBEr9EcyMcdP6QkWD7EDUaMu1qt/ogWWWvHdNJEHDw=;
-	b=eC9SjqVc8fHAaWwcIaZ/FstUBBfqh5KShF7rPDuD3ksg6yIxR8W59VFdjTdivZh76RZ8
-	 UnSslILnSeZ/XaOJiTKZNYNhgBfwG9bW6zSzc7asTaOdt7k+dWUDUU0vjK25jvE3EkFmc
-	 ulbDXxGan091MtywnrL0wVqjVcLqh2DWjveIOfflkgg4wklOwxoTS3a9r9Hgvl72iuc1c
-	 YHmwHOZPoucHs6TCy/T+EzyjaExbasOLpMNnpa5BtRFKfK5iMDj7yBPa7u/xWbRZ+iMKh
-	 XNU4aCBI6/Tj1tCYOCm8cKkWTbxqWkmoxyGIUK4gzoHM0o112zDOXB8oPUqc3yQgVog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798681620;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=rh1ZvPWL0ZEvJamwPYLO/Q3XjKrIsxbiXtebHqu8gaQ=;
+	b=aG3x+WbZFF9WRtAHFkecUQKLJb+Aq+rFLPBtO/baz6071edegjs4GO7HwRK6nW+RLclo
+	 uG8urSPvciq/IwszE+Ib6GqngRgKz4aoiFuVSgCezMgraj2jksEoivtAjz08QOh5Vx0YM
+	 6823sMBccbWyzRCt0ivMDVJMOy7vE/VcS+u1zDmcyZiN6XIr90mWaK0G2hVevmdzfpNYC
+	 rGxPEhAsc/bGEEVdgsJ2z47Lr19dPFKBIUS2EIBl6c+8YhrlRp7yeUY2be/EaoqGKNDEX
+	 +1rN30Tfy/v4oF+5m034iQxSeINFwVHciRZd9DsF0jHckQgFm3xpWK04izAqZBmST1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=edpP7wVR;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6B5EVdH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6D30606A683
-	for <ocfs2-devel@lists.linux.dev>; Thu, 31 Dec 2026 01:42:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6D30606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 403C0606A31F;
+	Thu, 31 Dec 2026 01:47:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=edpP7wVR
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798681369; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=iLBEr9EcyMcdP6QkWD7EDUaMu1qt/ogWWWvHdNJEHDw=;
-	b=edpP7wVRAkZLB4Z8AoKbYD9EwGF0mFlJeLUaHMVP/mMxReK6jq/a8rZ6g8JEIKVLZbmH1t5ICWU0HnqxUsetnY5/LJf5KRZ7e4FLgl+s36Lq1kY/Lacq8VKfTW+rW3C02gM1OjT+Se5BaaW9FmkuDd6DV5cmUe4uozl8JEuavTs=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XJ6Xp6C_1798681368;
-Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XJ6Xp6C_1798681368 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 31 Dec 2026 09:42:48 +0800
-Message-ID: <3b93c791-6b38-47b2-b415-4262d0990139@linux.alibaba.com>
-Date: Thu, 31 Dec 2026 09:42:47 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6B5EVdH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADB8A1F000DA;
+	Thu, 31 Dec 2026 01:46:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798681620;
+	bh=rh1ZvPWL0ZEvJamwPYLO/Q3XjKrIsxbiXtebHqu8gaQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=A6B5EVdHkhhQClTqdd+ZoEuwsVhGo1izS/khLg4t/DUc69RhVljHO0GWrSR7pRZza
+	 qt3XWdQ/nM7iIu8D4xrqktMXCnIvQ1CQ529uLgjgSVEbPUXuSp+R0iE2CtKs3GIlpN
+	 FCH26syIX2qjSkhzdd9OKaPF2e365kQbujrSFCByh8R54W9TMBqFzU0PTSo7bK0D6j
+	 j7KkAzjxj6lSpb/TULpPwS8CQBDNpt6TpfpROZCrtyDpWM2E+iHAUlqBIakuCPB0iX
+	 i0NO1yia//8WnJRbDTF9AzDFgDGE9qzoBSYYyD8v/ZMW63UWBNeW7udlpLAiGactA6
+	 RYkCBYDIESwgQ==
+Message-ID: <sashiko-outbox-293475@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] jbd2: use BH_Verified instead of NULL j_sb_buffer for
+ superblock validity
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Joseph Qi" <joseph.qi@linux.alibaba.com>
+Cc: linux-ext4@vger.kernel.org, ocfs2-devel@lists.linux.dev, tytso@mit.edu, "Mark
+ Fasheh" <mark@fasheh.com>, "Joel Becker" <jlbec@evilplan.org>
+In-Reply-To: <20261231013641.1686263-1-joseph.qi@linux.alibaba.com>
+References: <20261231013641.1686263-1-joseph.qi@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ocfs2-devel@lists.linux.dev
 List-Id: <ocfs2-devel.lists.linux.dev>
 List-Post: <mailto:ocfs2-devel@lists.linux.dev>
@@ -53,80 +61,113 @@ List-Unsubscribe: <mailto:ocfs2-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ocfs2-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ocfs2/dlm: don't BUG() on a lock without an LVB in a
- migration
-To: Sasha Levin <sashal@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev,
- stable@vger.kernel.org
-References: <20261230204332.4149380-1-sashal@kernel.org>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261230204332.4149380-1-sashal@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Thu, 31 Dec 2026 01:46:59 +0000
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] jbd2: BH_Verified on superblock aliases ext4 metadata causing
+  OOB read
+- [Low] jbd2: unconditional -EIO overwrite of writeback err in
+  jbd2_journal_destroy()
+- [Low] jbd2: inaccurate commit message rationale for superblock writer
+  guards
+--
 
+commit 3d13539b196a515bcf4160a96c4c7e056068ce07
+Author: Joseph Qi <joseph.qi@linux.alibaba.com>
 
-On 12/31/26 4:43 AM, Sasha Levin wrote:
-> A node that leaves an o2dlm domain, as ocfs2 does on unmount, can hit
-> the BUG() in dlm_prepare_lvb_for_migration() ("Mismatched lvb"). If it
-> stays up, the lock resource stays in the migrating state, and tasks on
-> other nodes can hang waiting for their locks on it.
-> 
-> A node that becomes master through recovery or migration rebuilds the
-> locks of the other nodes in dlm_process_recovery_data(). It saves the LVB
-> that came with them in the lock resource but, unless the holder was
-> writing it, not in the rebuilt locks. A PR lock that it grants later gets
-> the LVB from the lock resource. If a rebuilt PR lock then waits for EX on
-> the converting list and the master leaves, the migration looks at the
-> granted lock with the LVB first, and then at the rebuilt one without.
-> Removing a dlmfs directory in that state gives
-> 
->  kernel BUG at fs/ocfs2/dlm/dlmrecovery.c:1200!
->  RIP: 0010:dlm_send_one_lockres+0x114e/0x1160
->  Call Trace:
->   dlm_empty_lockres+0x17f1/0x2500
->   dlm_unregister_domain+0x40a/0x11d0
->   o2cb_cluster_disconnect+0xa8/0xe0
->   ocfs2_cluster_disconnect+0x75/0x170
->   dlmfs_evict_inode+0x15f/0x270
->   evict+0x487/0x8b0
->   vfs_rmdir+0x380/0x5a0
-> 
-> Ignore a lock without an LVB instead. That is already what happens if it
-> comes before the locks with one.
-> 
-> Don't copy the LVB to the rebuilt locks, as that changes migrations that
-> work today: while the nodes are updated one by one, a node without this
-> change would then get the LVB, and could hit the BUG() when it leaves.
-> 
-> Found while analysing a report from slockdep, a static lock-order checker.
-> 
-> Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+jbd2: use BH_Verified instead of NULL j_sb_buffer for superblock validity
 
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-> ---
->  fs/ocfs2/dlm/dlmrecovery.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/fs/ocfs2/dlm/dlmrecovery.c b/fs/ocfs2/dlm/dlmrecovery.c
-> index dd4fccbccaba2..05806f882f536 100644
-> --- a/fs/ocfs2/dlm/dlmrecovery.c
-> +++ b/fs/ocfs2/dlm/dlmrecovery.c
-> @@ -1190,6 +1190,10 @@ static void dlm_prepare_lvb_for_migration(struct dlm_lock *lock,
->  	if (!memcmp(mres->lvb, lock->lksb->lvb, DLM_LVB_LEN))
->  		return;
->  
-> +	/* A lock that was rebuilt on a new master can be without an lvb */
-> +	if (dlm_lvb_is_empty(lock->lksb->lvb))
-> +		return;
-> +
->  	mlog(ML_ERROR, "Mismatched lvb in lock cookie=%u:%llu, name=%.*s, "
->  	     "node=%u\n",
->  	     dlm_get_lock_cookie_node(be64_to_cpu(lock->ml.cookie)),
-> 
-> base-commit: f34ff739a99585897f622e3bb41623bf378e400a
+This commit replaces the NULL j_sb_buffer sentinel with the BH_Verified
+buffer bit to track whether the journal superblock passed validation,
+guarding superblock writes and teardown with buffer_verified().
 
+> The other two writers only run on a loaded journal, and
+> jbd2_journal_destroy() already checks the bit before calling
+> jbd2_mark_journal_empty(), so they need no extra guard.
+
+[Severity: Low]
+Is this rationale accurate for jbd2_mark_journal_empty() and
+jbd2_journal_update_sb_log_tail()?
+
+jbd2_journal_wipe() calls jbd2_mark_journal_empty() while asserting
+!(journal->j_flags & JBD2_LOADED), and journal_reset() calls
+jbd2_journal_update_sb_log_tail() during jbd2_journal_load() before
+JBD2_LOADED is set.  They remain safe because jbd2_journal_wipe() runs
+before journal_reset() can fail and journal_reset() returns -EINVAL
+before updating the log tail, not because they only run on a loaded
+journal.
+
+> diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+> index 1351d6d012cc5..7833c62aadfad 100644
+> --- a/fs/jbd2/journal.c
+> +++ b/fs/jbd2/journal.c
+
+[ ... ]
+
+> @@ -1492,6 +1491,7 @@ static int journal_load_superblock(journal_t *journ=
+al)
+>  		journal_fail_superblock(journal);
+>  		return err;
+>  	}
+> +	set_buffer_verified(bh);
+> =20
+>  	journal->j_tail_sequence =3D be32_to_cpu(sb->s_sequence);
+>  	journal->j_tail =3D be32_to_cpu(sb->s_start);
+
+[Severity: High]
+Can setting BH_Verified on the journal superblock buffer bypass ext4
+metadata verification and cause an out-of-bounds read?
+
+For an internal ext4 journal, jbd2_journal_init_inode() shares
+sb->s_bdev's buffer cache with ext4, where BH_Verified is already used as
+an untyped flag indicating a block passed ext4 metadata checks (in
+__read_extent_tree_block(), ext4_validate_block_bitmap(),
+__ext4_read_dirblock(), and ext4_xattr_check_block()).
+
+On a corrupted image whose journal inode extent tree has a second index
+entry pointing to the journal superblock physical block,
+ext4_setup_system_zone() -> ext4_protect_reserved_inode() maps that block
+via __read_extent_tree_block(), sees buffer_verified(bh) set, and skips
+__ext4_ext_check().  ext4_ext_binsearch() then interprets bytes 2..3 of
+JBD2_MAGIC_NUMBER (0xc03b3998) as eh_entries =3D 0x9839 (38,969) and reads
+~228 KB past the 4 KB buffer.
+
+Conversely, ext4 paths calling clear_buffer_verified() on an aliased
+buffer will cause subsequent jbd2_write_superblock() calls to fail with
+-EIO.  Tracking superblock validity in a journal->j_flags bit instead of
+BH_Verified would avoid cross-layer aliasing.
+
+[ ... ]
+
+> @@ -2186,7 +2193,8 @@ int jbd2_journal_destroy(journal_t *journal)
+>  	}
+> =20
+>  	if (journal->j_sb_buffer) {
+> -		if (!is_journal_aborted(journal)) {
+> +		if (!is_journal_aborted(journal) &&
+> +		    buffer_verified(journal->j_sb_buffer)) {
+>  			mutex_lock_io(&journal->j_checkpoint_mutex);
+> =20
+>  			write_lock(&journal->j_state_lock);
+
+[Severity: Low]
+Does keeping journal->j_sb_buffer non-NULL make the else branch
+unconditionally overwrite err with -EIO?
+
+Since journal_fail_superblock() no longer clears journal->j_sb_buffer,
+journal->j_sb_buffer is always non-NULL here.  When
+jbd2_check_fs_dev_write_error() returns a non-zero error right above this
+block, it calls jbd2_journal_abort() and sets err =3D ret, so the else
+branch always runs and overwrites err (such as -ENOSPC or -EROFS) with
+-EIO, making err =3D ret dead code.
+
+Also, after a journal_reset() failure with no writeback error,
+jbd2_journal_destroy() now returns -EIO instead of 0, which is not
+mentioned in the commit message.  Guarding the assignment with
+"if (!err) err =3D -EIO;" would preserve the original writeback or
+checkpoint error.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231013641.1686=
+263-1-joseph.qi@linux.alibaba.com?part=3D1
